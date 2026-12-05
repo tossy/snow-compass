@@ -24,6 +24,17 @@ JST = timezone(timedelta(hours=9))
 REQUEST_INTERVAL_SECONDS = 1.0
 MAX_FAILURE_RATIO = 0.3
 SEASON_START_MONTH = 9
+SNAPSHOT_FIELDS = (
+    "snowfall_cm",
+    "rain_mm",
+    "temp_max_c",
+    "temp_min_c",
+    "base_temp_max_c",
+    "base_temp_min_c",
+    "wind_max_ms",
+    "gust_max_ms",
+    "weather_code",
+)
 
 
 def season_of(day: date) -> str:
@@ -99,6 +110,41 @@ def merge_history(history: dict, reports: dict[str, list[dict]], season: str) ->
     return history
 
 
+def forecast_snapshot_rows(forecasts: dict[str, list[dict]], today: date) -> list[dict]:
+    """One row per resort: the forecast as issued today, for today and the days after.
+
+    Each field is a list aligned with ``target_dates``. ``latest.json`` is overwritten on
+    every run, so these rows are the only record of what was forecast on a given day.
+    """
+    rows = []
+    for resort_id, days in forecasts.items():
+        upcoming = [d for d in days if d["date"] >= today.isoformat()]
+        if not upcoming:
+            continue
+        row = {"issued": today.isoformat(), "resort_id": resort_id, "target_dates": [d["date"] for d in upcoming]}
+        for field in SNAPSHOT_FIELDS:
+            row[field] = [d.get(field) for d in upcoming]
+        rows.append(row)
+    return rows
+
+
+def append_forecast_snapshot(directory: Path, forecasts: dict[str, list[dict]], today: date) -> bool:
+    """Append today's snapshot to the month file. Only the first run of a day is kept, so
+    every snapshot is issued at about the same time of day. Returns True when written."""
+    path = directory / f"{today:%Y-%m}.jsonl"
+    marker = f'"issued":"{today.isoformat()}"'
+    if path.exists() and marker in path.read_text(encoding="utf-8"):
+        return False
+    rows = forecast_snapshot_rows(forecasts, today)
+    if not rows:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return True
+
+
 def main() -> int:
     now = datetime.now(JST)
     today = now.date()
@@ -121,6 +167,9 @@ def main() -> int:
     season = season_of(today)
     history_path = DATA_DIR / "history" / f"{season}.json"
     write_json(history_path, merge_history(read_json(history_path, {}), reports, season), compact=True)
+
+    if append_forecast_snapshot(DATA_DIR / "forecasts", forecasts, today):
+        print("forecast snapshot appended")
 
     failed = len(resorts) - len(reports)
     print(f"snow reports: {len(reports)}/{len(resorts)}, forecasts: {len(forecasts)}/{len(resorts)}")

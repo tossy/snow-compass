@@ -18,6 +18,7 @@ GitHub Actions (07:30 / 12:00 JST)
 | `data/master/origins.json` | 選べる出発地 |
 | `data/latest.json` | 直近7日の積雪と、過去2日+8日分の予報。毎回上書き |
 | `data/history/<season>.json` | シーズンごとの積雪履歴（ゲレンデ × 日付） |
+| `data/forecasts/<YYYY-MM>.jsonl` | その日に出た予報のスナップショット。1日1回・追記のみ。分析用で、サイトには載せない |
 | `web/` | 画面。スコア計算は `web/src/domain/score.ts` |
 | `.github/workflows/pages.yml` | 収集・ビルド・公開 |
 
@@ -70,6 +71,14 @@ uv run python -m snow_collector.add_resorts 長野県 r0041:hakuba-goryu:"Hakuba
 - `latest.json` は毎回上書き（約190KB）。`history/<season>.json` は1シーズン約100KB
 - git の履歴は1日2コミットで年に十数MB増える見込み。GitHub の目安（リポジトリ1GB、1ファイル100MB、Pages 1GB）に対して十分小さい
 - 分析は DuckDB で JSON を直接読める。Parquet や Iceberg に変える必要は当面ない
+- 予報スナップショットは1日約25KB、年に約9MB。月ごとのファイルに分けている
+
+予報と実績を突き合わせる例（DuckDB）:
+
+```sql
+SELECT issued, resort_id, unnest(target_dates) AS target_date, unnest(snowfall_cm) AS snowfall_cm
+FROM read_json('data/forecasts/*.jsonl');
+```
 
 ## 情報源
 

@@ -5,5 +5,6 @@ import { fileURLToPath } from "node:url";
 const source = fileURLToPath(new URL("../../data", import.meta.url));
 const target = fileURLToPath(new URL("../public/data", import.meta.url));
 rmSync(target, { recursive: true, force: true });
-cpSync(source, target, { recursive: true });
+// Forecast snapshots are for offline analysis; the site never reads them.
+cpSync(source, target, { recursive: true, filter: (path) => !path.startsWith(`${source}/forecasts`) });
 console.log(`data synced to ${target}`);
