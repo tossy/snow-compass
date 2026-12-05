@@ -1,0 +1,5347 @@
+{
+  "generated_at": "2026-12-05T09:36:06+09:00",
+  "today": "2026-12-05",
+  "resorts": {
+    "furano": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": 40,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": 40,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 45,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 55,
+          "snow_quality": "新雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 60,
+          "snow_quality": "新雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 75,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 80,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 17.36,
+          "rain_mm": 0.0,
+          "temp_max_c": -4.7,
+          "temp_min_c": -7.4,
+          "wind_max_ms": 3.41,
+          "gust_max_ms": 13.4,
+          "weather_code": 75,
+          "base_temp_max_c": 1.2,
+          "base_temp_min_c": -1.2,
+          "base_rain_mm": 12.4
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 4.9,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.5,
+          "temp_min_c": -10.0,
+          "wind_max_ms": 5.45,
+          "gust_max_ms": 19.7,
+          "weather_code": 85,
+          "base_temp_max_c": -1.2,
+          "base_temp_min_c": -4.5,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 2.17,
+          "rain_mm": 0.2,
+          "temp_max_c": -7.4,
+          "temp_min_c": -12.5,
+          "wind_max_ms": 2.07,
+          "gust_max_ms": 10.2,
+          "weather_code": 85,
+          "base_temp_max_c": -1.3,
+          "base_temp_min_c": -6.0,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -1.9,
+          "temp_min_c": -14.4,
+          "wind_max_ms": 2.11,
+          "gust_max_ms": 8.1,
+          "weather_code": 45,
+          "base_temp_max_c": 3.2,
+          "base_temp_min_c": -9.6,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.6,
+          "temp_min_c": -14.1,
+          "wind_max_ms": 2.7,
+          "gust_max_ms": 10.0,
+          "weather_code": 45,
+          "base_temp_max_c": -0.9,
+          "base_temp_min_c": -9.2,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 3.08,
+          "rain_mm": 0.2,
+          "temp_max_c": -6.9,
+          "temp_min_c": -11.1,
+          "wind_max_ms": 2.69,
+          "gust_max_ms": 8.8,
+          "weather_code": 73,
+          "base_temp_max_c": -1.6,
+          "base_temp_min_c": -5.2,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.7,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.3,
+          "temp_min_c": -15.8,
+          "wind_max_ms": 2.4,
+          "gust_max_ms": 10.5,
+          "weather_code": 71,
+          "base_temp_max_c": -0.4,
+          "base_temp_min_c": -10.9,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -8.3,
+          "temp_min_c": -20.3,
+          "wind_max_ms": 2.04,
+          "gust_max_ms": 8.2,
+          "weather_code": 45,
+          "base_temp_max_c": -3.0,
+          "base_temp_min_c": -16.2,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -5.0,
+          "temp_min_c": -17.0,
+          "wind_max_ms": 2.58,
+          "gust_max_ms": 7.8,
+          "weather_code": 2,
+          "base_temp_max_c": 0.4,
+          "base_temp_min_c": -14.4,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -4.9,
+          "temp_min_c": -18.6,
+          "wind_max_ms": 1.81,
+          "gust_max_ms": 6.7,
+          "weather_code": 0,
+          "base_temp_max_c": 1.0,
+          "base_temp_min_c": -14.3,
+          "base_rain_mm": 0.0
+        }
+      ]
+    },
+    "niseko-grand-hirafu": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": 110,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": 110,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 105,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 105,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 105,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 105,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 125,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 16.59,
+          "rain_mm": 0.0,
+          "temp_max_c": -4.6,
+          "temp_min_c": -8.9,
+          "wind_max_ms": 3.98,
+          "gust_max_ms": 13.3,
+          "weather_code": 86,
+          "base_temp_max_c": 1.5,
+          "base_temp_min_c": -2.8,
+          "base_rain_mm": 15.3
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 4.41,
+          "rain_mm": 0.0,
+          "temp_max_c": -8.3,
+          "temp_min_c": -12.2,
+          "wind_max_ms": 3.81,
+          "gust_max_ms": 13.8,
+          "weather_code": 85,
+          "base_temp_max_c": -2.2,
+          "base_temp_min_c": -6.1,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 3.78,
+          "rain_mm": 0.7,
+          "temp_max_c": -7.0,
+          "temp_min_c": -14.9,
+          "wind_max_ms": 3.19,
+          "gust_max_ms": 11.0,
+          "weather_code": 85,
+          "base_temp_max_c": -0.9,
+          "base_temp_min_c": -8.8,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -3.9,
+          "temp_min_c": -16.4,
+          "wind_max_ms": 1.75,
+          "gust_max_ms": 6.3,
+          "weather_code": 45,
+          "base_temp_max_c": 2.2,
+          "base_temp_min_c": -10.3,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.9,
+          "temp_min_c": -14.6,
+          "wind_max_ms": 2.47,
+          "gust_max_ms": 7.4,
+          "weather_code": 45,
+          "base_temp_max_c": -0.8,
+          "base_temp_min_c": -8.5,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 1.19,
+          "rain_mm": 0.1,
+          "temp_max_c": -4.7,
+          "temp_min_c": -13.6,
+          "wind_max_ms": 1.7,
+          "gust_max_ms": 5.1,
+          "weather_code": 73,
+          "base_temp_max_c": 1.4,
+          "base_temp_min_c": -7.5,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -7.3,
+          "temp_min_c": -12.5,
+          "wind_max_ms": 3.21,
+          "gust_max_ms": 9.8,
+          "weather_code": 45,
+          "base_temp_max_c": -1.2,
+          "base_temp_min_c": -6.4,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.21,
+          "rain_mm": 0.0,
+          "temp_max_c": -8.4,
+          "temp_min_c": -22.0,
+          "wind_max_ms": 2.29,
+          "gust_max_ms": 7.4,
+          "weather_code": 71,
+          "base_temp_max_c": -2.3,
+          "base_temp_min_c": -15.9,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.6,
+          "temp_min_c": -23.3,
+          "wind_max_ms": 0.9,
+          "gust_max_ms": 3.8,
+          "weather_code": 45,
+          "base_temp_max_c": -0.5,
+          "base_temp_min_c": -17.2,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.5,
+          "temp_min_c": -17.0,
+          "wind_max_ms": 1.26,
+          "gust_max_ms": 4.3,
+          "weather_code": 45,
+          "base_temp_max_c": -0.4,
+          "base_temp_min_c": -10.9,
+          "base_rain_mm": 0.0
+        }
+      ]
+    },
+    "sapporo-kokusai": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": 80,
+          "snow_quality": "湿雪",
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": 80,
+          "snow_quality": "湿雪",
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 80,
+          "snow_quality": "湿雪",
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 80,
+          "snow_quality": null,
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 80,
+          "snow_quality": null,
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 80,
+          "snow_quality": null,
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 80,
+          "snow_quality": null,
+          "status": "一部滑走不可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 22.12,
+          "rain_mm": 0.0,
+          "temp_max_c": -3.8,
+          "temp_min_c": -8.9,
+          "wind_max_ms": 5.47,
+          "gust_max_ms": 16.3,
+          "weather_code": 85,
+          "base_temp_max_c": -0.8,
+          "base_temp_min_c": -5.9,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 5.67,
+          "rain_mm": 0.0,
+          "temp_max_c": -8.1,
+          "temp_min_c": -11.3,
+          "wind_max_ms": 5.67,
+          "gust_max_ms": 17.8,
+          "weather_code": 86,
+          "base_temp_max_c": -5.1,
+          "base_temp_min_c": -8.2,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 2.03,
+          "rain_mm": 0.3,
+          "temp_max_c": -6.7,
+          "temp_min_c": -13.8,
+          "wind_max_ms": 4.82,
+          "gust_max_ms": 16.0,
+          "weather_code": 73,
+          "base_temp_max_c": -3.6,
+          "base_temp_min_c": -10.7,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.35,
+          "rain_mm": 0.4,
+          "temp_max_c": -2.7,
+          "temp_min_c": -14.3,
+          "wind_max_ms": 1.95,
+          "gust_max_ms": 7.1,
+          "weather_code": 71,
+          "base_temp_max_c": 0.4,
+          "base_temp_min_c": -11.3,
+          "base_rain_mm": 0.4
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 1.12,
+          "rain_mm": 0.5,
+          "temp_max_c": -7.8,
+          "temp_min_c": -13.0,
+          "wind_max_ms": 2.89,
+          "gust_max_ms": 8.6,
+          "weather_code": 73,
+          "base_temp_max_c": -4.7,
+          "base_temp_min_c": -9.9,
+          "base_rain_mm": 0.5
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 1.68,
+          "rain_mm": 0.7,
+          "temp_max_c": -4.4,
+          "temp_min_c": -11.1,
+          "wind_max_ms": 1.68,
+          "gust_max_ms": 7.3,
+          "weather_code": 71,
+          "base_temp_max_c": -1.3,
+          "base_temp_min_c": -8.0,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 5.18,
+          "rain_mm": 0.3,
+          "temp_max_c": -7.5,
+          "temp_min_c": -10.5,
+          "wind_max_ms": 3.66,
+          "gust_max_ms": 10.9,
+          "weather_code": 73,
+          "base_temp_max_c": -4.4,
+          "base_temp_min_c": -7.5,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.84,
+          "rain_mm": 0.0,
+          "temp_max_c": -9.1,
+          "temp_min_c": -16.7,
+          "wind_max_ms": 3.09,
+          "gust_max_ms": 10.6,
+          "weather_code": 73,
+          "base_temp_max_c": -6.0,
+          "base_temp_min_c": -13.7,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.0,
+          "temp_min_c": -15.7,
+          "wind_max_ms": 1.05,
+          "gust_max_ms": 4.8,
+          "weather_code": 3,
+          "base_temp_max_c": -3.0,
+          "base_temp_min_c": -12.7,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.42,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.1,
+          "temp_min_c": -13.2,
+          "wind_max_ms": 1.05,
+          "gust_max_ms": 5.5,
+          "weather_code": 71,
+          "base_temp_max_c": -3.0,
+          "base_temp_min_c": -10.2,
+          "base_rain_mm": 0.0
+        }
+      ]
+    },
+    "sapporo-teine": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 70,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 21.35,
+          "rain_mm": 0.0,
+          "temp_max_c": -3.6,
+          "temp_min_c": -7.9,
+          "wind_max_ms": 6.17,
+          "gust_max_ms": 17.7,
+          "weather_code": 86,
+          "base_temp_max_c": 1.0,
+          "base_temp_min_c": -0.9,
+          "base_rain_mm": 2.7
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 4.2,
+          "rain_mm": 0.0,
+          "temp_max_c": -6.6,
+          "temp_min_c": -10.0,
+          "wind_max_ms": 6.79,
+          "gust_max_ms": 19.3,
+          "weather_code": 86,
+          "base_temp_max_c": -0.4,
+          "base_temp_min_c": -3.8,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 2.38,
+          "rain_mm": 0.2,
+          "temp_max_c": -6.4,
+          "temp_min_c": -12.6,
+          "wind_max_ms": 3.94,
+          "gust_max_ms": 13.2,
+          "weather_code": 73,
+          "base_temp_max_c": -0.5,
+          "base_temp_min_c": -7.1,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.28,
+          "rain_mm": 0.1,
+          "temp_max_c": -2.2,
+          "temp_min_c": -14.1,
+          "wind_max_ms": 2.91,
+          "gust_max_ms": 8.7,
+          "weather_code": 71,
+          "base_temp_max_c": 0.5,
+          "base_temp_min_c": -9.5,
+          "base_rain_mm": 1.0
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 1.33,
+          "rain_mm": 0.4,
+          "temp_max_c": -6.0,
+          "temp_min_c": -12.2,
+          "wind_max_ms": 3.55,
+          "gust_max_ms": 10.1,
+          "weather_code": 71,
+          "base_temp_max_c": 0.2,
+          "base_temp_min_c": -6.8,
+          "base_rain_mm": 0.1
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 1.47,
+          "rain_mm": 0.5,
+          "temp_max_c": -4.2,
+          "temp_min_c": -10.1,
+          "wind_max_ms": 2.73,
+          "gust_max_ms": 7.7,
+          "weather_code": 71,
+          "base_temp_max_c": -0.1,
+          "base_temp_min_c": -5.6,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 3.36,
+          "rain_mm": 0.3,
+          "temp_max_c": -5.7,
+          "temp_min_c": -9.0,
+          "wind_max_ms": 4.28,
+          "gust_max_ms": 12.6,
+          "weather_code": 73,
+          "base_temp_max_c": -0.1,
+          "base_temp_min_c": -4.1,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.56,
+          "rain_mm": 0.0,
+          "temp_max_c": -8.0,
+          "temp_min_c": -16.4,
+          "wind_max_ms": 1.65,
+          "gust_max_ms": 11.2,
+          "weather_code": 73,
+          "base_temp_max_c": -3.7,
+          "base_temp_min_c": -11.7,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -5.4,
+          "temp_min_c": -15.2,
+          "wind_max_ms": 2.14,
+          "gust_max_ms": 6.7,
+          "weather_code": 45,
+          "base_temp_max_c": -2.6,
+          "base_temp_min_c": -13.5,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": -5.0,
+          "temp_min_c": -12.8,
+          "wind_max_ms": 2.05,
+          "gust_max_ms": 6.4,
+          "weather_code": 51,
+          "base_temp_max_c": -1.5,
+          "base_temp_min_c": -11.0,
+          "base_rain_mm": 0.0
+        }
+      ]
+    },
+    "gassan": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 10.36,
+          "rain_mm": 24.9,
+          "temp_max_c": 6.1,
+          "temp_min_c": -4.4,
+          "wind_max_ms": 6.44,
+          "gust_max_ms": 26.0,
+          "weather_code": 75,
+          "base_temp_max_c": 8.7,
+          "base_temp_min_c": -1.8,
+          "base_rain_mm": 31.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.21,
+          "rain_mm": 0.0,
+          "temp_max_c": -1.8,
+          "temp_min_c": -7.3,
+          "wind_max_ms": 6.73,
+          "gust_max_ms": 25.8,
+          "weather_code": 71,
+          "base_temp_max_c": 0.8,
+          "base_temp_min_c": -4.7,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 4.13,
+          "rain_mm": 1.2,
+          "temp_max_c": 1.2,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 5.14,
+          "gust_max_ms": 27.9,
+          "weather_code": 75,
+          "base_temp_max_c": 3.8,
+          "base_temp_min_c": 0.6,
+          "base_rain_mm": 7.1
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 12.8,
+          "temp_max_c": 4.8,
+          "temp_min_c": -1.4,
+          "wind_max_ms": 2.83,
+          "gust_max_ms": 12.3,
+          "weather_code": 63,
+          "base_temp_max_c": 7.4,
+          "base_temp_min_c": 1.2,
+          "base_rain_mm": 12.8
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.0,
+          "temp_max_c": 0.9,
+          "temp_min_c": -1.7,
+          "wind_max_ms": 5.23,
+          "gust_max_ms": 12.3,
+          "weather_code": 51,
+          "base_temp_max_c": 3.5,
+          "base_temp_min_c": 0.9,
+          "base_rain_mm": 1.0
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 5.8,
+          "temp_max_c": 2.7,
+          "temp_min_c": -2.2,
+          "wind_max_ms": 4.46,
+          "gust_max_ms": 12.3,
+          "weather_code": 53,
+          "base_temp_max_c": 5.3,
+          "base_temp_min_c": 0.4,
+          "base_rain_mm": 5.8
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.4,
+          "temp_max_c": -1.2,
+          "temp_min_c": -5.3,
+          "wind_max_ms": 2.8,
+          "gust_max_ms": 13.4,
+          "weather_code": 55,
+          "base_temp_max_c": 1.4,
+          "base_temp_min_c": -2.7,
+          "base_rain_mm": 8.4
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 5.46,
+          "rain_mm": 0.0,
+          "temp_max_c": -2.6,
+          "temp_min_c": -6.0,
+          "wind_max_ms": 2.48,
+          "gust_max_ms": 11.4,
+          "weather_code": 73,
+          "base_temp_max_c": 0.0,
+          "base_temp_min_c": -3.4,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.8,
+          "temp_max_c": -0.2,
+          "temp_min_c": -4.6,
+          "wind_max_ms": 2.42,
+          "gust_max_ms": 11.2,
+          "weather_code": 51,
+          "base_temp_max_c": 2.4,
+          "base_temp_min_c": -2.0,
+          "base_rain_mm": 1.8
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -0.2,
+          "temp_min_c": -5.0,
+          "wind_max_ms": 1.0,
+          "gust_max_ms": 8.2,
+          "weather_code": 3,
+          "base_temp_max_c": 2.4,
+          "base_temp_min_c": -2.4,
+          "base_rain_mm": 0.0
+        }
+      ]
+    },
+    "jungle-jungle": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 12.0,
+          "temp_max_c": 10.6,
+          "temp_min_c": -0.2,
+          "wind_max_ms": 4.99,
+          "gust_max_ms": 21.4,
+          "weather_code": 63,
+          "base_temp_max_c": 13.6,
+          "base_temp_min_c": 2.7,
+          "base_rain_mm": 10.1
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": 0.9,
+          "temp_min_c": -3.6,
+          "wind_max_ms": 5.1,
+          "gust_max_ms": 23.1,
+          "weather_code": 3,
+          "base_temp_max_c": 4.2,
+          "base_temp_min_c": -0.4,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.7,
+          "temp_max_c": 4.8,
+          "temp_min_c": 0.2,
+          "wind_max_ms": 4.12,
+          "gust_max_ms": 17.9,
+          "weather_code": 61,
+          "base_temp_max_c": 7.7,
+          "base_temp_min_c": 1.0,
+          "base_rain_mm": 2.0
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 13.1,
+          "temp_max_c": 8.5,
+          "temp_min_c": 3.3,
+          "wind_max_ms": 2.33,
+          "gust_max_ms": 7.8,
+          "weather_code": 63,
+          "base_temp_max_c": 10.4,
+          "base_temp_min_c": 5.7,
+          "base_rain_mm": 13.9
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.3,
+          "temp_max_c": 3.7,
+          "temp_min_c": 2.7,
+          "wind_max_ms": 3.54,
+          "gust_max_ms": 9.5,
+          "weather_code": 53,
+          "base_temp_max_c": 6.5,
+          "base_temp_min_c": 5.4,
+          "base_rain_mm": 1.8
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.2,
+          "temp_max_c": 8.0,
+          "temp_min_c": 0.7,
+          "wind_max_ms": 3.01,
+          "gust_max_ms": 9.4,
+          "weather_code": 53,
+          "base_temp_max_c": 10.2,
+          "base_temp_min_c": 2.9,
+          "base_rain_mm": 4.2
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.6,
+          "temp_max_c": 4.1,
+          "temp_min_c": -1.5,
+          "wind_max_ms": 5.43,
+          "gust_max_ms": 14.3,
+          "weather_code": 51,
+          "base_temp_max_c": 6.2,
+          "base_temp_min_c": 0.6,
+          "base_rain_mm": 1.6
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 5.88,
+          "rain_mm": 0.2,
+          "temp_max_c": -1.2,
+          "temp_min_c": -2.8,
+          "wind_max_ms": 4.02,
+          "gust_max_ms": 11.2,
+          "weather_code": 73,
+          "base_temp_max_c": 1.0,
+          "base_temp_min_c": -0.7,
+          "base_rain_mm": 0.2
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.0,
+          "temp_max_c": 3.2,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 2.97,
+          "gust_max_ms": 9.3,
+          "weather_code": 51,
+          "base_temp_max_c": 5.3,
+          "base_temp_min_c": -0.3,
+          "base_rain_mm": 1.0
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.8,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 1.92,
+          "gust_max_ms": 8.7,
+          "weather_code": 45,
+          "base_temp_max_c": 5.0,
+          "base_temp_min_c": -0.3,
+          "base_rain_mm": 0.0
+        }
+      ]
+    },
+    "tengendai-kogen": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": 100,
+          "snow_quality": "パウダースノー",
+          "status": "全面滑走可"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": 150,
+          "snow_quality": "パウダースノー",
+          "status": "全面滑走可"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 150,
+          "snow_quality": "パウダースノー",
+          "status": "全面滑走可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 140,
+          "snow_quality": "アイスバーン",
+          "status": "全面滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 130,
+          "snow_quality": "アイスバーン",
+          "status": "全面滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 130,
+          "snow_quality": "乾雪",
+          "status": "全面滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 130,
+          "snow_quality": "乾雪",
+          "status": "全面滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 2.24,
+          "rain_mm": 7.5,
+          "temp_max_c": 4.6,
+          "temp_min_c": -3.8,
+          "wind_max_ms": 4.17,
+          "gust_max_ms": 29.0,
+          "weather_code": 75,
+          "base_temp_max_c": 11.7,
+          "base_temp_min_c": 1.7,
+          "base_rain_mm": 8.2
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.35,
+          "rain_mm": 0.0,
+          "temp_max_c": -3.0,
+          "temp_min_c": -8.0,
+          "wind_max_ms": 4.46,
+          "gust_max_ms": 29.9,
+          "weather_code": 73,
+          "base_temp_max_c": 4.1,
+          "base_temp_min_c": -1.7,
+          "base_rain_mm": 0.1
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.3,
+          "temp_max_c": 1.6,
+          "temp_min_c": -3.7,
+          "wind_max_ms": 3.83,
+          "gust_max_ms": 29.4,
+          "weather_code": 51,
+          "base_temp_max_c": 8.1,
+          "base_temp_min_c": 2.9,
+          "base_rain_mm": 0.1
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 7.1,
+          "temp_max_c": 5.4,
+          "temp_min_c": 0.7,
+          "wind_max_ms": 3.54,
+          "gust_max_ms": 13.1,
+          "weather_code": 55,
+          "base_temp_max_c": 9.6,
+          "base_temp_min_c": 5.9,
+          "base_rain_mm": 6.0
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 13.0,
+          "temp_max_c": 2.9,
+          "temp_min_c": 0.2,
+          "wind_max_ms": 3.0,
+          "gust_max_ms": 12.1,
+          "weather_code": 63,
+          "base_temp_max_c": 7.5,
+          "base_temp_min_c": 4.7,
+          "base_rain_mm": 12.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 6.62,
+          "temp_max_c": 7.2,
+          "temp_min_c": -0.4,
+          "wind_max_ms": 3.62,
+          "gust_max_ms": 14.4,
+          "weather_code": 53,
+          "base_temp_max_c": 11.7,
+          "base_temp_min_c": 5.0,
+          "base_rain_mm": 6.97
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 1.61,
+          "rain_mm": 1.6,
+          "temp_max_c": -0.5,
+          "temp_min_c": -4.5,
+          "wind_max_ms": 4.29,
+          "gust_max_ms": 16.3,
+          "weather_code": 73,
+          "base_temp_max_c": 5.3,
+          "base_temp_min_c": 1.4,
+          "base_rain_mm": 3.9
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 11.62,
+          "rain_mm": 1.0,
+          "temp_max_c": -4.0,
+          "temp_min_c": -6.4,
+          "wind_max_ms": 2.62,
+          "gust_max_ms": 9.2,
+          "weather_code": 86,
+          "base_temp_max_c": 2.7,
+          "base_temp_min_c": 0.2,
+          "base_rain_mm": 12.6
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.21,
+          "rain_mm": 2.9,
+          "temp_max_c": -0.8,
+          "temp_min_c": -5.4,
+          "wind_max_ms": 2.69,
+          "gust_max_ms": 12.3,
+          "weather_code": 73,
+          "base_temp_max_c": 5.2,
+          "base_temp_min_c": 0.6,
+          "base_rain_mm": 3.2
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.84,
+          "rain_mm": 1.2,
+          "temp_max_c": -1.1,
+          "temp_min_c": -6.9,
+          "wind_max_ms": 1.01,
+          "gust_max_ms": 9.8,
+          "weather_code": 71,
+          "base_temp_max_c": 5.5,
+          "base_temp_min_c": -0.4,
+          "base_rain_mm": 1.8
+        }
+      ]
+    },
+    "zao-onsen": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 4.41,
+          "rain_mm": 13.0,
+          "temp_max_c": 6.7,
+          "temp_min_c": -3.5,
+          "wind_max_ms": 6.09,
+          "gust_max_ms": 24.3,
+          "weather_code": 75,
+          "base_temp_max_c": 13.0,
+          "base_temp_min_c": 2.6,
+          "base_rain_mm": 15.0
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": -2.1,
+          "temp_min_c": -7.3,
+          "wind_max_ms": 6.22,
+          "gust_max_ms": 26.7,
+          "weather_code": 3,
+          "base_temp_max_c": 4.2,
+          "base_temp_min_c": -0.7,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.49,
+          "rain_mm": 0.7,
+          "temp_max_c": 2.0,
+          "temp_min_c": -3.3,
+          "wind_max_ms": 5.61,
+          "gust_max_ms": 24.6,
+          "weather_code": 73,
+          "base_temp_max_c": 7.4,
+          "base_temp_min_c": 2.6,
+          "base_rain_mm": 1.2
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 13.6,
+          "temp_max_c": 4.6,
+          "temp_min_c": 0.6,
+          "wind_max_ms": 3.04,
+          "gust_max_ms": 11.9,
+          "weather_code": 63,
+          "base_temp_max_c": 9.5,
+          "base_temp_min_c": 5.4,
+          "base_rain_mm": 13.5
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 4.2,
+          "rain_mm": 0.0,
+          "temp_max_c": 0.6,
+          "temp_min_c": -0.7,
+          "wind_max_ms": 4.03,
+          "gust_max_ms": 10.0,
+          "weather_code": 75,
+          "base_temp_max_c": 6.3,
+          "base_temp_min_c": 4.9,
+          "base_rain_mm": 4.8
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.18,
+          "temp_max_c": 5.5,
+          "temp_min_c": -2.1,
+          "wind_max_ms": 2.65,
+          "gust_max_ms": 9.9,
+          "weather_code": 53,
+          "base_temp_max_c": 10.4,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 3.28
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.14,
+          "rain_mm": 0.6,
+          "temp_max_c": 0.2,
+          "temp_min_c": -4.5,
+          "wind_max_ms": 3.38,
+          "gust_max_ms": 13.3,
+          "weather_code": 71,
+          "base_temp_max_c": 6.5,
+          "base_temp_min_c": 1.9,
+          "base_rain_mm": 0.2
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 8.47,
+          "rain_mm": 0.0,
+          "temp_max_c": -4.6,
+          "temp_min_c": -6.9,
+          "wind_max_ms": 2.11,
+          "gust_max_ms": 7.5,
+          "weather_code": 75,
+          "base_temp_max_c": 1.8,
+          "base_temp_min_c": -0.4,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.1,
+          "temp_max_c": -0.6,
+          "temp_min_c": -6.0,
+          "wind_max_ms": 2.09,
+          "gust_max_ms": 9.3,
+          "weather_code": 51,
+          "base_temp_max_c": 6.4,
+          "base_temp_min_c": -0.1,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": -2.2,
+          "temp_min_c": -7.0,
+          "wind_max_ms": 0.74,
+          "gust_max_ms": 7.1,
+          "weather_code": 51,
+          "base_temp_max_c": 5.2,
+          "base_temp_min_c": -0.8,
+          "base_rain_mm": 0.6
+        }
+      ]
+    },
+    "gala-yuzawa": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 18.0,
+          "temp_max_c": 12.9,
+          "temp_min_c": 1.3,
+          "wind_max_ms": 4.4,
+          "gust_max_ms": 17.5,
+          "weather_code": 63,
+          "base_temp_max_c": 17.9,
+          "base_temp_min_c": 6.5,
+          "base_rain_mm": 13.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.84,
+          "rain_mm": 4.1,
+          "temp_max_c": 5.2,
+          "temp_min_c": -1.7,
+          "wind_max_ms": 4.21,
+          "gust_max_ms": 17.1,
+          "weather_code": 75,
+          "base_temp_max_c": 9.5,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 2.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": 9.2,
+          "temp_min_c": 0.7,
+          "wind_max_ms": 3.2,
+          "gust_max_ms": 16.0,
+          "weather_code": 51,
+          "base_temp_max_c": 14.3,
+          "base_temp_min_c": 3.8,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.5,
+          "temp_max_c": 8.8,
+          "temp_min_c": 6.0,
+          "wind_max_ms": 3.5,
+          "gust_max_ms": 17.4,
+          "weather_code": 63,
+          "base_temp_max_c": 13.5,
+          "base_temp_min_c": 10.2,
+          "base_rain_mm": 11.1
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 21.4,
+          "temp_max_c": 9.6,
+          "temp_min_c": 6.2,
+          "wind_max_ms": 3.41,
+          "gust_max_ms": 15.4,
+          "weather_code": 63,
+          "base_temp_max_c": 14.1,
+          "base_temp_min_c": 9.4,
+          "base_rain_mm": 19.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.9,
+          "temp_max_c": 8.2,
+          "temp_min_c": 4.0,
+          "wind_max_ms": 3.7,
+          "gust_max_ms": 13.7,
+          "weather_code": 80,
+          "base_temp_max_c": 12.3,
+          "base_temp_min_c": 8.8,
+          "base_rain_mm": 8.95
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.5,
+          "temp_max_c": 4.0,
+          "temp_min_c": 1.4,
+          "wind_max_ms": 2.78,
+          "gust_max_ms": 8.1,
+          "weather_code": 53,
+          "base_temp_max_c": 8.8,
+          "base_temp_min_c": 5.0,
+          "base_rain_mm": 11.0
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 1.05,
+          "rain_mm": 11.7,
+          "temp_max_c": 7.0,
+          "temp_min_c": 0.4,
+          "wind_max_ms": 3.73,
+          "gust_max_ms": 13.0,
+          "weather_code": 73,
+          "base_temp_max_c": 8.4,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 13.1
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.1,
+          "temp_max_c": 6.3,
+          "temp_min_c": 1.8,
+          "wind_max_ms": 2.75,
+          "gust_max_ms": 12.8,
+          "weather_code": 55,
+          "base_temp_max_c": 11.2,
+          "base_temp_min_c": 6.4,
+          "base_rain_mm": 3.7
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.8,
+          "temp_max_c": 6.0,
+          "temp_min_c": 0.4,
+          "wind_max_ms": 2.02,
+          "gust_max_ms": 9.5,
+          "weather_code": 53,
+          "base_temp_max_c": 11.9,
+          "base_temp_min_c": 2.3,
+          "base_rain_mm": 3.0
+        }
+      ]
+    },
+    "iwappara": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 15.3,
+          "temp_max_c": 13.9,
+          "temp_min_c": 2.6,
+          "wind_max_ms": 5.2,
+          "gust_max_ms": 18.0,
+          "weather_code": 65,
+          "base_temp_max_c": 17.6,
+          "base_temp_min_c": 6.2,
+          "base_rain_mm": 13.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.8,
+          "temp_max_c": 6.5,
+          "temp_min_c": -0.5,
+          "wind_max_ms": 4.7,
+          "gust_max_ms": 16.1,
+          "weather_code": 61,
+          "base_temp_max_c": 9.2,
+          "base_temp_min_c": 3.5,
+          "base_rain_mm": 2.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.4,
+          "temp_max_c": 9.9,
+          "temp_min_c": 1.0,
+          "wind_max_ms": 3.49,
+          "gust_max_ms": 15.2,
+          "weather_code": 51,
+          "base_temp_max_c": 14.0,
+          "base_temp_min_c": 3.5,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.2,
+          "temp_max_c": 9.5,
+          "temp_min_c": 5.9,
+          "wind_max_ms": 4.02,
+          "gust_max_ms": 15.5,
+          "weather_code": 61,
+          "base_temp_max_c": 13.3,
+          "base_temp_min_c": 9.9,
+          "base_rain_mm": 11.1
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 18.4,
+          "temp_max_c": 9.7,
+          "temp_min_c": 7.2,
+          "wind_max_ms": 3.71,
+          "gust_max_ms": 13.2,
+          "weather_code": 63,
+          "base_temp_max_c": 13.8,
+          "base_temp_min_c": 9.1,
+          "base_rain_mm": 19.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.58,
+          "temp_max_c": 9.0,
+          "temp_min_c": 4.9,
+          "wind_max_ms": 2.99,
+          "gust_max_ms": 11.1,
+          "weather_code": 80,
+          "base_temp_max_c": 12.1,
+          "base_temp_min_c": 8.6,
+          "base_rain_mm": 8.95
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.9,
+          "temp_max_c": 4.9,
+          "temp_min_c": 2.0,
+          "wind_max_ms": 2.43,
+          "gust_max_ms": 7.1,
+          "weather_code": 53,
+          "base_temp_max_c": 8.6,
+          "base_temp_min_c": 4.7,
+          "base_rain_mm": 11.0
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.0,
+          "rain_mm": 11.8,
+          "temp_max_c": 7.1,
+          "temp_min_c": 0.2,
+          "wind_max_ms": 2.26,
+          "gust_max_ms": 9.3,
+          "weather_code": 55,
+          "base_temp_max_c": 8.2,
+          "base_temp_min_c": 3.8,
+          "base_rain_mm": 13.1
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.0,
+          "temp_max_c": 6.8,
+          "temp_min_c": 3.4,
+          "wind_max_ms": 2.0,
+          "gust_max_ms": 9.2,
+          "weather_code": 55,
+          "base_temp_max_c": 11.0,
+          "base_temp_min_c": 6.2,
+          "base_rain_mm": 3.7
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.6,
+          "temp_max_c": 8.2,
+          "temp_min_c": -0.1,
+          "wind_max_ms": 1.03,
+          "gust_max_ms": 7.5,
+          "weather_code": 53,
+          "base_temp_max_c": 11.7,
+          "base_temp_min_c": 2.1,
+          "base_rain_mm": 3.0
+        }
+      ]
+    },
+    "kagura-ski-resort": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 50,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 50,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 50,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 50,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 4.34,
+          "rain_mm": 9.5,
+          "temp_max_c": 8.7,
+          "temp_min_c": -2.9,
+          "wind_max_ms": 4.92,
+          "gust_max_ms": 21.1,
+          "weather_code": 75,
+          "base_temp_max_c": 16.2,
+          "base_temp_min_c": 4.8,
+          "base_rain_mm": 13.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 3.71,
+          "rain_mm": 0.0,
+          "temp_max_c": 3.0,
+          "temp_min_c": -6.1,
+          "wind_max_ms": 4.52,
+          "gust_max_ms": 21.1,
+          "weather_code": 75,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 2.0,
+          "base_rain_mm": 2.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.28,
+          "rain_mm": 0.1,
+          "temp_max_c": 5.9,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 3.61,
+          "gust_max_ms": 15.2,
+          "weather_code": 73,
+          "base_temp_max_c": 12.6,
+          "base_temp_min_c": 2.1,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 7.8,
+          "temp_max_c": 5.4,
+          "temp_min_c": 0.6,
+          "wind_max_ms": 3.3,
+          "gust_max_ms": 17.4,
+          "weather_code": 61,
+          "base_temp_max_c": 11.8,
+          "base_temp_min_c": 8.5,
+          "base_rain_mm": 11.1
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 19.6,
+          "temp_max_c": 4.7,
+          "temp_min_c": 2.4,
+          "wind_max_ms": 3.2,
+          "gust_max_ms": 13.5,
+          "weather_code": 63,
+          "base_temp_max_c": 12.4,
+          "base_temp_min_c": 7.7,
+          "base_rain_mm": 19.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.65,
+          "temp_max_c": 6.5,
+          "temp_min_c": 0.0,
+          "wind_max_ms": 4.0,
+          "gust_max_ms": 13.1,
+          "weather_code": 53,
+          "base_temp_max_c": 11.3,
+          "base_temp_min_c": 7.7,
+          "base_rain_mm": 12.58
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.63,
+          "rain_mm": 2.6,
+          "temp_max_c": 0.4,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 3.13,
+          "gust_max_ms": 10.1,
+          "weather_code": 71,
+          "base_temp_max_c": 7.6,
+          "base_temp_min_c": 4.5,
+          "base_rain_mm": 13.8
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 3.22,
+          "rain_mm": 8.7,
+          "temp_max_c": 1.5,
+          "temp_min_c": -2.3,
+          "wind_max_ms": 4.72,
+          "gust_max_ms": 13.7,
+          "weather_code": 73,
+          "base_temp_max_c": 8.6,
+          "base_temp_min_c": 2.8,
+          "base_rain_mm": 12.0
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.56,
+          "rain_mm": 2.2,
+          "temp_max_c": 2.4,
+          "temp_min_c": -3.8,
+          "wind_max_ms": 3.51,
+          "gust_max_ms": 13.4,
+          "weather_code": 73,
+          "base_temp_max_c": 9.8,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 4.1
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.38,
+          "rain_mm": 3.8,
+          "temp_max_c": 0.2,
+          "temp_min_c": -4.1,
+          "wind_max_ms": 2.73,
+          "gust_max_ms": 10.3,
+          "weather_code": 73,
+          "base_temp_max_c": 10.9,
+          "base_temp_min_c": 1.7,
+          "base_rain_mm": 4.0
+        }
+      ]
+    },
+    "kandatsu-kogen": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 13.6,
+          "temp_max_c": 14.0,
+          "temp_min_c": 2.4,
+          "wind_max_ms": 4.65,
+          "gust_max_ms": 17.5,
+          "weather_code": 63,
+          "base_temp_max_c": 17.2,
+          "base_temp_min_c": 5.9,
+          "base_rain_mm": 13.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.2,
+          "temp_max_c": 5.8,
+          "temp_min_c": -0.2,
+          "wind_max_ms": 4.25,
+          "gust_max_ms": 17.1,
+          "weather_code": 61,
+          "base_temp_max_c": 8.8,
+          "base_temp_min_c": 3.1,
+          "base_rain_mm": 2.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.4,
+          "temp_max_c": 10.0,
+          "temp_min_c": 0.7,
+          "wind_max_ms": 3.1,
+          "gust_max_ms": 16.0,
+          "weather_code": 51,
+          "base_temp_max_c": 13.6,
+          "base_temp_min_c": 3.2,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.3,
+          "temp_max_c": 9.8,
+          "temp_min_c": 5.9,
+          "wind_max_ms": 3.44,
+          "gust_max_ms": 17.4,
+          "weather_code": 63,
+          "base_temp_max_c": 12.9,
+          "base_temp_min_c": 9.5,
+          "base_rain_mm": 11.1
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 18.9,
+          "temp_max_c": 10.0,
+          "temp_min_c": 6.6,
+          "wind_max_ms": 3.32,
+          "gust_max_ms": 15.4,
+          "weather_code": 63,
+          "base_temp_max_c": 13.4,
+          "base_temp_min_c": 8.7,
+          "base_rain_mm": 19.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.9,
+          "temp_max_c": 9.4,
+          "temp_min_c": 5.2,
+          "wind_max_ms": 3.7,
+          "gust_max_ms": 13.7,
+          "weather_code": 80,
+          "base_temp_max_c": 11.7,
+          "base_temp_min_c": 8.2,
+          "base_rain_mm": 8.95
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.5,
+          "temp_max_c": 5.2,
+          "temp_min_c": 2.6,
+          "wind_max_ms": 2.78,
+          "gust_max_ms": 8.1,
+          "weather_code": 53,
+          "base_temp_max_c": 8.2,
+          "base_temp_min_c": 4.3,
+          "base_rain_mm": 11.0
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.0,
+          "rain_mm": 13.2,
+          "temp_max_c": 8.2,
+          "temp_min_c": 1.6,
+          "wind_max_ms": 3.73,
+          "gust_max_ms": 13.0,
+          "weather_code": 55,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 3.4,
+          "base_rain_mm": 13.1
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.1,
+          "temp_max_c": 7.5,
+          "temp_min_c": 3.0,
+          "wind_max_ms": 2.75,
+          "gust_max_ms": 12.8,
+          "weather_code": 55,
+          "base_temp_max_c": 10.6,
+          "base_temp_min_c": 5.8,
+          "base_rain_mm": 3.7
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.8,
+          "temp_max_c": 7.2,
+          "temp_min_c": 1.6,
+          "wind_max_ms": 2.02,
+          "gust_max_ms": 9.5,
+          "weather_code": 53,
+          "base_temp_max_c": 11.3,
+          "base_temp_min_c": 1.7,
+          "base_rain_mm": 3.0
+        }
+      ]
+    },
+    "lotte-arai": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 41.9,
+          "temp_max_c": 11.8,
+          "temp_min_c": 0.4,
+          "wind_max_ms": 4.17,
+          "gust_max_ms": 18.6,
+          "weather_code": 65,
+          "base_temp_max_c": 17.8,
+          "base_temp_min_c": 6.7,
+          "base_rain_mm": 36.2
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 3.36,
+          "rain_mm": 4.4,
+          "temp_max_c": 4.0,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 3.76,
+          "gust_max_ms": 17.2,
+          "weather_code": 75,
+          "base_temp_max_c": 9.4,
+          "base_temp_min_c": 5.0,
+          "base_rain_mm": 6.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.9,
+          "temp_max_c": 10.1,
+          "temp_min_c": 2.9,
+          "wind_max_ms": 3.83,
+          "gust_max_ms": 11.5,
+          "weather_code": 53,
+          "base_temp_max_c": 16.3,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 0.8
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 28.2,
+          "temp_max_c": 7.5,
+          "temp_min_c": 5.0,
+          "wind_max_ms": 1.88,
+          "gust_max_ms": 19.9,
+          "weather_code": 65,
+          "base_temp_max_c": 12.8,
+          "base_temp_min_c": 10.1,
+          "base_rain_mm": 25.4
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 16.1,
+          "temp_max_c": 9.3,
+          "temp_min_c": 4.0,
+          "wind_max_ms": 2.0,
+          "gust_max_ms": 5.1,
+          "weather_code": 63,
+          "base_temp_max_c": 13.2,
+          "base_temp_min_c": 9.0,
+          "base_rain_mm": 19.0
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 16.0,
+          "temp_max_c": 7.1,
+          "temp_min_c": 2.9,
+          "wind_max_ms": 2.3,
+          "gust_max_ms": 7.5,
+          "weather_code": 81,
+          "base_temp_max_c": 12.2,
+          "base_temp_min_c": 9.4,
+          "base_rain_mm": 19.15
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.84,
+          "rain_mm": 10.1,
+          "temp_max_c": 2.9,
+          "temp_min_c": -0.8,
+          "wind_max_ms": 1.65,
+          "gust_max_ms": 7.2,
+          "weather_code": 73,
+          "base_temp_max_c": 9.4,
+          "base_temp_min_c": 5.6,
+          "base_rain_mm": 13.2
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 8.82,
+          "rain_mm": 4.5,
+          "temp_max_c": 2.9,
+          "temp_min_c": -2.2,
+          "wind_max_ms": 0.83,
+          "gust_max_ms": 5.7,
+          "weather_code": 86,
+          "base_temp_max_c": 8.9,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 12.4
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.9,
+          "temp_max_c": 3.1,
+          "temp_min_c": -1.8,
+          "wind_max_ms": 1.14,
+          "gust_max_ms": 6.9,
+          "weather_code": 53,
+          "base_temp_max_c": 10.6,
+          "base_temp_min_c": 4.5,
+          "base_rain_mm": 3.1
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.6,
+          "temp_max_c": 4.5,
+          "temp_min_c": -1.8,
+          "wind_max_ms": 1.26,
+          "gust_max_ms": 6.6,
+          "weather_code": 51,
+          "base_temp_max_c": 10.8,
+          "base_temp_min_c": 4.5,
+          "base_rain_mm": 2.4
+        }
+      ]
+    },
+    "myoko-suginohara": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 3.15,
+          "rain_mm": 18.2,
+          "temp_max_c": 7.4,
+          "temp_min_c": -2.6,
+          "wind_max_ms": 3.55,
+          "gust_max_ms": 20.4,
+          "weather_code": 75,
+          "base_temp_max_c": 14.7,
+          "base_temp_min_c": 4.4,
+          "base_rain_mm": 15.8
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.96,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.0,
+          "temp_min_c": -5.9,
+          "wind_max_ms": 3.48,
+          "gust_max_ms": 20.0,
+          "weather_code": 75,
+          "base_temp_max_c": 7.7,
+          "base_temp_min_c": 1.8,
+          "base_rain_mm": 1.7
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.0,
+          "temp_max_c": 6.3,
+          "temp_min_c": -1.4,
+          "wind_max_ms": 2.45,
+          "gust_max_ms": 12.8,
+          "weather_code": 53,
+          "base_temp_max_c": 13.1,
+          "base_temp_min_c": 3.2,
+          "base_rain_mm": 0.8
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 16.6,
+          "temp_max_c": 6.4,
+          "temp_min_c": 2.2,
+          "wind_max_ms": 2.9,
+          "gust_max_ms": 24.2,
+          "weather_code": 63,
+          "base_temp_max_c": 12.0,
+          "base_temp_min_c": 8.6,
+          "base_rain_mm": 15.0
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 16.8,
+          "temp_max_c": 5.5,
+          "temp_min_c": 2.4,
+          "wind_max_ms": 2.62,
+          "gust_max_ms": 9.4,
+          "weather_code": 63,
+          "base_temp_max_c": 11.7,
+          "base_temp_min_c": 7.2,
+          "base_rain_mm": 15.3
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.95,
+          "temp_max_c": 4.5,
+          "temp_min_c": -0.7,
+          "wind_max_ms": 3.05,
+          "gust_max_ms": 10.4,
+          "weather_code": 81,
+          "base_temp_max_c": 11.0,
+          "base_temp_min_c": 6.8,
+          "base_rain_mm": 8.85
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 1.89,
+          "rain_mm": 3.1,
+          "temp_max_c": -0.7,
+          "temp_min_c": -4.0,
+          "wind_max_ms": 2.14,
+          "gust_max_ms": 9.2,
+          "weather_code": 73,
+          "base_temp_max_c": 6.8,
+          "base_temp_min_c": 3.2,
+          "base_rain_mm": 5.8
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 5.67,
+          "rain_mm": 6.5,
+          "temp_max_c": 1.4,
+          "temp_min_c": -4.5,
+          "wind_max_ms": 1.87,
+          "gust_max_ms": 8.3,
+          "weather_code": 86,
+          "base_temp_max_c": 7.3,
+          "base_temp_min_c": 1.6,
+          "base_rain_mm": 16.7
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.3,
+          "temp_max_c": 0.2,
+          "temp_min_c": -4.5,
+          "wind_max_ms": 1.19,
+          "gust_max_ms": 8.1,
+          "weather_code": 53,
+          "base_temp_max_c": 7.2,
+          "base_temp_min_c": 2.9,
+          "base_rain_mm": 3.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 1.54,
+          "rain_mm": 2.0,
+          "temp_max_c": 1.4,
+          "temp_min_c": -4.5,
+          "wind_max_ms": 1.46,
+          "gust_max_ms": 6.4,
+          "weather_code": 73,
+          "base_temp_max_c": 8.9,
+          "base_temp_min_c": 2.9,
+          "base_rain_mm": 4.2
+        }
+      ]
+    },
+    "naeba": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 1.19,
+          "rain_mm": 9.7,
+          "temp_max_c": 8.9,
+          "temp_min_c": -2.2,
+          "wind_max_ms": 5.46,
+          "gust_max_ms": 21.1,
+          "weather_code": 75,
+          "base_temp_max_c": 14.7,
+          "base_temp_min_c": 3.1,
+          "base_rain_mm": 11.4
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 2.38,
+          "rain_mm": 0.0,
+          "temp_max_c": 4.5,
+          "temp_min_c": -5.7,
+          "wind_max_ms": 5.25,
+          "gust_max_ms": 21.1,
+          "weather_code": 75,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 0.1,
+          "base_rain_mm": 3.5
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.07,
+          "rain_mm": 0.5,
+          "temp_max_c": 7.9,
+          "temp_min_c": -0.9,
+          "wind_max_ms": 4.25,
+          "gust_max_ms": 15.2,
+          "weather_code": 71,
+          "base_temp_max_c": 11.1,
+          "base_temp_min_c": 0.6,
+          "base_rain_mm": 0.5
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 6.7,
+          "temp_max_c": 6.6,
+          "temp_min_c": 0.4,
+          "wind_max_ms": 3.2,
+          "gust_max_ms": 17.4,
+          "weather_code": 61,
+          "base_temp_max_c": 10.6,
+          "base_temp_min_c": 6.0,
+          "base_rain_mm": 7.4
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 18.1,
+          "temp_max_c": 5.2,
+          "temp_min_c": 2.8,
+          "wind_max_ms": 2.91,
+          "gust_max_ms": 13.5,
+          "weather_code": 63,
+          "base_temp_max_c": 10.0,
+          "base_temp_min_c": 7.8,
+          "base_rain_mm": 17.8
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.65,
+          "temp_max_c": 6.9,
+          "temp_min_c": 0.4,
+          "wind_max_ms": 4.0,
+          "gust_max_ms": 13.1,
+          "weather_code": 53,
+          "base_temp_max_c": 10.0,
+          "base_temp_min_c": 5.8,
+          "base_rain_mm": 9.9
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.49,
+          "rain_mm": 2.8,
+          "temp_max_c": 0.7,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 3.13,
+          "gust_max_ms": 10.1,
+          "weather_code": 71,
+          "base_temp_max_c": 5.8,
+          "base_temp_min_c": 3.3,
+          "base_rain_mm": 8.5
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 3.22,
+          "rain_mm": 8.7,
+          "temp_max_c": 1.9,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 4.72,
+          "gust_max_ms": 13.7,
+          "weather_code": 73,
+          "base_temp_max_c": 8.8,
+          "base_temp_min_c": 2.3,
+          "base_rain_mm": 13.2
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.56,
+          "rain_mm": 2.2,
+          "temp_max_c": 2.8,
+          "temp_min_c": -3.4,
+          "wind_max_ms": 3.51,
+          "gust_max_ms": 13.4,
+          "weather_code": 73,
+          "base_temp_max_c": 8.1,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 4.1
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.31,
+          "rain_mm": 3.9,
+          "temp_max_c": 0.6,
+          "temp_min_c": -3.7,
+          "wind_max_ms": 2.73,
+          "gust_max_ms": 10.3,
+          "weather_code": 73,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 2.3,
+          "base_rain_mm": 4.8
+        }
+      ]
+    },
+    "seki-hot-spring-ski-area": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 31.1,
+          "temp_max_c": 11.7,
+          "temp_min_c": 1.3,
+          "wind_max_ms": 3.84,
+          "gust_max_ms": 18.6,
+          "weather_code": 65,
+          "base_temp_max_c": 13.6,
+          "base_temp_min_c": 2.3,
+          "base_rain_mm": 41.9
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.35,
+          "rain_mm": 5.0,
+          "temp_max_c": 5.7,
+          "temp_min_c": -1.8,
+          "wind_max_ms": 3.78,
+          "gust_max_ms": 17.2,
+          "weather_code": 73,
+          "base_temp_max_c": 5.9,
+          "base_temp_min_c": -0.2,
+          "base_rain_mm": 9.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.1,
+          "temp_max_c": 10.5,
+          "temp_min_c": 2.8,
+          "wind_max_ms": 3.31,
+          "gust_max_ms": 11.5,
+          "weather_code": 53,
+          "base_temp_max_c": 12.0,
+          "base_temp_min_c": 4.7,
+          "base_rain_mm": 0.9
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 22.5,
+          "temp_max_c": 9.4,
+          "temp_min_c": 6.1,
+          "wind_max_ms": 2.72,
+          "gust_max_ms": 19.9,
+          "weather_code": 63,
+          "base_temp_max_c": 9.3,
+          "base_temp_min_c": 6.8,
+          "base_rain_mm": 28.2
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 16.0,
+          "temp_max_c": 10.1,
+          "temp_min_c": 6.0,
+          "wind_max_ms": 2.86,
+          "gust_max_ms": 5.1,
+          "weather_code": 63,
+          "base_temp_max_c": 11.1,
+          "base_temp_min_c": 5.8,
+          "base_rain_mm": 16.1
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 16.0,
+          "temp_max_c": 8.2,
+          "temp_min_c": 4.1,
+          "wind_max_ms": 2.3,
+          "gust_max_ms": 7.5,
+          "weather_code": 81,
+          "base_temp_max_c": 9.3,
+          "base_temp_min_c": 5.0,
+          "base_rain_mm": 8.85
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 1.05,
+          "rain_mm": 9.8,
+          "temp_max_c": 4.0,
+          "temp_min_c": 0.4,
+          "wind_max_ms": 1.65,
+          "gust_max_ms": 7.2,
+          "weather_code": 73,
+          "base_temp_max_c": 5.0,
+          "base_temp_min_c": 1.5,
+          "base_rain_mm": 5.8
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 8.82,
+          "rain_mm": 4.5,
+          "temp_max_c": 4.0,
+          "temp_min_c": -1.1,
+          "wind_max_ms": 0.83,
+          "gust_max_ms": 5.7,
+          "weather_code": 86,
+          "base_temp_max_c": 5.6,
+          "base_temp_min_c": -0.1,
+          "base_rain_mm": 10.4
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.9,
+          "temp_max_c": 4.3,
+          "temp_min_c": -0.7,
+          "wind_max_ms": 1.14,
+          "gust_max_ms": 6.9,
+          "weather_code": 53,
+          "base_temp_max_c": 5.5,
+          "base_temp_min_c": 1.2,
+          "base_rain_mm": 3.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.6,
+          "temp_max_c": 5.6,
+          "temp_min_c": -0.7,
+          "wind_max_ms": 1.26,
+          "gust_max_ms": 6.6,
+          "weather_code": 51,
+          "base_temp_max_c": 7.1,
+          "base_temp_min_c": 1.2,
+          "base_rain_mm": 4.2
+        }
+      ]
+    },
+    "hunter-mountain": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 50,
+          "snow_quality": "人工雪",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.3,
+          "temp_max_c": 8.4,
+          "temp_min_c": -1.3,
+          "wind_max_ms": 4.46,
+          "gust_max_ms": 27.0,
+          "weather_code": 51,
+          "base_temp_max_c": 11.7,
+          "base_temp_min_c": 2.0,
+          "base_rain_mm": 0.3
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": 3.8,
+          "temp_min_c": -4.7,
+          "wind_max_ms": 5.33,
+          "gust_max_ms": 26.9,
+          "weather_code": 1,
+          "base_temp_max_c": 7.0,
+          "base_temp_min_c": -1.4,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.1,
+          "temp_max_c": 8.1,
+          "temp_min_c": -3.8,
+          "wind_max_ms": 2.48,
+          "gust_max_ms": 16.1,
+          "weather_code": 51,
+          "base_temp_max_c": 11.3,
+          "base_temp_min_c": -0.5,
+          "base_rain_mm": 0.1
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.4,
+          "temp_max_c": 7.3,
+          "temp_min_c": 1.7,
+          "wind_max_ms": 2.06,
+          "gust_max_ms": 10.5,
+          "weather_code": 53,
+          "base_temp_max_c": 10.6,
+          "base_temp_min_c": 4.9,
+          "base_rain_mm": 2.4
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 17.2,
+          "temp_max_c": 3.1,
+          "temp_min_c": 1.9,
+          "wind_max_ms": 1.89,
+          "gust_max_ms": 9.5,
+          "weather_code": 63,
+          "base_temp_max_c": 6.4,
+          "base_temp_min_c": 5.1,
+          "base_rain_mm": 17.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.8,
+          "temp_max_c": 7.8,
+          "temp_min_c": 1.1,
+          "wind_max_ms": 5.52,
+          "gust_max_ms": 14.2,
+          "weather_code": 80,
+          "base_temp_max_c": 11.1,
+          "base_temp_min_c": 4.3,
+          "base_rain_mm": 1.8
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.6,
+          "temp_max_c": 1.1,
+          "temp_min_c": -2.9,
+          "wind_max_ms": 4.88,
+          "gust_max_ms": 13.6,
+          "weather_code": 53,
+          "base_temp_max_c": 4.3,
+          "base_temp_min_c": 0.4,
+          "base_rain_mm": 4.6
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 1.26,
+          "rain_mm": 8.5,
+          "temp_max_c": -1.0,
+          "temp_min_c": -3.3,
+          "wind_max_ms": 1.73,
+          "gust_max_ms": 6.2,
+          "weather_code": 85,
+          "base_temp_max_c": 2.2,
+          "base_temp_min_c": -0.0,
+          "base_rain_mm": 10.3
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.8,
+          "temp_max_c": 4.2,
+          "temp_min_c": -3.2,
+          "wind_max_ms": 3.36,
+          "gust_max_ms": 10.5,
+          "weather_code": 53,
+          "base_temp_max_c": 7.5,
+          "base_temp_min_c": 0.1,
+          "base_rain_mm": 2.8
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.2,
+          "temp_max_c": -0.6,
+          "temp_min_c": -4.1,
+          "wind_max_ms": 1.99,
+          "gust_max_ms": 6.7,
+          "weather_code": 53,
+          "base_temp_max_c": 2.6,
+          "base_temp_min_c": -0.9,
+          "base_rain_mm": 4.2
+        }
+      ]
+    },
+    "nekoma-mountain": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": 78,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": 70,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 70,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 58,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 58,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 54,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 54,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.7,
+          "temp_max_c": 8.8,
+          "temp_min_c": -0.4,
+          "wind_max_ms": 5.08,
+          "gust_max_ms": 21.4,
+          "weather_code": 63,
+          "base_temp_max_c": 13.1,
+          "base_temp_min_c": 3.9,
+          "base_rain_mm": 8.7
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.63,
+          "rain_mm": 0.0,
+          "temp_max_c": 0.1,
+          "temp_min_c": -4.0,
+          "wind_max_ms": 5.11,
+          "gust_max_ms": 21.0,
+          "weather_code": 73,
+          "base_temp_max_c": 4.4,
+          "base_temp_min_c": 0.1,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.3,
+          "temp_max_c": 4.6,
+          "temp_min_c": -0.3,
+          "wind_max_ms": 5.51,
+          "gust_max_ms": 19.9,
+          "weather_code": 51,
+          "base_temp_max_c": 8.6,
+          "base_temp_min_c": 0.4,
+          "base_rain_mm": 0.4
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 7.4,
+          "temp_max_c": 6.8,
+          "temp_min_c": 2.9,
+          "wind_max_ms": 2.15,
+          "gust_max_ms": 9.2,
+          "weather_code": 61,
+          "base_temp_max_c": 10.2,
+          "base_temp_min_c": 7.1,
+          "base_rain_mm": 6.7
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 14.7,
+          "temp_max_c": 4.0,
+          "temp_min_c": 2.7,
+          "wind_max_ms": 3.41,
+          "gust_max_ms": 8.2,
+          "weather_code": 63,
+          "base_temp_max_c": 8.5,
+          "base_temp_min_c": 7.5,
+          "base_rain_mm": 13.0
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 5.35,
+          "temp_max_c": 9.2,
+          "temp_min_c": 2.6,
+          "wind_max_ms": 2.92,
+          "gust_max_ms": 9.2,
+          "weather_code": 53,
+          "base_temp_max_c": 10.7,
+          "base_temp_min_c": 6.1,
+          "base_rain_mm": 6.93
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.49,
+          "rain_mm": 2.0,
+          "temp_max_c": 2.5,
+          "temp_min_c": -1.0,
+          "wind_max_ms": 3.57,
+          "gust_max_ms": 11.2,
+          "weather_code": 71,
+          "base_temp_max_c": 6.9,
+          "base_temp_min_c": 3.3,
+          "base_rain_mm": 3.4
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 9.17,
+          "rain_mm": 1.5,
+          "temp_max_c": 0.1,
+          "temp_min_c": -2.1,
+          "wind_max_ms": 1.98,
+          "gust_max_ms": 5.8,
+          "weather_code": 86,
+          "base_temp_max_c": 4.2,
+          "base_temp_min_c": 1.5,
+          "base_rain_mm": 12.5
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.8,
+          "temp_max_c": 2.1,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 2.15,
+          "gust_max_ms": 7.9,
+          "weather_code": 53,
+          "base_temp_max_c": 7.2,
+          "base_temp_min_c": 2.3,
+          "base_rain_mm": 2.8
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.4,
+          "temp_max_c": 3.3,
+          "temp_min_c": -3.3,
+          "wind_max_ms": 1.14,
+          "gust_max_ms": 5.9,
+          "weather_code": 51,
+          "base_temp_max_c": 7.5,
+          "base_temp_min_c": 0.7,
+          "base_rain_mm": 2.4
+        }
+      ]
+    },
+    "kawaba": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 30,
+          "snow_quality": "人工雪",
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 30,
+          "snow_quality": "人工雪",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 1.47,
+          "rain_mm": 2.4,
+          "temp_max_c": 7.1,
+          "temp_min_c": -2.7,
+          "wind_max_ms": 4.48,
+          "gust_max_ms": 23.3,
+          "weather_code": 75,
+          "base_temp_max_c": 11.2,
+          "base_temp_min_c": 2.2,
+          "base_rain_mm": 1.5
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.12,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.9,
+          "temp_min_c": -6.1,
+          "wind_max_ms": 5.23,
+          "gust_max_ms": 23.3,
+          "weather_code": 73,
+          "base_temp_max_c": 7.6,
+          "base_temp_min_c": -1.4,
+          "base_rain_mm": 0.6
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.42,
+          "rain_mm": 0.0,
+          "temp_max_c": 6.8,
+          "temp_min_c": -1.1,
+          "wind_max_ms": 4.1,
+          "gust_max_ms": 13.6,
+          "weather_code": 73,
+          "base_temp_max_c": 11.5,
+          "base_temp_min_c": 3.6,
+          "base_rain_mm": 0.5
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.8,
+          "temp_max_c": 7.9,
+          "temp_min_c": -0.3,
+          "wind_max_ms": 3.01,
+          "gust_max_ms": 13.3,
+          "weather_code": 61,
+          "base_temp_max_c": 13.1,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 2.8
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 20.5,
+          "temp_max_c": 3.5,
+          "temp_min_c": 2.0,
+          "wind_max_ms": 1.7,
+          "gust_max_ms": 7.7,
+          "weather_code": 63,
+          "base_temp_max_c": 6.9,
+          "base_temp_min_c": 5.6,
+          "base_rain_mm": 20.1
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.47,
+          "temp_max_c": 7.4,
+          "temp_min_c": -0.1,
+          "wind_max_ms": 3.05,
+          "gust_max_ms": 9.5,
+          "weather_code": 51,
+          "base_temp_max_c": 13.3,
+          "base_temp_min_c": 4.5,
+          "base_rain_mm": 2.18
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.0,
+          "temp_max_c": 0.5,
+          "temp_min_c": -2.3,
+          "wind_max_ms": 3.06,
+          "gust_max_ms": 9.7,
+          "weather_code": 51,
+          "base_temp_max_c": 6.4,
+          "base_temp_min_c": 2.6,
+          "base_rain_mm": 2.1
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 1.61,
+          "rain_mm": 10.9,
+          "temp_max_c": 0.3,
+          "temp_min_c": -2.7,
+          "wind_max_ms": 2.56,
+          "gust_max_ms": 8.0,
+          "weather_code": 73,
+          "base_temp_max_c": 4.1,
+          "base_temp_min_c": 2.2,
+          "base_rain_mm": 12.7
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.07,
+          "rain_mm": 2.0,
+          "temp_max_c": 1.4,
+          "temp_min_c": -3.9,
+          "wind_max_ms": 1.91,
+          "gust_max_ms": 7.8,
+          "weather_code": 71,
+          "base_temp_max_c": 7.2,
+          "base_temp_min_c": -0.3,
+          "base_rain_mm": 1.1
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 1.26,
+          "rain_mm": 4.2,
+          "temp_max_c": -0.9,
+          "temp_min_c": -6.3,
+          "wind_max_ms": 1.65,
+          "gust_max_ms": 7.9,
+          "weather_code": 73,
+          "base_temp_max_c": 4.6,
+          "base_temp_min_c": -1.8,
+          "base_rain_mm": 6.6
+        }
+      ]
+    },
+    "marunuma-kogen": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 50,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.28,
+          "rain_mm": 3.5,
+          "temp_max_c": 5.9,
+          "temp_min_c": -3.0,
+          "wind_max_ms": 4.61,
+          "gust_max_ms": 21.5,
+          "weather_code": 73,
+          "base_temp_max_c": 9.9,
+          "base_temp_min_c": 1.1,
+          "base_rain_mm": 2.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.9,
+          "temp_min_c": -7.2,
+          "wind_max_ms": 4.81,
+          "gust_max_ms": 24.5,
+          "weather_code": 2,
+          "base_temp_max_c": 6.4,
+          "base_temp_min_c": -3.1,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.42,
+          "rain_mm": 0.0,
+          "temp_max_c": 6.2,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 4.11,
+          "gust_max_ms": 14.6,
+          "weather_code": 73,
+          "base_temp_max_c": 10.1,
+          "base_temp_min_c": 1.0,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 10.3,
+          "temp_max_c": 7.6,
+          "temp_min_c": -0.5,
+          "wind_max_ms": 3.52,
+          "gust_max_ms": 17.0,
+          "weather_code": 63,
+          "base_temp_max_c": 11.5,
+          "base_temp_min_c": 3.9,
+          "base_rain_mm": 9.9
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 19.4,
+          "temp_max_c": 5.0,
+          "temp_min_c": 2.7,
+          "wind_max_ms": 1.71,
+          "gust_max_ms": 8.2,
+          "weather_code": 63,
+          "base_temp_max_c": 8.0,
+          "base_temp_min_c": 5.7,
+          "base_rain_mm": 19.6
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.1,
+          "temp_max_c": 9.4,
+          "temp_min_c": 0.0,
+          "wind_max_ms": 3.0,
+          "gust_max_ms": 8.9,
+          "weather_code": 53,
+          "base_temp_max_c": 13.3,
+          "base_temp_min_c": 3.9,
+          "base_rain_mm": 2.1
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.4,
+          "temp_max_c": 2.6,
+          "temp_min_c": -1.8,
+          "wind_max_ms": 2.35,
+          "gust_max_ms": 7.5,
+          "weather_code": 51,
+          "base_temp_max_c": 6.5,
+          "base_temp_min_c": 2.1,
+          "base_rain_mm": 2.4
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 2.45,
+          "rain_mm": 7.1,
+          "temp_max_c": -0.3,
+          "temp_min_c": -2.3,
+          "wind_max_ms": 2.21,
+          "gust_max_ms": 8.3,
+          "weather_code": 73,
+          "base_temp_max_c": 3.6,
+          "base_temp_min_c": 1.6,
+          "base_rain_mm": 10.6
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.28,
+          "rain_mm": 1.0,
+          "temp_max_c": 2.6,
+          "temp_min_c": -5.3,
+          "wind_max_ms": 1.63,
+          "gust_max_ms": 8.3,
+          "weather_code": 73,
+          "base_temp_max_c": 6.5,
+          "base_temp_min_c": -1.4,
+          "base_rain_mm": 1.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 3.78,
+          "rain_mm": 0.6,
+          "temp_max_c": 0.1,
+          "temp_min_c": -5.4,
+          "wind_max_ms": 1.7,
+          "gust_max_ms": 8.7,
+          "weather_code": 73,
+          "base_temp_max_c": 4.0,
+          "base_temp_min_c": -1.5,
+          "base_rain_mm": 6.0
+        }
+      ]
+    },
+    "minakami-hodaiki": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.8,
+          "temp_max_c": 10.4,
+          "temp_min_c": 0.3,
+          "wind_max_ms": 4.04,
+          "gust_max_ms": 23.3,
+          "weather_code": 63,
+          "base_temp_max_c": 14.0,
+          "base_temp_min_c": 4.2,
+          "base_rain_mm": 8.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.4,
+          "rain_mm": 0.7,
+          "temp_max_c": 5.7,
+          "temp_min_c": -3.4,
+          "wind_max_ms": 4.34,
+          "gust_max_ms": 23.3,
+          "weather_code": 73,
+          "base_temp_max_c": 9.2,
+          "base_temp_min_c": 0.7,
+          "base_rain_mm": 3.7
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": 9.2,
+          "temp_min_c": 1.0,
+          "wind_max_ms": 2.86,
+          "gust_max_ms": 13.6,
+          "weather_code": 51,
+          "base_temp_max_c": 12.8,
+          "base_temp_min_c": 5.0,
+          "base_rain_mm": 0.6
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 7.5,
+          "temp_max_c": 10.2,
+          "temp_min_c": 3.1,
+          "wind_max_ms": 2.56,
+          "gust_max_ms": 13.3,
+          "weather_code": 63,
+          "base_temp_max_c": 14.0,
+          "base_temp_min_c": 6.4,
+          "base_rain_mm": 6.4
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 21.1,
+          "temp_max_c": 6.9,
+          "temp_min_c": 5.3,
+          "wind_max_ms": 1.86,
+          "gust_max_ms": 7.7,
+          "weather_code": 63,
+          "base_temp_max_c": 9.7,
+          "base_temp_min_c": 8.4,
+          "base_rain_mm": 21.6
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.47,
+          "temp_max_c": 10.5,
+          "temp_min_c": 3.0,
+          "wind_max_ms": 3.05,
+          "gust_max_ms": 9.5,
+          "weather_code": 51,
+          "base_temp_max_c": 14.7,
+          "base_temp_min_c": 6.4,
+          "base_rain_mm": 2.0
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.0,
+          "temp_max_c": 3.5,
+          "temp_min_c": 0.7,
+          "wind_max_ms": 3.06,
+          "gust_max_ms": 9.7,
+          "weather_code": 51,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 4.2,
+          "base_rain_mm": 2.3
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 1.61,
+          "rain_mm": 10.9,
+          "temp_max_c": 3.3,
+          "temp_min_c": 0.3,
+          "wind_max_ms": 2.56,
+          "gust_max_ms": 8.0,
+          "weather_code": 73,
+          "base_temp_max_c": 6.4,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 13.1
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.07,
+          "rain_mm": 2.0,
+          "temp_max_c": 4.4,
+          "temp_min_c": -0.8,
+          "wind_max_ms": 1.91,
+          "gust_max_ms": 7.8,
+          "weather_code": 71,
+          "base_temp_max_c": 9.2,
+          "base_temp_min_c": 3.1,
+          "base_rain_mm": 1.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 1.26,
+          "rain_mm": 4.2,
+          "temp_max_c": 2.2,
+          "temp_min_c": -3.3,
+          "wind_max_ms": 1.65,
+          "gust_max_ms": 7.9,
+          "weather_code": 73,
+          "base_temp_max_c": 5.6,
+          "base_temp_min_c": -0.3,
+          "base_rain_mm": 7.8
+        }
+      ]
+    },
+    "minakami-kogen-ski-resort": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.6,
+          "temp_max_c": 11.3,
+          "temp_min_c": 1.5,
+          "wind_max_ms": 4.65,
+          "gust_max_ms": 28.1,
+          "weather_code": 63,
+          "base_temp_max_c": 13.8,
+          "base_temp_min_c": 4.1,
+          "base_rain_mm": 8.6
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.05,
+          "rain_mm": 2.2,
+          "temp_max_c": 6.5,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 4.79,
+          "gust_max_ms": 26.6,
+          "weather_code": 75,
+          "base_temp_max_c": 9.1,
+          "base_temp_min_c": 0.6,
+          "base_rain_mm": 3.7
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": 10.1,
+          "temp_min_c": 2.3,
+          "wind_max_ms": 2.82,
+          "gust_max_ms": 16.6,
+          "weather_code": 51,
+          "base_temp_max_c": 12.7,
+          "base_temp_min_c": 4.9,
+          "base_rain_mm": 0.6
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 6.4,
+          "temp_max_c": 11.3,
+          "temp_min_c": 3.7,
+          "wind_max_ms": 2.32,
+          "gust_max_ms": 11.2,
+          "weather_code": 63,
+          "base_temp_max_c": 13.9,
+          "base_temp_min_c": 6.3,
+          "base_rain_mm": 6.4
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 21.6,
+          "temp_max_c": 7.0,
+          "temp_min_c": 5.7,
+          "wind_max_ms": 1.96,
+          "gust_max_ms": 9.2,
+          "weather_code": 63,
+          "base_temp_max_c": 9.6,
+          "base_temp_min_c": 8.3,
+          "base_rain_mm": 21.6
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.55,
+          "temp_max_c": 10.4,
+          "temp_min_c": 3.6,
+          "wind_max_ms": 3.2,
+          "gust_max_ms": 10.8,
+          "weather_code": 53,
+          "base_temp_max_c": 14.6,
+          "base_temp_min_c": 6.3,
+          "base_rain_mm": 2.0
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.4,
+          "temp_max_c": 3.7,
+          "temp_min_c": 0.9,
+          "wind_max_ms": 3.29,
+          "gust_max_ms": 11.4,
+          "weather_code": 51,
+          "base_temp_max_c": 7.7,
+          "base_temp_min_c": 4.1,
+          "base_rain_mm": 2.3
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.84,
+          "rain_mm": 10.1,
+          "temp_max_c": 4.8,
+          "temp_min_c": 0.8,
+          "wind_max_ms": 2.86,
+          "gust_max_ms": 9.3,
+          "weather_code": 73,
+          "base_temp_max_c": 6.3,
+          "base_temp_min_c": 3.6,
+          "base_rain_mm": 13.1
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.2,
+          "temp_max_c": 4.9,
+          "temp_min_c": 0.8,
+          "wind_max_ms": 2.02,
+          "gust_max_ms": 8.6,
+          "weather_code": 53,
+          "base_temp_max_c": 9.1,
+          "base_temp_min_c": 3.0,
+          "base_rain_mm": 1.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.42,
+          "rain_mm": 7.2,
+          "temp_max_c": 3.0,
+          "temp_min_c": -1.8,
+          "wind_max_ms": 1.83,
+          "gust_max_ms": 8.9,
+          "weather_code": 71,
+          "base_temp_max_c": 5.5,
+          "base_temp_min_c": -0.4,
+          "base_rain_mm": 7.8
+        }
+      ]
+    },
+    "ogna-hotaka": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.42,
+          "rain_mm": 3.4,
+          "temp_max_c": 7.6,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 4.52,
+          "gust_max_ms": 18.4,
+          "weather_code": 73,
+          "base_temp_max_c": 11.6,
+          "base_temp_min_c": 2.0,
+          "base_rain_mm": 4.0
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.63,
+          "rain_mm": 0.0,
+          "temp_max_c": 3.6,
+          "temp_min_c": -5.7,
+          "wind_max_ms": 5.41,
+          "gust_max_ms": 20.5,
+          "weather_code": 73,
+          "base_temp_max_c": 7.7,
+          "base_temp_min_c": -1.6,
+          "base_rain_mm": 0.9
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.5,
+          "temp_max_c": 7.5,
+          "temp_min_c": -0.4,
+          "wind_max_ms": 4.6,
+          "gust_max_ms": 10.0,
+          "weather_code": 51,
+          "base_temp_max_c": 11.5,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 0.5
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 5.9,
+          "temp_max_c": 9.0,
+          "temp_min_c": -0.3,
+          "wind_max_ms": 3.0,
+          "gust_max_ms": 13.5,
+          "weather_code": 61,
+          "base_temp_max_c": 13.0,
+          "base_temp_min_c": 3.8,
+          "base_rain_mm": 5.9
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 21.2,
+          "temp_max_c": 3.8,
+          "temp_min_c": 2.1,
+          "wind_max_ms": 1.24,
+          "gust_max_ms": 8.2,
+          "weather_code": 63,
+          "base_temp_max_c": 7.9,
+          "base_temp_min_c": 6.2,
+          "base_rain_mm": 21.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.98,
+          "temp_max_c": 8.7,
+          "temp_min_c": 0.8,
+          "wind_max_ms": 2.92,
+          "gust_max_ms": 7.6,
+          "weather_code": 53,
+          "base_temp_max_c": 13.3,
+          "base_temp_min_c": 4.5,
+          "base_rain_mm": 2.18
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.3,
+          "temp_max_c": 2.0,
+          "temp_min_c": -0.8,
+          "wind_max_ms": 2.58,
+          "gust_max_ms": 7.2,
+          "weather_code": 51,
+          "base_temp_max_c": 6.4,
+          "base_temp_min_c": 2.6,
+          "base_rain_mm": 2.1
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 2.38,
+          "rain_mm": 8.7,
+          "temp_max_c": 1.4,
+          "temp_min_c": -1.4,
+          "wind_max_ms": 2.8,
+          "gust_max_ms": 8.0,
+          "weather_code": 73,
+          "base_temp_max_c": 4.1,
+          "base_temp_min_c": 2.2,
+          "base_rain_mm": 12.7
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.42,
+          "rain_mm": 1.4,
+          "temp_max_c": 2.7,
+          "temp_min_c": -3.6,
+          "wind_max_ms": 1.75,
+          "gust_max_ms": 7.8,
+          "weather_code": 73,
+          "base_temp_max_c": 7.2,
+          "base_temp_min_c": -0.4,
+          "base_rain_mm": 1.1
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.94,
+          "rain_mm": 1.8,
+          "temp_max_c": 0.9,
+          "temp_min_c": -4.8,
+          "wind_max_ms": 1.87,
+          "gust_max_ms": 8.6,
+          "weather_code": 73,
+          "base_temp_max_c": 4.6,
+          "base_temp_min_c": -1.9,
+          "base_rain_mm": 6.6
+        }
+      ]
+    },
+    "oze-iwakura": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.77,
+          "rain_mm": 7.5,
+          "temp_max_c": 8.4,
+          "temp_min_c": -1.7,
+          "wind_max_ms": 4.34,
+          "gust_max_ms": 18.4,
+          "weather_code": 73,
+          "base_temp_max_c": 13.1,
+          "base_temp_min_c": 3.9,
+          "base_rain_mm": 2.7
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.33,
+          "rain_mm": 0.0,
+          "temp_max_c": 3.8,
+          "temp_min_c": -5.4,
+          "wind_max_ms": 5.06,
+          "gust_max_ms": 20.5,
+          "weather_code": 73,
+          "base_temp_max_c": 9.4,
+          "base_temp_min_c": -0.0,
+          "base_rain_mm": 0.2
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": 7.6,
+          "temp_min_c": -0.4,
+          "wind_max_ms": 4.39,
+          "gust_max_ms": 10.0,
+          "weather_code": 51,
+          "base_temp_max_c": 13.0,
+          "base_temp_min_c": 4.5,
+          "base_rain_mm": 0.5
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 9.6,
+          "temp_max_c": 8.8,
+          "temp_min_c": 0.7,
+          "wind_max_ms": 2.98,
+          "gust_max_ms": 13.5,
+          "weather_code": 63,
+          "base_temp_max_c": 14.7,
+          "base_temp_min_c": 5.2,
+          "base_rain_mm": 7.3
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 22.1,
+          "temp_max_c": 5.4,
+          "temp_min_c": 3.4,
+          "wind_max_ms": 1.68,
+          "gust_max_ms": 8.2,
+          "weather_code": 63,
+          "base_temp_max_c": 9.3,
+          "base_temp_min_c": 7.4,
+          "base_rain_mm": 20.5
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.98,
+          "temp_max_c": 9.5,
+          "temp_min_c": 1.6,
+          "wind_max_ms": 2.92,
+          "gust_max_ms": 7.6,
+          "weather_code": 53,
+          "base_temp_max_c": 14.7,
+          "base_temp_min_c": 5.9,
+          "base_rain_mm": 2.18
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.3,
+          "temp_max_c": 2.8,
+          "temp_min_c": -0.0,
+          "wind_max_ms": 2.58,
+          "gust_max_ms": 7.2,
+          "weather_code": 51,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 2.1
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 1.26,
+          "rain_mm": 10.3,
+          "temp_max_c": 2.2,
+          "temp_min_c": -0.6,
+          "wind_max_ms": 2.8,
+          "gust_max_ms": 8.0,
+          "weather_code": 73,
+          "base_temp_max_c": 5.6,
+          "base_temp_min_c": 3.6,
+          "base_rain_mm": 12.7
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.42,
+          "rain_mm": 1.4,
+          "temp_max_c": 3.5,
+          "temp_min_c": -2.8,
+          "wind_max_ms": 1.75,
+          "gust_max_ms": 7.8,
+          "weather_code": 73,
+          "base_temp_max_c": 8.6,
+          "base_temp_min_c": 1.1,
+          "base_rain_mm": 1.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.52,
+          "rain_mm": 2.4,
+          "temp_max_c": 1.7,
+          "temp_min_c": -4.0,
+          "wind_max_ms": 1.87,
+          "gust_max_ms": 8.6,
+          "weather_code": 73,
+          "base_temp_max_c": 6.0,
+          "base_temp_min_c": -0.4,
+          "base_rain_mm": 6.6
+        }
+      ]
+    },
+    "hakuba-happo-one": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": 113,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": 113,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": 113,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 83,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 60,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 57,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 57,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 11.48,
+          "rain_mm": 39.0,
+          "temp_max_c": 5.7,
+          "temp_min_c": -3.2,
+          "wind_max_ms": 5.58,
+          "gust_max_ms": 24.4,
+          "weather_code": 75,
+          "base_temp_max_c": 13.5,
+          "base_temp_min_c": 3.7,
+          "base_rain_mm": 23.4
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 3.43,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.1,
+          "temp_min_c": -5.7,
+          "wind_max_ms": 4.83,
+          "gust_max_ms": 21.4,
+          "weather_code": 75,
+          "base_temp_max_c": 10.7,
+          "base_temp_min_c": 2.0,
+          "base_rain_mm": 1.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.9,
+          "temp_max_c": 4.5,
+          "temp_min_c": -1.2,
+          "wind_max_ms": 4.05,
+          "gust_max_ms": 19.3,
+          "weather_code": 55,
+          "base_temp_max_c": 14.3,
+          "base_temp_min_c": 3.4,
+          "base_rain_mm": 0.8
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 49.4,
+          "temp_max_c": 8.4,
+          "temp_min_c": 3.8,
+          "wind_max_ms": 4.59,
+          "gust_max_ms": 33.3,
+          "weather_code": 65,
+          "base_temp_max_c": 14.5,
+          "base_temp_min_c": 7.0,
+          "base_rain_mm": 31.6
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 24.8,
+          "temp_max_c": 7.6,
+          "temp_min_c": 4.7,
+          "wind_max_ms": 2.11,
+          "gust_max_ms": 12.3,
+          "weather_code": 63,
+          "base_temp_max_c": 10.0,
+          "base_temp_min_c": 8.2,
+          "base_rain_mm": 17.5
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 10.85,
+          "temp_max_c": 5.4,
+          "temp_min_c": -0.8,
+          "wind_max_ms": 2.84,
+          "gust_max_ms": 12.5,
+          "weather_code": 80,
+          "base_temp_max_c": 14.8,
+          "base_temp_min_c": 7.7,
+          "base_rain_mm": 4.25
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 1.19,
+          "rain_mm": 3.9,
+          "temp_max_c": 1.1,
+          "temp_min_c": -2.3,
+          "wind_max_ms": 1.78,
+          "gust_max_ms": 12.1,
+          "weather_code": 73,
+          "base_temp_max_c": 11.2,
+          "base_temp_min_c": 6.2,
+          "base_rain_mm": 2.1
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 7.49,
+          "rain_mm": 9.7,
+          "temp_max_c": 3.1,
+          "temp_min_c": -1.0,
+          "wind_max_ms": 1.64,
+          "gust_max_ms": 15.2,
+          "weather_code": 75,
+          "base_temp_max_c": 9.9,
+          "base_temp_min_c": 5.9,
+          "base_rain_mm": 14.9
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.7,
+          "rain_mm": 4.0,
+          "temp_max_c": 2.0,
+          "temp_min_c": -9.1,
+          "wind_max_ms": 1.26,
+          "gust_max_ms": 12.6,
+          "weather_code": 73,
+          "base_temp_max_c": 13.1,
+          "base_temp_min_c": 0.8,
+          "base_rain_mm": 1.6
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.52,
+          "rain_mm": 0.0,
+          "temp_max_c": 1.9,
+          "temp_min_c": -9.6,
+          "wind_max_ms": 1.29,
+          "gust_max_ms": 12.3,
+          "weather_code": 73,
+          "base_temp_max_c": 9.8,
+          "base_temp_min_c": 0.3,
+          "base_rain_mm": 4.8
+        }
+      ]
+    },
+    "madarao-kogen-ski-resort": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.3,
+          "temp_max_c": 9.6,
+          "temp_min_c": -0.0,
+          "wind_max_ms": 3.91,
+          "gust_max_ms": 12.4,
+          "weather_code": 63,
+          "base_temp_max_c": 12.5,
+          "base_temp_min_c": 2.8,
+          "base_rain_mm": 8.3
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.4,
+          "rain_mm": 0.0,
+          "temp_max_c": 3.5,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 4.04,
+          "gust_max_ms": 12.4,
+          "weather_code": 73,
+          "base_temp_max_c": 6.3,
+          "base_temp_min_c": 0.8,
+          "base_rain_mm": 2.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.6,
+          "temp_max_c": 9.3,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 2.4,
+          "gust_max_ms": 11.0,
+          "weather_code": 51,
+          "base_temp_max_c": 12.2,
+          "base_temp_min_c": 0.9,
+          "base_rain_mm": 0.6
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.7,
+          "temp_max_c": 7.6,
+          "temp_min_c": 3.8,
+          "wind_max_ms": 2.51,
+          "gust_max_ms": 17.3,
+          "weather_code": 63,
+          "base_temp_max_c": 10.5,
+          "base_temp_min_c": 6.7,
+          "base_rain_mm": 8.7
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 17.1,
+          "temp_max_c": 6.0,
+          "temp_min_c": 2.7,
+          "wind_max_ms": 3.1,
+          "gust_max_ms": 6.6,
+          "weather_code": 63,
+          "base_temp_max_c": 8.8,
+          "base_temp_min_c": 5.6,
+          "base_rain_mm": 17.1
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.85,
+          "temp_max_c": 7.0,
+          "temp_min_c": 2.8,
+          "wind_max_ms": 3.78,
+          "gust_max_ms": 10.9,
+          "weather_code": 80,
+          "base_temp_max_c": 9.9,
+          "base_temp_min_c": 5.6,
+          "base_rain_mm": 8.85
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 5.8,
+          "temp_max_c": 2.8,
+          "temp_min_c": -0.8,
+          "wind_max_ms": 3.26,
+          "gust_max_ms": 9.3,
+          "weather_code": 51,
+          "base_temp_max_c": 5.6,
+          "base_temp_min_c": 2.1,
+          "base_rain_mm": 5.8
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 4.41,
+          "rain_mm": 10.4,
+          "temp_max_c": 3.3,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 2.54,
+          "gust_max_ms": 8.3,
+          "weather_code": 85,
+          "base_temp_max_c": 6.2,
+          "base_temp_min_c": 0.5,
+          "base_rain_mm": 10.4
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 3.4,
+          "temp_max_c": 3.2,
+          "temp_min_c": -1.1,
+          "wind_max_ms": 2.41,
+          "gust_max_ms": 7.5,
+          "weather_code": 55,
+          "base_temp_max_c": 6.1,
+          "base_temp_min_c": 1.8,
+          "base_rain_mm": 3.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.2,
+          "temp_max_c": 4.9,
+          "temp_min_c": -1.1,
+          "wind_max_ms": 1.79,
+          "gust_max_ms": 7.0,
+          "weather_code": 51,
+          "base_temp_max_c": 7.7,
+          "base_temp_min_c": 1.8,
+          "base_rain_mm": 4.2
+        }
+      ]
+    },
+    "nozawa-onsen-snow-resort": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "シーズン終了"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": 45,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": 40,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": 38,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 30,
+          "snow_quality": "パウダースノー",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 2.03,
+          "rain_mm": 18.2,
+          "temp_max_c": 8.0,
+          "temp_min_c": -1.6,
+          "wind_max_ms": 3.7,
+          "gust_max_ms": 15.9,
+          "weather_code": 75,
+          "base_temp_max_c": 15.3,
+          "base_temp_min_c": 5.3,
+          "base_rain_mm": 14.7
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 2.87,
+          "rain_mm": 0.0,
+          "temp_max_c": 4.2,
+          "temp_min_c": -4.7,
+          "wind_max_ms": 3.68,
+          "gust_max_ms": 16.8,
+          "weather_code": 75,
+          "base_temp_max_c": 8.5,
+          "base_temp_min_c": 3.2,
+          "base_rain_mm": 3.4
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.7,
+          "temp_max_c": 7.1,
+          "temp_min_c": -1.6,
+          "wind_max_ms": 2.42,
+          "gust_max_ms": 14.8,
+          "weather_code": 51,
+          "base_temp_max_c": 13.9,
+          "base_temp_min_c": 5.3,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 12.1,
+          "temp_max_c": 8.1,
+          "temp_min_c": 4.0,
+          "wind_max_ms": 3.42,
+          "gust_max_ms": 24.0,
+          "weather_code": 63,
+          "base_temp_max_c": 13.4,
+          "base_temp_min_c": 9.7,
+          "base_rain_mm": 13.7
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 20.8,
+          "temp_max_c": 6.9,
+          "temp_min_c": 4.6,
+          "wind_max_ms": 2.88,
+          "gust_max_ms": 8.5,
+          "weather_code": 63,
+          "base_temp_max_c": 11.5,
+          "base_temp_min_c": 8.3,
+          "base_rain_mm": 21.7
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 6.8,
+          "temp_max_c": 6.4,
+          "temp_min_c": 1.2,
+          "wind_max_ms": 2.12,
+          "gust_max_ms": 7.8,
+          "weather_code": 80,
+          "base_temp_max_c": 10.7,
+          "base_temp_min_c": 7.8,
+          "base_rain_mm": 7.53
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.7,
+          "rain_mm": 2.4,
+          "temp_max_c": 1.2,
+          "temp_min_c": -2.0,
+          "wind_max_ms": 1.39,
+          "gust_max_ms": 6.3,
+          "weather_code": 71,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 3.9,
+          "base_rain_mm": 8.4
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 2.31,
+          "rain_mm": 7.3,
+          "temp_max_c": 3.6,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 2.31,
+          "gust_max_ms": 9.0,
+          "weather_code": 85,
+          "base_temp_max_c": 8.8,
+          "base_temp_min_c": 2.5,
+          "base_rain_mm": 15.8
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.9,
+          "temp_max_c": 2.8,
+          "temp_min_c": -4.6,
+          "wind_max_ms": 2.28,
+          "gust_max_ms": 8.9,
+          "weather_code": 53,
+          "base_temp_max_c": 9.8,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 3.1
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.0,
+          "rain_mm": 4.2,
+          "temp_max_c": 3.4,
+          "temp_min_c": -4.6,
+          "wind_max_ms": 2.08,
+          "gust_max_ms": 7.0,
+          "weather_code": 53,
+          "base_temp_max_c": 10.9,
+          "base_temp_min_c": 1.9,
+          "base_rain_mm": 3.0
+        }
+      ]
+    },
+    "ryuoo-ski-park": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": 50,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 3.92,
+          "rain_mm": 13.7,
+          "temp_max_c": 5.8,
+          "temp_min_c": -3.3,
+          "wind_max_ms": 4.83,
+          "gust_max_ms": 20.6,
+          "weather_code": 75,
+          "base_temp_max_c": 13.4,
+          "base_temp_min_c": 3.6,
+          "base_rain_mm": 10.7
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.12,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.9,
+          "temp_min_c": -6.6,
+          "wind_max_ms": 4.74,
+          "gust_max_ms": 20.5,
+          "weather_code": 73,
+          "base_temp_max_c": 8.2,
+          "base_temp_min_c": 1.0,
+          "base_rain_mm": 1.8
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.8,
+          "temp_max_c": 5.9,
+          "temp_min_c": -3.6,
+          "wind_max_ms": 2.73,
+          "gust_max_ms": 10.4,
+          "weather_code": 53,
+          "base_temp_max_c": 12.9,
+          "base_temp_min_c": 5.7,
+          "base_rain_mm": 0.7
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.6,
+          "temp_max_c": 7.3,
+          "temp_min_c": 3.0,
+          "wind_max_ms": 3.54,
+          "gust_max_ms": 22.3,
+          "weather_code": 63,
+          "base_temp_max_c": 12.7,
+          "base_temp_min_c": 8.4,
+          "base_rain_mm": 7.9
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 20.2,
+          "temp_max_c": 5.1,
+          "temp_min_c": 3.1,
+          "wind_max_ms": 3.32,
+          "gust_max_ms": 7.3,
+          "weather_code": 63,
+          "base_temp_max_c": 10.6,
+          "base_temp_min_c": 7.7,
+          "base_rain_mm": 20.4
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.5,
+          "temp_max_c": 7.6,
+          "temp_min_c": -0.0,
+          "wind_max_ms": 2.6,
+          "gust_max_ms": 8.5,
+          "weather_code": 53,
+          "base_temp_max_c": 9.8,
+          "base_temp_min_c": 6.3,
+          "base_rain_mm": 5.38
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.3,
+          "temp_max_c": 1.1,
+          "temp_min_c": -1.6,
+          "wind_max_ms": 2.14,
+          "gust_max_ms": 7.7,
+          "weather_code": 51,
+          "base_temp_max_c": 6.2,
+          "base_temp_min_c": 3.3,
+          "base_rain_mm": 5.3
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 2.03,
+          "rain_mm": 7.9,
+          "temp_max_c": 0.9,
+          "temp_min_c": -2.1,
+          "wind_max_ms": 2.68,
+          "gust_max_ms": 8.1,
+          "weather_code": 73,
+          "base_temp_max_c": 8.9,
+          "base_temp_min_c": 1.6,
+          "base_rain_mm": 13.5
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.07,
+          "rain_mm": 1.8,
+          "temp_max_c": 2.2,
+          "temp_min_c": -5.7,
+          "wind_max_ms": 1.54,
+          "gust_max_ms": 7.5,
+          "weather_code": 71,
+          "base_temp_max_c": 8.5,
+          "base_temp_min_c": 1.2,
+          "base_rain_mm": 3.8
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.66,
+          "rain_mm": 1.0,
+          "temp_max_c": 0.6,
+          "temp_min_c": -6.1,
+          "wind_max_ms": 1.48,
+          "gust_max_ms": 7.0,
+          "weather_code": 73,
+          "base_temp_max_c": 9.5,
+          "base_temp_min_c": 0.2,
+          "base_rain_mm": 3.0
+        }
+      ]
+    },
+    "shiga-kogen": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 9.38,
+          "rain_mm": 5.9,
+          "temp_max_c": 5.0,
+          "temp_min_c": -4.1,
+          "wind_max_ms": 4.83,
+          "gust_max_ms": 20.6,
+          "weather_code": 75,
+          "base_temp_max_c": 9.7,
+          "base_temp_min_c": 0.6,
+          "base_rain_mm": 19.3
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 1.12,
+          "rain_mm": 0.0,
+          "temp_max_c": 2.1,
+          "temp_min_c": -7.4,
+          "wind_max_ms": 4.74,
+          "gust_max_ms": 20.5,
+          "weather_code": 73,
+          "base_temp_max_c": 6.8,
+          "base_temp_min_c": -2.7,
+          "base_rain_mm": 0.4
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.8,
+          "temp_max_c": 5.1,
+          "temp_min_c": -4.4,
+          "wind_max_ms": 2.73,
+          "gust_max_ms": 10.4,
+          "weather_code": 53,
+          "base_temp_max_c": 9.8,
+          "base_temp_min_c": 0.3,
+          "base_rain_mm": 0.8
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.6,
+          "temp_max_c": 6.5,
+          "temp_min_c": 2.2,
+          "wind_max_ms": 3.54,
+          "gust_max_ms": 22.3,
+          "weather_code": 63,
+          "base_temp_max_c": 11.2,
+          "base_temp_min_c": 6.9,
+          "base_rain_mm": 8.6
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 20.2,
+          "temp_max_c": 4.3,
+          "temp_min_c": 2.3,
+          "wind_max_ms": 3.32,
+          "gust_max_ms": 7.3,
+          "weather_code": 63,
+          "base_temp_max_c": 9.0,
+          "base_temp_min_c": 6.9,
+          "base_rain_mm": 20.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.5,
+          "temp_max_c": 6.8,
+          "temp_min_c": -0.8,
+          "wind_max_ms": 2.6,
+          "gust_max_ms": 8.5,
+          "weather_code": 53,
+          "base_temp_max_c": 9.3,
+          "base_temp_min_c": 4.0,
+          "base_rain_mm": 3.88
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.3,
+          "temp_max_c": 0.3,
+          "temp_min_c": -2.4,
+          "wind_max_ms": 2.14,
+          "gust_max_ms": 7.7,
+          "weather_code": 51,
+          "base_temp_max_c": 4.8,
+          "base_temp_min_c": 1.6,
+          "base_rain_mm": 2.5
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 2.03,
+          "rain_mm": 7.9,
+          "temp_max_c": 0.1,
+          "temp_min_c": -2.9,
+          "wind_max_ms": 2.68,
+          "gust_max_ms": 8.1,
+          "weather_code": 73,
+          "base_temp_max_c": 7.0,
+          "base_temp_min_c": 0.9,
+          "base_rain_mm": 9.1
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.07,
+          "rain_mm": 1.8,
+          "temp_max_c": 1.4,
+          "temp_min_c": -6.5,
+          "wind_max_ms": 1.54,
+          "gust_max_ms": 7.5,
+          "weather_code": 71,
+          "base_temp_max_c": 6.3,
+          "base_temp_min_c": -2.0,
+          "base_rain_mm": 1.9
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 2.94,
+          "rain_mm": 0.6,
+          "temp_max_c": -0.2,
+          "temp_min_c": -6.9,
+          "wind_max_ms": 1.48,
+          "gust_max_ms": 7.0,
+          "weather_code": 73,
+          "base_temp_max_c": 6.3,
+          "base_temp_min_c": -2.0,
+          "base_rain_mm": 4.2
+        }
+      ]
+    },
+    "yamaboku-wild-snow-park": {
+      "snow": [
+        {
+          "date": "2026-11-29",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-11-30",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-01",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-02",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-03",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-04",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-05",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-12-03",
+          "snowfall_cm": 4.06,
+          "rain_mm": 10.8,
+          "temp_max_c": 7.0,
+          "temp_min_c": -2.6,
+          "wind_max_ms": 6.26,
+          "gust_max_ms": 19.4,
+          "weather_code": 75,
+          "base_temp_max_c": 9.1,
+          "base_temp_min_c": -0.6,
+          "base_rain_mm": 16.4
+        },
+        {
+          "date": "2026-12-04",
+          "snowfall_cm": 0.7,
+          "rain_mm": 0.0,
+          "temp_max_c": 4.7,
+          "temp_min_c": -6.0,
+          "wind_max_ms": 6.29,
+          "gust_max_ms": 19.1,
+          "weather_code": 73,
+          "base_temp_max_c": 6.2,
+          "base_temp_min_c": -3.9,
+          "base_rain_mm": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "snowfall_cm": 0.0,
+          "rain_mm": 0.9,
+          "temp_max_c": 7.7,
+          "temp_min_c": 1.5,
+          "wind_max_ms": 4.72,
+          "gust_max_ms": 9.4,
+          "weather_code": 53,
+          "base_temp_max_c": 9.0,
+          "base_temp_min_c": 1.0,
+          "base_rain_mm": 0.8
+        },
+        {
+          "date": "2026-12-06",
+          "snowfall_cm": 0.0,
+          "rain_mm": 8.2,
+          "temp_max_c": 9.0,
+          "temp_min_c": 2.8,
+          "wind_max_ms": 3.88,
+          "gust_max_ms": 16.9,
+          "weather_code": 63,
+          "base_temp_max_c": 10.3,
+          "base_temp_min_c": 5.9,
+          "base_rain_mm": 6.9
+        },
+        {
+          "date": "2026-12-07",
+          "snowfall_cm": 0.0,
+          "rain_mm": 22.1,
+          "temp_max_c": 6.3,
+          "temp_min_c": 3.4,
+          "wind_max_ms": 2.9,
+          "gust_max_ms": 6.3,
+          "weather_code": 63,
+          "base_temp_max_c": 7.8,
+          "base_temp_min_c": 5.9,
+          "base_rain_mm": 20.2
+        },
+        {
+          "date": "2026-12-08",
+          "snowfall_cm": 0.0,
+          "rain_mm": 2.38,
+          "temp_max_c": 7.9,
+          "temp_min_c": 0.9,
+          "wind_max_ms": 2.03,
+          "gust_max_ms": 7.1,
+          "weather_code": 53,
+          "base_temp_max_c": 10.5,
+          "base_temp_min_c": 3.5,
+          "base_rain_mm": 2.38
+        },
+        {
+          "date": "2026-12-09",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.8,
+          "temp_max_c": 1.4,
+          "temp_min_c": -0.6,
+          "wind_max_ms": 2.0,
+          "gust_max_ms": 6.4,
+          "weather_code": 51,
+          "base_temp_max_c": 4.0,
+          "base_temp_min_c": 2.0,
+          "base_rain_mm": 1.8
+        },
+        {
+          "date": "2026-12-10",
+          "snowfall_cm": 0.63,
+          "rain_mm": 8.5,
+          "temp_max_c": 2.0,
+          "temp_min_c": -1.8,
+          "wind_max_ms": 2.13,
+          "gust_max_ms": 6.1,
+          "weather_code": 71,
+          "base_temp_max_c": 4.6,
+          "base_temp_min_c": 0.8,
+          "base_rain_mm": 8.5
+        },
+        {
+          "date": "2026-12-11",
+          "snowfall_cm": 0.0,
+          "rain_mm": 1.4,
+          "temp_max_c": 3.5,
+          "temp_min_c": -5.1,
+          "wind_max_ms": 1.64,
+          "gust_max_ms": 5.8,
+          "weather_code": 53,
+          "base_temp_max_c": 6.1,
+          "base_temp_min_c": -2.5,
+          "base_rain_mm": 1.4
+        },
+        {
+          "date": "2026-12-12",
+          "snowfall_cm": 0.84,
+          "rain_mm": 3.6,
+          "temp_max_c": 1.6,
+          "temp_min_c": -5.1,
+          "wind_max_ms": 1.57,
+          "gust_max_ms": 5.2,
+          "weather_code": 71,
+          "base_temp_max_c": 4.2,
+          "base_temp_min_c": -2.5,
+          "base_rain_mm": 3.6
+        }
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "setagaya", "name": "世田谷区", "lat": 35.6466, "lon": 139.6532 },
+  { "id": "shinjuku", "name": "新宿区", "lat": 35.6938, "lon": 139.7036 },
+  { "id": "nerima", "name": "練馬区", "lat": 35.7356, "lon": 139.6517 },
+  { "id": "hachioji", "name": "八王子市", "lat": 35.6664, "lon": 139.316 },
+  { "id": "yokohama", "name": "横浜市", "lat": 35.4437, "lon": 139.638 },
+  { "id": "saitama", "name": "さいたま市", "lat": 35.8617, "lon": 139.6455 },
+  { "id": "chiba", "name": "千葉市", "lat": 35.6073, "lon": 140.1063 }
+]

@@ -1,0 +1,10 @@
+# Airtable export: contains signed attachment URLs. Local reference only.
+refernce/
+
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+web/dist/
+web/public/data/

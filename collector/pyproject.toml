@@ -1,0 +1,16 @@
+[project]
+name = "snow-collector"
+version = "0.1.0"
+description = "Collects ski resort snow depth and forecast data for snow-compass"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

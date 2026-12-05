@@ -1,0 +1,11 @@
+{
+  "name": "Snow Compass",
+  "short_name": "Snow Compass",
+  "description": "行く日に合わせてゲレンデをおすすめ順に並べる",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2a43",
+  "theme_color": "#0f2a43",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
