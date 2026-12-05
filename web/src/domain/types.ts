@@ -59,3 +59,9 @@ export interface Latest {
   resorts: Record<string, ResortLive>;
   errors: { resort_id: string | null; source: string; message: string }[];
 }
+
+/** Season history: resort id -> ISO date -> snow depth in cm. Only reported days are stored. */
+export interface History {
+  season: string;
+  resorts: Record<string, Record<string, number>>;
+}

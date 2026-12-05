@@ -44,11 +44,32 @@ npm test
 
 ## ゲレンデ・出発地を足す
 
-- ゲレンデ: `data/master/resorts.json` に1件追加する。`surfsnow_id` は Surf&Snow の URL `r####s.htm` の `r####`。
-  `drive_minutes` は出発地 ID ごとの車の所要時間（分）
-- 出発地: `data/master/origins.json` に追加し、各ゲレンデの `drive_minutes` にその ID の値を足す
+ゲレンデは Surf&Snow の ID（URL `r####s.htm` の `r####`）から追加できる。標高・コース・座標・車の所要時間を自動で埋める。
 
-`collector/snow_collector/build_master.py` は初回にマスタを作ったスクリプト。再実行すると手で直した内容を上書きする。
+```sh
+cd collector
+uv run python -m snow_collector.add_resorts 長野県 r0041:hakuba-goryu:"Hakuba Goryu"
+```
+
+`official_url` と `day_ticket_jpy` は `data/master/resorts.json` を手で編集する。
+
+出発地は `data/master/origins.json` に追加し、各ゲレンデの `drive_minutes` にその ID の値（分）を足す。
+
+`build_master.py` は初回にマスタを作ったスクリプト。再実行すると手で直した内容を上書きする。
+
+## 画面
+
+| 表示 | 内容 |
+|------|------|
+| ランキング | 行く日のスコア順。カードを開くと内訳・予報・今シーズンの積雪グラフ |
+| 地図 | スコア・新雪・積雪を色で表示（Leaflet + OpenStreetMap） |
+| 比較 | 最大3か所を横に並べ、積雪の推移を重ねる |
+
+## データ量の見通し
+
+- `latest.json` は毎回上書き（約190KB）。`history/<season>.json` は1シーズン約100KB
+- git の履歴は1日2コミットで年に十数MB増える見込み。GitHub の目安（リポジトリ1GB、1ファイル100MB、Pages 1GB）に対して十分小さい
+- 分析は DuckDB で JSON を直接読める。Parquet や Iceberg に変える必要は当面ない
 
 ## 情報源
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FACTOR_LABELS, formatMinutes, weatherIcon, weatherLabel } from "../domain/score";
 import type { ResortScore } from "../domain/score";
 import type { Resort, ResortLive } from "../domain/types";
+import { DepthChart } from "./DepthChart";
 
 interface Props {
   rank: number | null;
@@ -10,6 +11,8 @@ interface Props {
   score: ResortScore;
   today: string;
   targetDate: string;
+  /** ISO date -> depth in cm for the current season */
+  depthHistory: Record<string, number> | undefined;
 }
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
@@ -22,7 +25,7 @@ function shortDate(isoDate: string): string {
   return `${date.getUTCDate()}(${WEEKDAYS[date.getUTCDay()]})`;
 }
 
-export function ResortCard({ rank, resort, live, score, today, targetDate }: Props) {
+export function ResortCard({ rank, resort, live, score, today, targetDate, depthHistory }: Props) {
   const [expanded, setExpanded] = useState(false);
   const { day } = score;
   const upcoming = live?.forecast?.filter((d) => d.date >= today) ?? [];
@@ -160,6 +163,8 @@ export function ResortCard({ rank, resort, live, score, today, targetDate }: Pro
 
           {live?.snow && (
             <>
+              <h4>今シーズンの積雪（cm）</h4>
+              <DepthChart endDate={today} series={[{ id: resort.id, name: resort.name_ja, values: depthHistory ?? {} }]} />
               <h4>直近の積雪（cm）</h4>
               <div className="table-scroll">
                 <table className="forecast">

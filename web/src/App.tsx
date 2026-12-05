@@ -1,17 +1,35 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { ResortCard } from "./components/ResortCard";
 import { PRESETS, addDays, scoreResort } from "./domain/score";
-import type { Latest, Origin, Resort } from "./domain/types";
+import type { ResortScore } from "./domain/score";
+import { seasonOf } from "./domain/season";
+import type { History, Latest, Origin, Resort, ResortLive } from "./domain/types";
+import { CompareView } from "./views/CompareView";
 import { useStoredState } from "./useStoredState";
 
 const DAY_COUNT = 7;
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 const ALL_AREAS = "all";
+const VIEWS = [
+  { id: "ranking", name: "ランキング" },
+  { id: "map", name: "地図" },
+  { id: "compare", name: "比較" },
+] as const;
+
+// The map library is large; load it only when the map is opened.
+const MapView = lazy(() => import("./views/MapView"));
+
+export interface Entry {
+  resort: Resort;
+  live: ResortLive | undefined;
+  score: ResortScore;
+}
 
 interface Dataset {
   resorts: Resort[];
   origins: Origin[];
   latest: Latest;
+  history: History | null;
 }
 
 async function loadJson<T>(path: string): Promise<T> {
@@ -33,6 +51,8 @@ export function App() {
   const [originId, setOriginId] = useStoredState("origin", "setagaya");
   const [presetId, setPresetId] = useStoredState("preset", PRESETS[0].id);
   const [area, setArea] = useStoredState("area", ALL_AREAS);
+  const [view, setView] = useStoredState("view", "ranking");
+  const [compareIds, setCompareIds] = useStoredState("compare", "");
 
   useEffect(() => {
     Promise.all([
@@ -40,7 +60,11 @@ export function App() {
       loadJson<Origin[]>("master/origins.json"),
       loadJson<Latest>("latest.json"),
     ])
-      .then(([resorts, origins, latest]) => setDataset({ resorts, origins, latest }))
+      .then(async ([resorts, origins, latest]) => {
+        // History is optional: a new season has no file until the first collection.
+        const history = await loadJson<History>(`history/${seasonOf(latest.today)}.json`).catch(() => null);
+        setDataset({ resorts, origins, latest, history });
+      })
       .catch((cause: unknown) => setError(String(cause)));
   }, []);
 
@@ -48,17 +72,20 @@ export function App() {
   const today = dataset?.latest.today ?? "";
   const targetDate = today ? addDays(today, dayOffset) : "";
 
-  const ranked = useMemo(() => {
+  const scored = useMemo<Entry[]>(() => {
     if (!dataset) return [];
     return dataset.resorts
-      .filter((resort) => area === ALL_AREAS || resort.prefecture === area)
       .map((resort) => ({
         resort,
         live: dataset.latest.resorts[resort.id],
         score: scoreResort(resort, dataset.latest.resorts[resort.id], targetDate, today, originId, weights),
       }))
       .sort((a, b) => b.score.total - a.score.total);
-  }, [dataset, area, targetDate, today, originId, weights]);
+  }, [dataset, targetDate, today, originId, weights]);
+  const ranked = useMemo(
+    () => scored.filter((entry) => area === ALL_AREAS || entry.resort.prefecture === area),
+    [scored, area],
+  );
 
   if (error) return <p className="message">データを読み込めませんでした: {error}</p>;
   if (!dataset) return <p className="message">読み込み中…</p>;
@@ -131,22 +158,48 @@ export function App() {
         </label>
       </section>
 
-      <main>
-        {open.length === 0 && <p className="message">営業中のゲレンデがありません。</p>}
-        {open.map((entry, index) => (
-          <ResortCard key={entry.resort.id} rank={index + 1} today={today} targetDate={targetDate} {...entry} />
+      <nav className="tabs" aria-label="表示">
+        {VIEWS.map((item) => (
+          <button key={item.id} className={item.id === view ? "active" : ""} aria-pressed={item.id === view} onClick={() => setView(item.id)}>
+            {item.name}
+          </button>
         ))}
+      </nav>
 
-        {closed.length > 0 && (
-          <>
-            <h2 className="section-title">営業前・休止中（{closed.length}）</h2>
-            <p className="section-note">今日の営業状況で分けています。予報はタップで見られます。</p>
-            {closed.map((entry) => (
-              <ResortCard key={entry.resort.id} rank={null} today={today} targetDate={targetDate} {...entry} />
-            ))}
-          </>
-        )}
-      </main>
+      {view === "map" && (
+        <Suspense fallback={<p className="message">地図を読み込み中…</p>}>
+          <MapView entries={ranked} />
+        </Suspense>
+      )}
+
+      {view === "compare" && (
+        <CompareView
+          entries={scored}
+          selectedIds={compareIds ? compareIds.split(",") : []}
+          onChange={(ids) => setCompareIds(ids.join(","))}
+          history={dataset.history}
+          today={today}
+        />
+      )}
+
+      {view !== "map" && view !== "compare" && (
+  <main>
+          {open.length === 0 && <p className="message">営業中のゲレンデがありません。</p>}
+          {open.map((entry, index) => (
+            <ResortCard key={entry.resort.id} rank={index + 1} today={today} targetDate={targetDate} depthHistory={dataset.history?.resorts[entry.resort.id]} {...entry} />
+          ))}
+  
+          {closed.length > 0 && (
+            <>
+              <h2 className="section-title">営業前・休止中（{closed.length}）</h2>
+              <p className="section-note">今日の営業状況で分けています。予報はタップで見られます。</p>
+              {closed.map((entry) => (
+                <ResortCard key={entry.resort.id} rank={null} today={today} targetDate={targetDate} depthHistory={dataset.history?.resorts[entry.resort.id]} {...entry} />
+              ))}
+            </>
+          )}
+        </main>
+      )}
 
       <footer className="footer">
         {dataset.latest.errors.length > 0 && <p>取得できなかった情報: {dataset.latest.errors.length}件</p>}
