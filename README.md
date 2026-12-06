@@ -20,6 +20,7 @@ GitHub Actions (07:30 / 12:00 JST)
 | `data/history/<season>.json` | シーズンごとの積雪履歴（ゲレンデ × 日付） |
 | `data/forecasts/<YYYY-MM>.jsonl` | その日に出た予報のスナップショット。1日1回・追記のみ。分析用で、サイトには載せない |
 | `web/` | 画面。スコア計算は `web/src/domain/score.ts` |
+| `docs/scoring.md` | スコアの計算ロジックの説明 |
 | `.github/workflows/pages.yml` | 収集・ビルド・公開 |
 
 ## ローカルで動かす
