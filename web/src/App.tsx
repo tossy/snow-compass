@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { ResortCard } from "./components/ResortCard";
 import { PRESETS, addDays, scoreResort } from "./domain/score";
 import type { ResortScore } from "./domain/score";
-import { seasonOf } from "./domain/season";
+import { daysBetween, seasonOf, todayInJapan } from "./domain/season";
 import type { History, Latest, Origin, Resort, ResortLive } from "./domain/types";
 import { CompareView } from "./views/CompareView";
 import { useStoredState } from "./useStoredState";
@@ -69,8 +69,11 @@ export function App() {
   }, []);
 
   const weights = (PRESETS.find((preset) => preset.id === presetId) ?? PRESETS[0]).weights;
-  const today = dataset?.latest.today ?? "";
-  const targetDate = today ? addDays(today, dayOffset) : "";
+  // The day buttons follow the calendar, not the data: a scheduled collection can run
+  // hours late, and the forecast in the data still covers the coming days.
+  const today = todayInJapan();
+  const reportDate = dataset?.latest.today ?? "";
+  const targetDate = addDays(today, dayOffset);
 
   const scored = useMemo<Entry[]>(() => {
     if (!dataset) return [];
@@ -78,10 +81,11 @@ export function App() {
       .map((resort) => ({
         resort,
         live: dataset.latest.resorts[resort.id],
-        score: scoreResort(resort, dataset.latest.resorts[resort.id], targetDate, today, originId, weights),
+        // reportDate: the reported overnight gain counts only for the day it was reported.
+        score: scoreResort(resort, dataset.latest.resorts[resort.id], targetDate, reportDate, originId, weights),
       }))
       .sort((a, b) => b.score.total - a.score.total);
-  }, [dataset, targetDate, today, originId, weights]);
+  }, [dataset, targetDate, reportDate, originId, weights]);
   const ranked = useMemo(
     () => scored.filter((entry) => area === ALL_AREAS || entry.resort.prefecture === area),
     [scored, area],
@@ -93,6 +97,7 @@ export function App() {
   const areas = [...new Set(dataset.resorts.map((resort) => resort.prefecture))];
   const open = ranked.filter((entry) => entry.score.operating);
   const closed = ranked.filter((entry) => !entry.score.operating);
+  const staleDays = daysBetween(reportDate, today);
   const updated = new Date(dataset.latest.generated_at).toLocaleString("ja-JP", {
     month: "numeric",
     day: "numeric",
@@ -106,6 +111,13 @@ export function App() {
         <h1>Snow Compass</h1>
         <p className="updated">更新 {updated}</p>
       </header>
+
+      {staleDays > 0 && (
+        <p className="stale" role="status">
+          データは {Number(reportDate.slice(5, 7))}/{Number(reportDate.slice(8, 10))} 時点です（{staleDays}日前）。
+          積雪と営業状況は古い可能性があります。
+        </p>
+      )}
 
       <nav className="days" aria-label="行く日">
         {Array.from({ length: DAY_COUNT }, (_, offset) => {

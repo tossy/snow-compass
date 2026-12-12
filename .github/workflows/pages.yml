@@ -2,8 +2,11 @@ name: Collect data and deploy
 
 on:
   schedule:
-    - cron: "30 22 * * *" # 07:30 JST, after resorts post the morning report
-    - cron: "0 3 * * *" # 12:00 JST, picks up late reports
+    # GitHub starts scheduled runs late, by hours when many jobs share a minute.
+    # Odd minutes avoid the busy :00/:30 slots; three runs keep one early enough.
+    - cron: "17 20 * * *" # 05:17 JST, fresh forecast before leaving
+    - cron: "43 22 * * *" # 07:43 JST, after resorts post the morning report
+    - cron: "41 2 * * *" # 11:41 JST, picks up late reports
   push:
     branches: [main]
   workflow_dispatch:

@@ -1,10 +1,10 @@
 # Snow Compass
 
 行く日を選ぶと、ゲレンデがおすすめ順に並ぶ個人用の Web アプリ。
-サーバーもデータベースも持たず、GitHub Actions が1日2回データを集めて GitHub Pages に公開する。
+サーバーもデータベースも持たず、GitHub Actions が1日3回データを集めて GitHub Pages に公開する。
 
 ```
-GitHub Actions (07:30 / 12:00 JST)
+GitHub Actions (05:17 / 07:43 / 11:41 JST、実際は遅れることがある)
   └─ collector/  Surf&Snow の積雪・営業状況 + Open-Meteo の予報 → data/*.json をコミット
        └─ web/   data/*.json を読んでスコア計算・表示（Vite + React + TypeScript）
 ```
@@ -70,7 +70,7 @@ uv run python -m snow_collector.add_resorts 長野県 r0041:hakuba-goryu:"Hakuba
 ## データ量の見通し
 
 - `latest.json` は毎回上書き（約190KB）。`history/<season>.json` は1シーズン約100KB
-- git の履歴は1日2コミットで年に十数MB増える見込み。GitHub の目安（リポジトリ1GB、1ファイル100MB、Pages 1GB）に対して十分小さい
+- git の履歴は1日3コミット程度で年に十数MB増える見込み。GitHub の目安（リポジトリ1GB、1ファイル100MB、Pages 1GB）に対して十分小さい
 - 分析は DuckDB で JSON を直接読める。Parquet や Iceberg に変える必要は当面ない
 - 予報スナップショットは1日約25KB、年に約9MB。月ごとのファイルに分けている
 
@@ -83,6 +83,6 @@ FROM read_json('data/forecasts/*.jsonl');
 
 ## 情報源
 
-- 積雪・雪質・営業状況: [SURF&SNOW](https://surfsnow.jp/)（1日2回、1秒間隔で取得）
+- 積雪・雪質・営業状況: [SURF&SNOW](https://surfsnow.jp/)（1日3回、1秒間隔で取得）
 - 予報: [Open-Meteo](https://open-meteo.com/)（山頂とベースの標高を指定）
 - 車の所要時間: OSRM の経路時間を、実測済みの新宿発の時間に合わせて補正した目安。渋滞と雪道は含まない

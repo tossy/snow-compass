@@ -8,6 +8,11 @@ export function seasonOf(isoDate: string): string {
   return `${start}-${start + 1}`;
 }
 
+/** Today's date in Japan as "YYYY-MM-DD", whatever the device's time zone. */
+export function todayInJapan(now: Date = new Date()): string {
+  return now.toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+}
+
 export function daysBetween(fromIso: string, toIso: string): number {
   return Math.round((Date.parse(`${toIso}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / 86_400_000);
 }

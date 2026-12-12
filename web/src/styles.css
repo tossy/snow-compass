@@ -68,6 +68,15 @@ body {
   opacity: 0.8;
 }
 
+.stale {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff4d6;
+  color: #6b4a00;
+  font-size: 13px;
+}
+
 .days {
   position: sticky;
   top: 0;
@@ -375,6 +384,13 @@ a {
     --series-3: #00a888;
     --grid: #223342;
     --axis: #3d5163;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .stale {
+    background: #3a2e10;
+    color: #f5d98a;
   }
 }
 
