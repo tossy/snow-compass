@@ -1,15 +1,9 @@
 {
-  "generated_at": "2026-12-15T23:59:29+09:00",
-  "today": "2026-12-15",
+  "generated_at": "2026-12-16T01:13:43+09:00",
+  "today": "2026-12-16",
   "resorts": {
     "furano": {
       "snow": [
-        {
-          "date": "2026-12-09",
-          "snow_depth_cm": 75,
-          "snow_quality": "アイスバーン",
-          "status": "一部滑走可"
-        },
         {
           "date": "2026-12-10",
           "snow_depth_cm": 75,
@@ -42,6 +36,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 90,
+          "snow_quality": "乾雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 90,
           "snow_quality": "乾雪",
           "status": "一部滑走可"
@@ -183,12 +183,6 @@
     "niseko-grand-hirafu": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 140,
-          "snow_quality": null,
-          "status": "一部滑走可"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 140,
           "snow_quality": null,
@@ -223,6 +217,12 @@
           "snow_depth_cm": 140,
           "snow_quality": null,
           "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-16",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
         }
       ],
       "forecast": [
@@ -361,12 +361,6 @@
     "sapporo-kokusai": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 130,
-          "snow_quality": null,
-          "status": "一部滑走不可"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 140,
           "snow_quality": null,
@@ -398,6 +392,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 170,
+          "snow_quality": null,
+          "status": "一部滑走不可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 170,
           "snow_quality": null,
           "status": "一部滑走不可"
@@ -539,12 +539,6 @@
     "sapporo-teine": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 85,
-          "snow_quality": null,
-          "status": "一部滑走可"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 85,
           "snow_quality": null,
@@ -576,6 +570,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 135,
+          "snow_quality": null,
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 135,
           "snow_quality": null,
           "status": "一部滑走可"
@@ -717,12 +717,6 @@
     "gassan": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -754,6 +748,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -895,12 +895,6 @@
     "jungle-jungle": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -932,6 +926,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -1073,12 +1073,6 @@
     "tengendai-kogen": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 100,
-          "snow_quality": "湿雪",
-          "status": "一時運休"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 100,
           "snow_quality": "アイスバーン",
@@ -1110,6 +1104,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 70,
+          "snow_quality": "アイスバーン",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 70,
           "snow_quality": "アイスバーン",
           "status": "一部滑走可"
@@ -1251,12 +1251,6 @@
     "zao-onsen": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -1288,6 +1282,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -1429,12 +1429,6 @@
     "gala-yuzawa": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -1466,6 +1460,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 0,
+          "snow_quality": null,
+          "status": "滑走不可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 0,
           "snow_quality": null,
           "status": "滑走不可"
@@ -1607,12 +1607,6 @@
     "iwappara": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -1644,6 +1638,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -1785,12 +1785,6 @@
     "kagura-ski-resort": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 0,
-          "snow_quality": null,
-          "status": "閉鎖中"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 0,
           "snow_quality": null,
@@ -1822,6 +1816,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "一時運休"
@@ -1963,12 +1963,6 @@
     "kandatsu-kogen": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -2000,6 +1994,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -2141,12 +2141,6 @@
     "lotte-arai": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -2178,6 +2172,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -2319,12 +2319,6 @@
     "myoko-suginohara": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -2356,6 +2350,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -2497,12 +2497,6 @@
     "naeba": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": "オープン前"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -2534,6 +2528,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "オープン前"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "オープン前"
@@ -2675,12 +2675,6 @@
     "seki-hot-spring-ski-area": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": null,
-          "snow_quality": null,
-          "status": null
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": null,
           "snow_quality": null,
@@ -2712,6 +2706,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": null
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": null
@@ -2853,12 +2853,6 @@
     "hunter-mountain": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 0,
-          "snow_quality": null,
-          "status": "閉鎖中"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 0,
           "snow_quality": null,
@@ -2890,6 +2884,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": null,
+          "snow_quality": null,
+          "status": "一時運休"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": null,
           "snow_quality": null,
           "status": "一時運休"
@@ -3031,12 +3031,6 @@
     "nekoma-mountain": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 35,
-          "snow_quality": "湿雪",
-          "status": "一部滑走可"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 35,
           "snow_quality": "湿雪",
@@ -3068,6 +3062,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 47,
+          "snow_quality": "湿雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 47,
           "snow_quality": "湿雪",
           "status": "一部滑走可"
@@ -6591,12 +6591,6 @@
     "tsugaike": {
       "snow": [
         {
-          "date": "2026-12-09",
-          "snow_depth_cm": 70,
-          "snow_quality": "湿雪",
-          "status": "一部滑走可"
-        },
-        {
           "date": "2026-12-10",
           "snow_depth_cm": 70,
           "snow_quality": "湿雪",
@@ -6628,6 +6622,12 @@
         },
         {
           "date": "2026-12-15",
+          "snow_depth_cm": 121,
+          "snow_quality": "新雪",
+          "status": "一部滑走可"
+        },
+        {
+          "date": "2026-12-16",
           "snow_depth_cm": 121,
           "snow_quality": "新雪",
           "status": "一部滑走可"
