@@ -665,7 +665,7 @@
     "has_gondola": false,
     "day_ticket_jpy": null,
     "powder_pick": true,
-    "official_url": "http://www.sekionsen.com/index.php",
+    "official_url": null,
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0783s.htm",
     "drive_minutes": {
       "setagaya": 220,
