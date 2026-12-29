@@ -3,16 +3,19 @@ import { ResortCard } from "./components/ResortCard";
 import { PRESETS, addDays, scoreResort } from "./domain/score";
 import type { ResortScore } from "./domain/score";
 import { daysBetween, seasonOf, todayInJapan } from "./domain/season";
-import type { History, Latest, Origin, Resort, ResortLive, RoadInfo } from "./domain/types";
+import type { History, Latest, Normals, Origin, PisteIndex, Resort, ResortLive, RoadInfo } from "./domain/types";
 import { CompareView } from "./views/CompareView";
+import { SnowfallView } from "./views/SnowfallView";
 import { readParam, writeParams } from "./urlState";
 import { useStoredState } from "./useStoredState";
 
 const DAY_COUNT = 7;
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 const ALL_AREAS = "all";
+const MIN_PISTES_FOR_MAP = 3;
 const VIEWS = [
   { id: "ranking", name: "ランキング" },
+  { id: "snowfall", name: "降雪" },
   { id: "map", name: "地図" },
   { id: "compare", name: "比較" },
 ] as const;
@@ -32,6 +35,8 @@ interface Dataset {
   latest: Latest;
   history: History | null;
   roadInfo: RoadInfo | null;
+  normals: Normals | null;
+  pisteIndex: PisteIndex | null;
 }
 
 async function loadJson<T>(path: string): Promise<T> {
@@ -71,11 +76,14 @@ export function App() {
     ])
       .then(async ([resorts, origins, latest]) => {
         // History is optional: a new season has no file until the first collection.
-        const [history, roadInfo] = await Promise.all([
+        // Everything else is optional too: the app works without it.
+        const [history, roadInfo, normals, pisteIndex] = await Promise.all([
           loadJson<History>(`history/${seasonOf(latest.today)}.json`).catch(() => null),
           loadJson<RoadInfo>("master/road_info.json").catch(() => null),
+          loadJson<Normals>("climate/normals.json").catch(() => null),
+          loadJson<PisteIndex>("pistes/index.json").catch(() => null),
         ]);
-        setDataset({ resorts, origins, latest, history, roadInfo });
+        setDataset({ resorts, origins, latest, history, roadInfo, normals, pisteIndex });
       })
       .catch((cause: unknown) => setError(String(cause)));
   }, []);
@@ -130,6 +138,17 @@ export function App() {
     targetDate,
     depthHistory: dataset.history?.resorts[entry.resort.id],
     roadInfo: dataset.roadInfo,
+    normalCurve: dataset.normals?.resorts[entry.resort.id],
+    // OpenStreetMap has almost no runs for a few resorts; a map of one line helps nobody.
+    hasPisteMap: (dataset.pisteIndex?.[entry.resort.id]?.pistes ?? 0) >= MIN_PISTES_FOR_MAP,
+    // The same resort on each of the coming days: which day to go.
+    dayScores: () =>
+      Array.from({ length: DAY_COUNT }, (_, offset) => {
+        const date = addDays(today, offset);
+        const score = scoreResort(entry.resort, entry.live, date, reportDate, originId, weights);
+        return { date, total: score.total, snowfallCm: score.day?.snowfall_cm ?? null, weatherCode: score.day?.weather_code ?? null };
+      }),
+    onPickDate: (date: string) => setDayOffset(daysBetween(today, date)),
     initiallyExpanded: entry.resort.id === openResortId,
     onToggle: (expanded: boolean) => setOpenResortId(expanded ? entry.resort.id : ""),
   });
@@ -233,7 +252,20 @@ export function App() {
         />
       )}
 
-      {view !== "map" && view !== "compare" && (
+      {view === "snowfall" && (
+        <SnowfallView
+          entries={ranked}
+          today={today}
+          targetDate={targetDate}
+          normals={dataset.normals}
+          onOpen={(resortId) => {
+            setOpenResortId(resortId);
+            setView("ranking");
+          }}
+        />
+      )}
+
+      {view !== "map" && view !== "compare" && view !== "snowfall" && (
   <main>
           {open.length === 0 && <p className="message">営業中のゲレンデがありません。</p>}
           {open.map((entry, index) => (

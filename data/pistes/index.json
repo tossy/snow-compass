@@ -1,0 +1,197 @@
+{
+  "furano": {
+    "pistes": 65,
+    "lifts": 10,
+    "nearby_pistes": 0
+  },
+  "gala-yuzawa": {
+    "pistes": 47,
+    "lifts": 11,
+    "nearby_pistes": 142
+  },
+  "gassan": {
+    "pistes": 0,
+    "lifts": 1,
+    "nearby_pistes": 0
+  },
+  "hakuba-47": {
+    "pistes": 13,
+    "lifts": 6,
+    "nearby_pistes": 94
+  },
+  "hakuba-cortina": {
+    "pistes": 21,
+    "lifts": 7,
+    "nearby_pistes": 51
+  },
+  "hakuba-goryu": {
+    "pistes": 19,
+    "lifts": 11,
+    "nearby_pistes": 64
+  },
+  "hakuba-happo-one": {
+    "pistes": 47,
+    "lifts": 22,
+    "nearby_pistes": 65
+  },
+  "hakuba-iwatake": {
+    "pistes": 33,
+    "lifts": 9,
+    "nearby_pistes": 82
+  },
+  "hakuba-norikura": {
+    "pistes": 16,
+    "lifts": 9,
+    "nearby_pistes": 61
+  },
+  "hakuba-sanosaka": {
+    "pistes": 12,
+    "lifts": 4,
+    "nearby_pistes": 39
+  },
+  "hunter-mountain": {
+    "pistes": 1,
+    "lifts": 7,
+    "nearby_pistes": 17
+  },
+  "iwappara": {
+    "pistes": 18,
+    "lifts": 7,
+    "nearby_pistes": 115
+  },
+  "jiigatake": {
+    "pistes": 13,
+    "lifts": 5,
+    "nearby_pistes": 15
+  },
+  "jungle-jungle": {
+    "pistes": 7,
+    "lifts": 3,
+    "nearby_pistes": 0
+  },
+  "kagura-ski-resort": {
+    "pistes": 54,
+    "lifts": 21,
+    "nearby_pistes": 135
+  },
+  "kandatsu-kogen": {
+    "pistes": 24,
+    "lifts": 6,
+    "nearby_pistes": 89
+  },
+  "kashimayari": {
+    "pistes": 16,
+    "lifts": 5,
+    "nearby_pistes": 20
+  },
+  "kawaba": {
+    "pistes": 11,
+    "lifts": 6,
+    "nearby_pistes": 20
+  },
+  "lotte-arai": {
+    "pistes": 16,
+    "lifts": 6,
+    "nearby_pistes": 0
+  },
+  "madarao-kogen-ski-resort": {
+    "pistes": 68,
+    "lifts": 9,
+    "nearby_pistes": 34
+  },
+  "marunuma-kogen": {
+    "pistes": 17,
+    "lifts": 8,
+    "nearby_pistes": 0
+  },
+  "minakami-hodaiki": {
+    "pistes": 17,
+    "lifts": 7,
+    "nearby_pistes": 25
+  },
+  "minakami-kogen-ski-resort": {
+    "pistes": 12,
+    "lifts": 4,
+    "nearby_pistes": 29
+  },
+  "myoko-suginohara": {
+    "pistes": 19,
+    "lifts": 5,
+    "nearby_pistes": 60
+  },
+  "naeba": {
+    "pistes": 31,
+    "lifts": 15,
+    "nearby_pistes": 0
+  },
+  "nekoma-mountain": {
+    "pistes": 45,
+    "lifts": 18,
+    "nearby_pistes": 30
+  },
+  "niseko-grand-hirafu": {
+    "pistes": 203,
+    "lifts": 34,
+    "nearby_pistes": 0
+  },
+  "nozawa-onsen-snow-resort": {
+    "pistes": 64,
+    "lifts": 17,
+    "nearby_pistes": 10
+  },
+  "ogna-hotaka": {
+    "pistes": 15,
+    "lifts": 6,
+    "nearby_pistes": 22
+  },
+  "oze-iwakura": {
+    "pistes": 17,
+    "lifts": 12,
+    "nearby_pistes": 30
+  },
+  "ryuoo-ski-park": {
+    "pistes": 32,
+    "lifts": 12,
+    "nearby_pistes": 66
+  },
+  "sapporo-kokusai": {
+    "pistes": 29,
+    "lifts": 4,
+    "nearby_pistes": 10
+  },
+  "sapporo-teine": {
+    "pistes": 21,
+    "lifts": 11,
+    "nearby_pistes": 0
+  },
+  "seki-hot-spring-ski-area": {
+    "pistes": 7,
+    "lifts": 2,
+    "nearby_pistes": 66
+  },
+  "shiga-kogen": {
+    "pistes": 104,
+    "lifts": 25,
+    "nearby_pistes": 66
+  },
+  "tengendai-kogen": {
+    "pistes": 9,
+    "lifts": 4,
+    "nearby_pistes": 1
+  },
+  "tsugaike": {
+    "pistes": 36,
+    "lifts": 16,
+    "nearby_pistes": 70
+  },
+  "yamaboku-wild-snow-park": {
+    "pistes": 21,
+    "lifts": 3,
+    "nearby_pistes": 58
+  },
+  "zao-onsen": {
+    "pistes": 89,
+    "lifts": 35,
+    "nearby_pistes": 16
+  }
+}

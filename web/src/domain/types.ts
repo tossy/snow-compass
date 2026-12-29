@@ -74,10 +74,59 @@ export interface ForecastDay {
   base_rain_mm: number | null;
 }
 
+/** Model snowfall at the peak since 1 November, up to `to`. Compared with `Normals`. */
+export interface SeasonSnowfall {
+  from: string;
+  to: string;
+  total_cm: number;
+}
+
 export interface ResortLive {
   snow: SnowDay[] | null;
   forecast: ForecastDay[] | null;
+  season_snowfall?: SeasonSnowfall | null;
 }
+
+/**
+ * Normal cumulative snowfall: resort id -> cm from 1 November up to and including each
+ * day of the season (index 0 = 1 November), averaged over `seasons`.
+ */
+export interface Normals {
+  seasons: string[];
+  resorts: Record<string, number[]>;
+}
+
+export interface PisteLine {
+  name: string | null;
+  /** OpenStreetMap piste:difficulty: novice, easy, intermediate, advanced, expert, freeride */
+  difficulty?: string | null;
+  area: boolean;
+  /** Inside this resort's outline; false for a neighbouring resort's run. */
+  own: boolean;
+  /** [lat, lon] pairs */
+  line: [number, number][];
+}
+
+export interface LiftLine {
+  name: string | null;
+  /** OpenStreetMap aerialway: gondola, cable_car, chair_lift, t-bar, magic_carpet, ... */
+  type: string;
+  own: boolean;
+  line: [number, number][];
+}
+
+/** Runs and lifts around one resort, from OpenStreetMap. */
+export interface PisteData {
+  resort_id: string;
+  radius_m: number;
+  /** Name of the OpenStreetMap ski-area outline used to tell own runs apart, or null. */
+  area_name: string | null;
+  pistes: PisteLine[];
+  lifts: LiftLine[];
+}
+
+/** Resort id -> how many of its own runs and lifts, and neighbours' runs, the piste file has. */
+export type PisteIndex = Record<string, { pistes: number; lifts: number; nearby_pistes: number }>;
 
 export interface Latest {
   generated_at: string;

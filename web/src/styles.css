@@ -562,7 +562,7 @@ a {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   margin-bottom: 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -774,4 +774,279 @@ a {
 .leaflet-container {
   font: inherit;
   font-size: 12px;
+}
+
+/* Small print under a block of the card. */
+.note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* --- Score per day: which day to go --- */
+.day-scores {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.day-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.day-score small {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.day-score b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-score-bar {
+  display: flex;
+  align-items: flex-end;
+  width: 14px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.day-score-bar span {
+  width: 100%;
+  background: var(--muted);
+  opacity: 0.55;
+}
+
+.day-score.best .day-score-bar span {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.day-score.best b {
+  color: var(--accent);
+}
+
+.day-score.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* --- Snowfall against a normal year --- */
+.normals {
+  margin: 0;
+}
+
+.normals div {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.normals dt {
+  color: var(--muted);
+}
+
+.normals dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.normals b {
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.normal-meter {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.normal-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.normal-meter .above {
+  background: var(--up);
+}
+
+.normal-meter .below {
+  background: var(--down);
+}
+
+/* The tick at 100%: a normal year. */
+.normal-meter i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 50%;
+  width: 2px;
+  background: var(--text);
+}
+
+/* --- Snowfall ranking --- */
+.snowfall-head,
+.snowfall-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 58px;
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+}
+
+.snowfall-head {
+  padding: 0 10px 4px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.snowfall-row {
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.snowfall-name {
+  align-self: center;
+  min-width: 0;
+}
+
+.snowfall-name b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.snowfall-name small,
+.snowfall-total small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.snow-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.snowfall-row .snow-bars > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 52px;
+  border-radius: 4px;
+}
+
+.snow-bars > span.target {
+  background: var(--accent-soft);
+}
+
+.snow-bars i {
+  width: 70%;
+  min-height: 1px;
+  border-radius: 3px 3px 0 0;
+  background: var(--up);
+  opacity: 0.55;
+}
+
+.snow-bars i.heavy {
+  opacity: 1;
+}
+
+.snow-bars em {
+  height: 13px;
+  font-size: 10px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  line-height: 13px;
+}
+
+.snowfall-total {
+  align-self: center;
+  text-align: right;
+}
+
+.snowfall-total b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.snowfall-total .vs {
+  display: block;
+  white-space: nowrap;
+}
+
+/* --- Course map --- */
+.map-open {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.piste-map {
+  height: 340px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  /* Keep Leaflet's panes below the sticky day selector. */
+  isolation: isolate;
+}
+
+.piste-legend {
+  margin: 6px 0 0;
+}
+
+.swatch.line {
+  width: 16px;
+  height: 4px;
+  vertical-align: middle;
+}
+
+.swatch.dashed {
+  height: 0;
+  border-top: 2px dashed currentColor;
+  background: none !important;
 }

@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { FACTOR_LABELS, formatMinutes, weatherIcon, weatherLabel } from "../domain/score";
 import type { ResortScore } from "../domain/score";
 import type { Resort, ResortLive, RoadInfo } from "../domain/types";
+import { DayScores } from "./DayScores";
+import type { DayScore } from "./DayScores";
 import { DepthChart } from "./DepthChart";
 import { ResortFacts } from "./ResortFacts";
+import { SnowNormal } from "./SnowNormal";
 
 interface Props {
   rank: number | null;
@@ -15,6 +18,12 @@ interface Props {
   /** ISO date -> depth in cm for the current season */
   depthHistory: Record<string, number> | undefined;
   roadInfo: RoadInfo | null;
+  /** Normal cumulative snowfall by day of season, when known. */
+  normalCurve: number[] | undefined;
+  hasPisteMap: boolean;
+  /** Scores of this resort for the coming days. Called only while the card is open. */
+  dayScores: () => DayScore[];
+  onPickDate: (date: string) => void;
   /** Open on first render and scroll into view: the card a shared link points at. */
   initiallyExpanded: boolean;
   onToggle: (expanded: boolean) => void;
@@ -32,6 +41,7 @@ function shortDate(isoDate: string): string {
 
 export function ResortCard(props: Props) {
   const { rank, resort, live, score, today, targetDate, depthHistory, roadInfo, initiallyExpanded, onToggle } = props;
+  const { normalCurve, hasPisteMap, dayScores, onPickDate } = props;
   const [expanded, setExpanded] = useState(initiallyExpanded);
   const card = useRef<HTMLElement>(null);
   const { day } = score;
@@ -117,6 +127,10 @@ export function ResortCard(props: Props) {
               ))}
           </ul>
 
+          <h4>日別スコア（どの日に行くか）</h4>
+          <DayScores days={dayScores()} targetDate={targetDate} onPick={onPickDate} />
+          <p className="note">数字はスコア、下は天気と山頂の降雪（cm）。青がいちばん高い日。タップで日を切り替え。</p>
+
           {upcoming.length > 0 && (
             <>
               <h4>予報（山頂 {resort.peak_m ?? "–"}m）</h4>
@@ -177,6 +191,8 @@ export function ResortCard(props: Props) {
             </>
           )}
 
+          <SnowNormal live={live} curve={normalCurve} today={today} />
+
           {live?.snow && (
             <>
               <h4>今シーズンの積雪（cm）</h4>
@@ -203,7 +219,7 @@ export function ResortCard(props: Props) {
             </>
           )}
 
-          <ResortFacts resort={resort} roadInfo={roadInfo} />
+          <ResortFacts resort={resort} roadInfo={roadInfo} hasPisteMap={hasPisteMap} />
         </div>
       )}
     </article>

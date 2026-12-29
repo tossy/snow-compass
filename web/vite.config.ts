@@ -21,7 +21,7 @@ export default defineConfig({
             // The JSON API under data/api is for agents; the app never reads it.
             urlPattern: ({ url }) => url.pathname.includes("/data/") && !url.pathname.includes("/data/api/"),
             handler: "NetworkFirst",
-            options: { cacheName: "data", networkTimeoutSeconds: 5, expiration: { maxEntries: 20 } },
+            options: { cacheName: "data", networkTimeoutSeconds: 5, expiration: { maxEntries: 80 } },
           },
         ],
       },

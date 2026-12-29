@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-from snow_collector import open_meteo, surfsnow
+from snow_collector import climate, open_meteo, surfsnow
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 JST = timezone(timedelta(hours=9))
@@ -96,6 +96,28 @@ def collect_forecast(resorts: list[dict]) -> tuple[dict[str, list[dict]], list[d
     return forecasts, []
 
 
+def collect_season_snowfall(resorts: list[dict], today: date) -> tuple[dict[str, dict], list[dict]]:
+    """Snowfall at the peak since 1 November, up to yesterday, from the Open-Meteo archive.
+
+    The site compares it with ``data/climate/normals.json``. Outside the snowfall season,
+    and when the archive cannot be read, resorts simply have no value.
+    """
+    start = climate.snow_season_start(today)
+    end = today - timedelta(days=1)  # today is not a full day yet
+    if start is None or end < start:
+        return {}, []
+    try:
+        series = climate.fetch_daily_snowfall([(r["lat"], r["lon"], r["peak_m"]) for r in resorts], start, end)
+    except Exception as exc:  # noqa: BLE001
+        return {}, [{"resort_id": None, "source": "open_meteo_archive", "message": str(exc)}]
+    totals = {}
+    for resort, daily in zip(resorts, series):
+        total = climate.season_total(daily, start, end)
+        if total is not None:
+            totals[resort["id"]] = total
+    return totals, []
+
+
 def merge_history(history: dict, reports: dict[str, list[dict]], season: str) -> dict:
     """Add the reported days to the season file. Each run re-reads 7 days, so a missed run
     is backfilled by the next one. Days without a reported depth are not stored."""
@@ -152,13 +174,19 @@ def main() -> int:
 
     reports, errors = collect_snow(resorts, today)
     forecasts, forecast_errors = collect_forecast(resorts)
-    errors += forecast_errors
+    season_snowfall, archive_errors = collect_season_snowfall(resorts, today)
+    errors += forecast_errors + archive_errors
 
     latest = {
         "generated_at": now.isoformat(timespec="seconds"),
         "today": today.isoformat(),
         "resorts": {
-            r["id"]: {"snow": reports.get(r["id"]), "forecast": forecasts.get(r["id"])} for r in resorts
+            r["id"]: {
+                "snow": reports.get(r["id"]),
+                "forecast": forecasts.get(r["id"]),
+                "season_snowfall": season_snowfall.get(r["id"]),
+            }
+            for r in resorts
         },
         "errors": errors,
     }

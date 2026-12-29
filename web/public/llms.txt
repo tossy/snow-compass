@@ -22,12 +22,14 @@
 
 - [data/master/resorts.json](data/master/resorts.json): per resort: coordinates, elevation, course count and level percentages, `lifts` by type, `day_ticket_jpy` (adult, reference price), `official_url`, `live_camera_url`, `bus_tour_url`, `access` (car / train / bus operator as Japanese text), `drive_minutes` by origin id
 - [data/master/road_info.json](data/master/road_info.json): road condition sites, `default` plus extra ones by prefecture
-- [data/latest.json](data/latest.json): last 7 days of snow reports and the forecast per resort
+- [data/latest.json](data/latest.json): last 7 days of snow reports and the forecast per resort; `season_snowfall` is model snowfall at the peak since 1 November
+- [data/climate/normals.json](data/climate/normals.json): normal cumulative snowfall per resort, index 0 = 1 November, mean of the listed past seasons. Compare `season_snowfall.total_cm` with the value at the day of `season_snowfall.to`. Model data: use the ratio, not the amount
+- `data/pistes/{resort id}.json`: downhill runs (`difficulty`, `[lat, lon]` line) and lifts around the resort from OpenStreetMap (ODbL); `own: false` marks a neighbouring resort's. [data/pistes/index.json](data/pistes/index.json) lists the counts
 - `data/history/{season}.json`: snow depth per resort and date for a season such as `2026-2027`
 
 ## Link a person to the app
 
-`?date=YYYY-MM-DD&origin={origin}&preset={preset}&area={prefecture}&view=map|compare&resort={resort id}`
+`?date=YYYY-MM-DD&origin={origin}&preset={preset}&area={prefecture}&view=snowfall|map|compare&resort={resort id}`
 All parameters are optional. `resort` opens that resort's card in the ranking.
 
 Check the resort's official site before travelling: reports can be a day old and lifts may stop for wind.

@@ -1,3 +1,4 @@
+import { Suspense, lazy, useState } from "react";
 import type { ReactNode } from "react";
 import { courseCounts, liftList, lodgingUrl, roadInfoLinks, routeUrl } from "../domain/facilities";
 import type { LiftType, Resort, RoadInfo } from "../domain/types";
@@ -7,7 +8,11 @@ import type { IconName } from "./Icon";
 interface Props {
   resort: Resort;
   roadInfo: RoadInfo | null;
+  hasPisteMap: boolean;
 }
+
+// Leaflet is large; load it only when a course map is opened.
+const PisteMap = lazy(() => import("./PisteMap"));
 
 const LIFT_ICONS: Record<LiftType, IconName> = {
   gondola: "gondola",
@@ -61,7 +66,8 @@ function AccessRow({ icon, label, text }: { icon: IconName; label: string; text:
 }
 
 /** Facilities, access and outside links of a resort: the lower half of an opened card. */
-export function ResortFacts({ resort, roadInfo }: Props) {
+export function ResortFacts({ resort, roadInfo, hasPisteMap }: Props) {
+  const [mapOpen, setMapOpen] = useState(false);
   const lifts = liftList(resort.lifts);
   const liftTotal = lifts.reduce((sum, lift) => sum + lift.count, 0);
   const courses = courseCounts(resort);
@@ -133,6 +139,22 @@ export function ResortFacts({ resort, roadInfo }: Props) {
               </li>
             ))}
           </ul>
+        </>
+      )}
+
+      {hasPisteMap && (
+        <>
+          <h4>コース地図</h4>
+          {mapOpen ? (
+            <Suspense fallback={<p className="note">コース地図を読み込み中…</p>}>
+              <PisteMap resort={resort} />
+            </Suspense>
+          ) : (
+            <button className="map-open" onClick={() => setMapOpen(true)}>
+              <Icon name="pin" size={18} />
+              コース地図を表示
+            </button>
+          )}
         </>
       )}
 

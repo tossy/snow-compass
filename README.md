@@ -17,7 +17,9 @@ GitHub Actions (05:17 / 07:43 / 11:41 JST、実際は遅れることがある)
 | `data/master/resorts.json` | ゲレンデのマスタ。手で編集する |
 | `data/master/origins.json` | 選べる出発地 |
 | `data/master/road_info.json` | 道路情報サイトへのリンク（全国共通 + 県別）。手で編集する |
-| `data/latest.json` | 直近7日の積雪と、過去2日+8日分の予報。毎回上書き |
+| `data/latest.json` | 直近7日の積雪、過去2日+8日分の予報、今季の降雪の累計（11/1〜前日）。毎回上書き |
+| `data/climate/normals.json` | 降雪の平年値。ゲレンデ × シーズン内の日ごとの累計（過去10シーズンの平均）。年1回作り直す |
+| `data/pistes/<id>.json` | コース地図。コースとリフトの線（OpenStreetMap）。`index.json` は本数の一覧 |
 | `data/history/<season>.json` | シーズンごとの積雪履歴（ゲレンデ × 日付） |
 | `data/forecasts/<YYYY-MM>.jsonl` | その日に出た予報のスナップショット。1日1回・追記のみ。分析用で、サイトには載せない |
 | `web/` | 画面。スコア計算は `web/src/domain/score.ts` |
@@ -74,7 +76,8 @@ uv run python -m snow_collector.enrich_master --force   # ページの値で上�
 
 | 表示 | 内容 |
 |------|------|
-| ランキング | 行く日のスコア順。カードを開くと内訳・予報・今シーズンの積雪グラフ |
+| ランキング | 行く日のスコア順。カードを開くと内訳・日別スコア・予報・降雪の平年比・今シーズンの積雪グラフ・コース地図 |
+| 降雪 | この先7日間の降雪予報の多い順。日ごとの棒と合計、平年比 |
 | 地図 | スコア・新雪・積雪を色で表示（Leaflet + OpenStreetMap） |
 | 比較 | 最大3か所を横に並べ、積雪の推移を重ねる |
 
@@ -89,6 +92,21 @@ uv run python -m snow_collector.enrich_master --force   # ページの値で上�
 ### オフライン
 
 Service Worker（`vite-plugin-pwa`）が画面と最後に読んだデータを端末に残す。圏外でも前回のデータで開ける。データは通信できれば常に新しいものを取りにいく。
+
+## 平年値とコース地図を作り直す
+
+どちらも毎日の収集には含まれない。手で実行してコミットする。
+
+```sh
+cd collector
+uv run python -m snow_collector.build_normals   # 年1回、シーズンが終わったあと（Open-Meteo の過去データ、約1分）
+uv run python -m snow_collector.build_pistes    # ゲレンデを足したとき（Overpass API、約5分）
+uv run python -m snow_collector.build_pistes hakuba-47 kagura-ski-resort   # 一部だけ
+```
+
+- 平年比は、気象モデルの降雪量どうしを比べた目安。モデルの値は豪雪地で実際より少なく出るので、量そのものは画面に出さない。
+- コース地図は半径5km 以内を取る。OpenStreetMap にスキー場の範囲（`landuse=winter_sports`）があれば、その中のコースを `own: true` にして、隣のゲレンデは薄く描く。
+- コースとリフトのデータは © OpenStreetMap contributors（ODbL）。
 
 ## エージェント向けの JSON
 
