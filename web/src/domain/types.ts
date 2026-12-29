@@ -72,6 +72,12 @@ export interface ForecastDay {
   base_temp_max_c: number | null;
   base_temp_min_c: number | null;
   base_rain_mm: number | null;
+  // Halfway up and at the base. Missing in data collected before these were added.
+  mid_snowfall_cm?: number | null;
+  mid_rain_mm?: number | null;
+  mid_temp_max_c?: number | null;
+  mid_temp_min_c?: number | null;
+  base_snowfall_cm?: number | null;
 }
 
 /** Model snowfall at the peak since 1 November, up to `to`. Compared with `Normals`. */

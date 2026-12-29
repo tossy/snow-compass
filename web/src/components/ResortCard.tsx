@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { FACTOR_LABELS, formatMinutes, weatherIcon, weatherLabel } from "../domain/score";
+import { FACTOR_LABELS, formatMinutes, weatherIcon } from "../domain/score";
 import type { ResortScore } from "../domain/score";
 import type { Resort, ResortLive, RoadInfo } from "../domain/types";
 import { DayScores } from "./DayScores";
 import type { DayScore } from "./DayScores";
 import { DepthChart } from "./DepthChart";
+import { ForecastTable } from "./ForecastTable";
 import { ResortFacts } from "./ResortFacts";
 import { SnowNormal } from "./SnowNormal";
 
@@ -131,65 +132,7 @@ export function ResortCard(props: Props) {
           <DayScores days={dayScores()} targetDate={targetDate} onPick={onPickDate} />
           <p className="note">数字はスコア、下は天気と山頂の降雪（cm）。青がいちばん高い日。タップで日を切り替え。</p>
 
-          {upcoming.length > 0 && (
-            <>
-              <h4>予報（山頂 {resort.peak_m ?? "–"}m）</h4>
-              <div className="table-scroll">
-                <table className="forecast">
-                  <tbody>
-                    <tr>
-                      <th>日</th>
-                      {upcoming.map((d) => (
-                          <td key={d.date} className={d.date === targetDate ? "target" : undefined}>
-                            {shortDate(d.date)}
-                          </td>
-                        ))}
-                    </tr>
-                    <tr>
-                      <th>天気</th>
-                      {upcoming.map((d) => (
-                          <td key={d.date} title={weatherLabel(d.weather_code)}>
-                            {weatherIcon(d.weather_code)}
-                          </td>
-                        ))}
-                    </tr>
-                    <tr>
-                      <th>降雪cm</th>
-                      {upcoming.map((d) => (
-                          <td key={d.date} className={(d.snowfall_cm ?? 0) >= 10 ? "snowy" : undefined}>
-                            {d.snowfall_cm == null ? "–" : Math.round(d.snowfall_cm)}
-                          </td>
-                        ))}
-                    </tr>
-                    <tr>
-                      <th>山頂℃</th>
-                      {upcoming.map((d) => (
-                          <td key={d.date}>
-                            {d.temp_max_c == null ? "–" : Math.round(d.temp_max_c)}/
-                            {d.temp_min_c == null ? "–" : Math.round(d.temp_min_c)}
-                          </td>
-                        ))}
-                    </tr>
-                    <tr>
-                      <th>ベース℃</th>
-                      {upcoming.map((d) => (
-                          <td key={d.date}>
-                            {d.base_temp_max_c == null ? "–" : Math.round(d.base_temp_max_c)}/
-                            {d.base_temp_min_c == null ? "–" : Math.round(d.base_temp_min_c)}
-                          </td>
-                        ))}
-                    </tr>
-                    <tr>
-                      <th>瞬間風速</th>
-                      {upcoming.map((d) => (
-                          <td key={d.date}>{d.gust_max_ms == null ? "–" : Math.round(d.gust_max_ms)}</td>
-                        ))}
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
+          {upcoming.length > 0 && <ForecastTable resort={resort} days={upcoming} targetDate={targetDate} />}
 
           <SnowNormal live={live} curve={normalCurve} today={today} />
 

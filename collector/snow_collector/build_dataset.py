@@ -31,6 +31,8 @@ SNAPSHOT_FIELDS = (
     "temp_min_c",
     "base_temp_max_c",
     "base_temp_min_c",
+    "mid_snowfall_cm",
+    "base_snowfall_cm",
     "wind_max_ms",
     "gust_max_ms",
     "weather_code",
@@ -70,23 +72,43 @@ def collect_snow(resorts: list[dict], today: date) -> tuple[dict[str, list[dict]
     return reports, errors
 
 
+def mid_elevation(resort: dict) -> int | None:
+    """Halfway between base and peak, or None when either is unknown."""
+    if resort["peak_m"] is None or resort["base_m"] is None:
+        return None
+    return round((resort["peak_m"] + resort["base_m"]) / 2)
+
+
 def collect_forecast(resorts: list[dict]) -> tuple[dict[str, list[dict]], list[dict]]:
-    """Forecast at the peak (snowfall, wind) joined with base temperatures (snow quality)."""
+    """Forecast at three elevations. The same weather falls as snow at the peak and as rain
+    at the base on a warm day, so snowfall, rain and temperature are kept per elevation.
+
+    The peak values keep their plain names (``snowfall_cm``, wind, weather); the others are
+    prefixed with ``mid_`` and ``base_``.
+    """
     try:
         peak = open_meteo.fetch_daily([(r["lat"], r["lon"], r["peak_m"]) for r in resorts])
+        mid = open_meteo.fetch_daily([(r["lat"], r["lon"], mid_elevation(r)) for r in resorts])
         base = open_meteo.fetch_daily([(r["lat"], r["lon"], r["base_m"]) for r in resorts])
     except Exception as exc:  # noqa: BLE001
         return {}, [{"resort_id": None, "source": "open_meteo", "message": str(exc)}]
 
     forecasts = {}
-    for resort, peak_days, base_days in zip(resorts, peak, base):
+    for resort, peak_days, mid_days, base_days in zip(resorts, peak, mid, base):
+        mid_by_date = {d["date"]: d for d in mid_days}
         base_by_date = {d["date"]: d for d in base_days}
         days = []
         for day in peak_days:
+            at_mid = mid_by_date.get(day["date"], {})
             at_base = base_by_date.get(day["date"], {})
             days.append(
                 {
                     **day,
+                    "mid_snowfall_cm": at_mid.get("snowfall_cm"),
+                    "mid_rain_mm": at_mid.get("rain_mm"),
+                    "mid_temp_max_c": at_mid.get("temp_max_c"),
+                    "mid_temp_min_c": at_mid.get("temp_min_c"),
+                    "base_snowfall_cm": at_base.get("snowfall_cm"),
                     "base_temp_max_c": at_base.get("temp_max_c"),
                     "base_temp_min_c": at_base.get("temp_min_c"),
                     "base_rain_mm": at_base.get("rain_mm"),

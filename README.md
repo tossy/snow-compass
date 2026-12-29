@@ -17,7 +17,7 @@ GitHub Actions (05:17 / 07:43 / 11:41 JST、実際は遅れることがある)
 | `data/master/resorts.json` | ゲレンデのマスタ。手で編集する |
 | `data/master/origins.json` | 選べる出発地 |
 | `data/master/road_info.json` | 道路情報サイトへのリンク（全国共通 + 県別）。手で編集する |
-| `data/latest.json` | 直近7日の積雪、過去2日+8日分の予報、今季の降雪の累計（11/1〜前日）。毎回上書き |
+| `data/latest.json` | 直近7日の積雪、過去2日+8日分の予報（山頂・中腹・ベースの標高別）、今季の降雪の累計（11/1〜前日）。毎回上書き |
 | `data/climate/normals.json` | 降雪の平年値。ゲレンデ × シーズン内の日ごとの累計（過去10シーズンの平均）。年1回作り直す |
 | `data/pistes/<id>.json` | コース地図。コースとリフトの線（OpenStreetMap）。`index.json` は本数の一覧 |
 | `data/history/<season>.json` | シーズンごとの積雪履歴（ゲレンデ × 日付） |
