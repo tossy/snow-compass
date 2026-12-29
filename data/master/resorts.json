@@ -25,11 +25,18 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9000,
     "powder_pick": false,
     "official_url": "https://www.princehotels.co.jp/ski/furano/summer/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0118s.htm",
-    "drive_minutes": {}
+    "drive_minutes": {},
+    "live_camera_url": "https://www.princehotels.co.jp/ski/furano/livecamera/",
+    "bus_tour_url": null,
+    "access": {
+      "car": "●＜札幌より＞道央自動車道 札幌IC→滝川IC→R38 143km（所要時間：140約分）\n●＜札幌より＞道央自動車道 札幌IC→三笠IC→道道美唄富良野線（三笠IC・桂沢・富良野間）経由 114km（所要時間：約120分）\n●＜旭川より＞R237 60km（所要時間：約85分）\n●＜帯広より＞R38 116km（所要時間：約145分）",
+      "train": "●JR旭川駅出発～JR富良野駅到着（所要時間：約70分）\n●JR札幌駅出発～JR滝川駅乗り換えでJR富良野駅到着（所要時間：約183分）\n※ 現在JR帯広駅からJR富良野駅までの直通列車運行はございません。\n※ JR富良野駅からスキー場まではタクシーで約6Km（所要時間：約12分）\n※ JR富良野駅からホテルまでは「ラベンダー号」バスで約6Km（所要時間：約17分）",
+      "bus_contact": "ふらのバス　TEL 0167-23-3131"
+    }
   },
   {
     "id": "niseko-grand-hirafu",
@@ -57,11 +64,18 @@
       "gondola": 2
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 12500,
     "powder_pick": true,
     "official_url": "http://www.grand-hirafu.jp",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0148s.htm",
-    "drive_minutes": {}
+    "drive_minutes": {},
+    "live_camera_url": "https://www.youtube.com/live/0zEQmoW6x8E?si=iVrtmmxTrhioHrin",
+    "bus_tour_url": null,
+    "access": {
+      "car": "札幌方面からのアクセス\n・国道230号-中山峠経由94km/約120分\n・後志自動車道-仁木IC経由105km/約105分\n新千歳空港からのアクセス\n・国道276号-美笛峠経由 112km/約125分",
+      "train": "●JR函館本線倶知安駅からタクシーで15分",
+      "bus_contact": null
+    }
   },
   {
     "id": "sapporo-kokusai",
@@ -86,7 +100,14 @@
     "powder_pick": false,
     "official_url": "https://www.sapporo-kokusai.jp",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0602s.htm",
-    "drive_minutes": {}
+    "drive_minutes": {},
+    "live_camera_url": null,
+    "bus_tour_url": null,
+    "access": {
+      "car": "札幌中心部から約60分\n小樽中心部から約40分\n新千歳空港から約100分",
+      "train": null,
+      "bus_contact": null
+    }
   },
   {
     "id": "sapporo-teine",
@@ -114,11 +135,18 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9800,
     "powder_pick": false,
     "official_url": "https://sapporo-teine.com/snow/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0065s.htm",
-    "drive_minutes": {}
+    "drive_minutes": {},
+    "live_camera_url": "https://sapporo-teine.com/snow/gelande-report",
+    "bus_tour_url": null,
+    "access": {
+      "car": "●札樽自動車道 手稲IC→手稲山麓通り→スキー場 7分",
+      "train": "●JR新千歳空港駅→JR手稲駅（快速）約50分\n●JR札幌駅→JR手稲駅（快速）約10分\n●JR手稲駅→JRバス「ハイランドスキーセンター」または「オリンピアスキーセンター」下車 約15分／タクシー 約15分",
+      "bus_contact": "ジェイ・アール北海道バス手稲営業所　TEL 011-681-3637"
+    }
   },
   {
     "id": "gassan",
@@ -151,6 +179,13 @@
       "yokohama": 330,
       "saitama": 275,
       "chiba": 320
+    },
+    "live_camera_url": null,
+    "bus_tour_url": null,
+    "access": {
+      "car": "●山形自動車道 月山IC→国道112号線→県道114号線→月山口",
+      "train": null,
+      "bus_contact": "山交バス案内センター　TEL 023-632-7272"
     }
   },
   {
@@ -184,6 +219,13 @@
       "yokohama": 315,
       "saitama": 265,
       "chiba": 305
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0203bt.htm",
+    "access": {
+      "car": "●東北自動車道 仙台宮城IC→R48→スキー場 1時間 50km\n●山形自動車道 山形北IC→R13→スキー場 30分 28km\n●東北中央自動車道 東根IC→R287→スキー場 20分 20km",
+      "train": "●山形新幹線 さくらんぼ東根駅下車 無料シャトルバス（運行日程・発着時間はジャングルまで要問合せ）",
+      "bus_contact": null
     }
   },
   {
@@ -212,7 +254,7 @@
       "gondola": 0
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 6000,
     "powder_pick": false,
     "official_url": "https://www.winter.tengendai.jp",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0211s.htm",
@@ -224,6 +266,13 @@
       "yokohama": 260,
       "saitama": 210,
       "chiba": 255
+    },
+    "live_camera_url": null,
+    "bus_tour_url": null,
+    "access": {
+      "car": "●東北自動車道福島JCT経由、東北中央自動車道 米沢八幡原IC→県道2号線→スキー場　約30分　21km",
+      "train": "●山形新幹線 米沢駅下車→バス白布・天元台行湯元駅　50分　タクシー30分",
+      "bus_contact": "山交バス　米沢営業所　TEL 0238-22-3392"
     }
   },
   {
@@ -257,6 +306,13 @@
       "yokohama": 290,
       "saitama": 240,
       "chiba": 280
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0177bt.htm",
+    "access": {
+      "car": null,
+      "train": null,
+      "bus_contact": null
     }
   },
   {
@@ -285,7 +341,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 8000,
     "powder_pick": false,
     "official_url": "https://gala.co.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0001s.htm",
@@ -297,6 +353,13 @@
       "yokohama": 175,
       "saitama": 145,
       "chiba": 190
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0001bt.htm",
+    "access": {
+      "car": "■東京方面から\n①関越自動車道「湯沢I.C」から約3km\n②関越自動車道「湯沢I.C」下車\n③国道17号線を新潟方面へ右折\n④「GALA入口」看板を左折\n■新潟方面から\n①関越自動車道「塩沢石打I.C」から約6km\n②関越自動車道「塩沢石打I.C」下車\n③国道17号線を東京方面へ左折\n④スノーシェッドを通過後直ぐに右にある看板「GALA入口」を右折\n⑤右カーブ途中の右側にある坂を上る",
+      "train": "●上越新幹線 ガーラ湯沢駅下車　徒歩0分\n（上越新幹線 越後湯沢駅下車の場合は無料シャトルバスをご利用ください）",
+      "bus_contact": null
     }
   },
   {
@@ -325,7 +388,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 5800,
     "powder_pick": false,
     "official_url": "http://www.iwa-ppara.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0298s.htm",
@@ -337,6 +400,13 @@
       "yokohama": 175,
       "saitama": 140,
       "chiba": 190
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0298bt.htm",
+    "access": {
+      "car": "●関越自動車道　湯沢IC→左折→R17→セブンイレブン信号手前を左折→ローソン手前信号を右折\n→2つ目の信号を左折→500m直進 3km　7分",
+      "train": "●上越新幹線 越後湯沢駅下車→無料シャトルバス約10分",
+      "bus_contact": null
     }
   },
   {
@@ -365,7 +435,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": 4700,
+    "day_ticket_jpy": 8500,
     "powder_pick": true,
     "official_url": "http://www.princehotels.co.jp/ski/kagura/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0070s.htm",
@@ -377,6 +447,13 @@
       "yokohama": 185,
       "saitama": 150,
       "chiba": 200
+    },
+    "live_camera_url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0070bt.htm",
+    "access": {
+      "car": "かぐらスキー場 みつまたステーション\n●関越自動車道 湯沢IC→R17→スキー場 8km\n●関越自動車道 月夜野IC→R17→スキー場 46km\nかぐらスキー場 田代ステーション\n●関越自動車道 湯沢IC→R17→スキー場 15km\n●関越自動車道 月夜野IC→R17→スキー場 39km",
+      "train": "かぐらスキー場 みつまたステーション\n●上越新幹線 越後湯沢駅下車→バス20分 東口バスロータリーより発着。（有料）\nかぐらスキー場 田代ステーション\n●上越新幹線 越後湯沢駅下車→バス35分 東口バスロータリーより発着。（有料）",
+      "bus_contact": "南越後観光バス（株）　TEL 025-784-3321"
     }
   },
   {
@@ -405,7 +482,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 6800,
     "powder_pick": false,
     "official_url": "http://www.kandatsu.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0083s.htm",
@@ -417,6 +494,13 @@
       "yokohama": 175,
       "saitama": 140,
       "chiba": 190
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0083bt.htm",
+    "access": {
+      "car": "●関越自動車道 湯沢IC→R17→スキー場 3分 1Km(入口)",
+      "train": "●上越新幹線 越後湯沢駅東口下車→無料シャトルバス7分  スキー場バス乗り場前より",
+      "bus_contact": null
     }
   },
   {
@@ -445,7 +529,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 7777,
     "powder_pick": true,
     "official_url": "https://www.lottehotel.com/arai-resort/ja.html",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r1020s.htm",
@@ -457,6 +541,13 @@
       "yokohama": 250,
       "saitama": 215,
       "chiba": 265
+    },
+    "live_camera_url": "https://www.youtube.com/live/ZVyRpGjjjqc?si=FSJf6hnVptNr2L_R",
+    "bus_tour_url": null,
+    "access": {
+      "car": "1）【東京】-関越自動車道（60分）-【藤岡JCT】-上信越自動車道（130分）-【新井スマートIC】-（10分）-【ロッテアライリゾート】\n2）【大阪】-名神自動車道（90分）-【米原JCT】-北陸自動車道（240分）-【上越JCT】-上信越自動車道（40分）-【新井スマートIC】-（10分）-【ロッテアライリゾート】\n3）【名古屋】-東名・中央自動車道（130分）-【岡谷JCT】-長野自動車道（70分）-【更埴JCT】-上信越自動車道（20分）-【新井スマートIC】-（10分）-【ロッテアライリゾート】",
+      "train": "1）【東京駅】-北陸新幹線（120分）-【上越妙高駅】-シャトルバス（30分）-【ロッテアライリゾート】\n2）【新大阪駅】-特急サンダーバード（150分）-【金沢】-北陸新幹線（60分）-【上越妙高駅】-シャトルバス（30分）-【ロッテアライリゾート】\n3）【名古屋駅】-特急しなの（180分）-【長野】-北陸新幹線（20分）-【上越妙高駅】-シャトルバス（30分）-【ロッテアライリゾート】",
+      "bus_contact": null
     }
   },
   {
@@ -485,7 +576,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9000,
     "powder_pick": false,
     "official_url": "http://www.princehotels.co.jp/ski/myoko/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0132s.htm",
@@ -497,6 +588,13 @@
       "yokohama": 240,
       "saitama": 205,
       "chiba": 255
+    },
+    "live_camera_url": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0132bt.htm",
+    "access": {
+      "car": "●上信越自動車道 妙高高原IC→256km　R18右折→1つ目交差点右折→スキー場 9分 6km",
+      "train": "●えちごトキめき鉄道妙高はねうまライン/しなの鉄道北しなの線　妙高高原駅下車→タクシー10分",
+      "bus_contact": null
     }
   },
   {
@@ -525,7 +623,7 @@
       "gondola": 3
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9800,
     "powder_pick": false,
     "official_url": "http://www.princehotels.co.jp/ski/naeba/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0047s.htm",
@@ -537,6 +635,13 @@
       "yokohama": 200,
       "saitama": 165,
       "chiba": 215
+    },
+    "live_camera_url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0047bt.htm",
+    "access": {
+      "car": "●東京方面より・・・関越自動車道 月夜野IC→国道17号線→苗場スキー場 33km（約50分）\n●新潟方面より・・・関越自動車道 湯沢IC→国道17号線→苗場スキー場 21km（約30分）",
+      "train": "●上越新幹線 越後湯沢駅下車→路線バスまたは急行バス 約50分\n●タクシー  越後湯沢駅→苗場スキー場 平常時約35分",
+      "bus_contact": "南越後観光バス　TEL 025-784-3321"
     }
   },
   {
@@ -570,6 +675,13 @@
       "yokohama": 245,
       "saitama": 210,
       "chiba": 260
+    },
+    "live_camera_url": null,
+    "bus_tour_url": null,
+    "access": {
+      "car": "上信越自動車道妙高高原ICから国道18号をスキー場方面へ車で12km",
+      "train": null,
+      "bus_contact": null
     }
   },
   {
@@ -598,7 +710,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 7500,
     "powder_pick": false,
     "official_url": "https://www.hunter.co.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0067s.htm",
@@ -610,6 +722,13 @@
       "yokohama": 170,
       "saitama": 120,
       "chiba": 160
+    },
+    "live_camera_url": "https://www.hunter.co.jp/winter/livecamera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0067bt.htm",
+    "access": {
+      "car": "●＜メインルート＞\n東北自動車道　西那須野塩原IC→R400 塩原方面→日塩もみじライン（無料）→ハンターマウンテン\n西那須野塩原ICより約29㎞\n●＜サブルート＞\n東北自動車道 宇都宮IC→日光宇都宮道路 今市IC→R121　鬼怒川方面→R121 藤原（伊ノ原）→日塩もみじライン（無料）→ハンターマウンテン\n今市ICより39㎞",
+      "train": "●JR 東北新幹線那須塩原駅下車→無料シャトルバス 約75分\n※シャトルバスは完全事前予約制",
+      "bus_contact": "JRバス関東西那須野営業所　TEL 0287-36-0109"
     }
   },
   {
@@ -638,7 +757,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 6500,
     "powder_pick": false,
     "official_url": "https://www.nekoma.co.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0275s.htm",
@@ -650,6 +769,13 @@
       "yokohama": 230,
       "saitama": 175,
       "chiba": 220
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0275bt.htm",
+    "access": {
+      "car": "●東北自動車道 磐越自動車道 磐梯河東IC→約10km 15分\n●常磐自動車道 磐越自動車道 磐梯河東IC→約10km 15分",
+      "train": "●東北新幹線 郡山駅→磐越西線　磐梯町駅→　車で約15分",
+      "bus_contact": null
     }
   },
   {
@@ -678,7 +804,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": 4800,
+    "day_ticket_jpy": 8400,
     "powder_pick": false,
     "official_url": "http://www.kawaba.co.jp/snow/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0210s.htm",
@@ -690,6 +816,13 @@
       "yokohama": 160,
       "saitama": 125,
       "chiba": 175
+    },
+    "live_camera_url": "https://www.kawaba.co.jp/live-camera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0210bt.htm",
+    "access": {
+      "car": "●関越自動車道 沼田IC→県道→スキー場 25分 17km",
+      "train": "上毛高原駅からの送迎をご利用の方は「ビックホリデー」WEBサイトよりリフト券パッケージにてお申し込みください。",
+      "bus_contact": null
     }
   },
   {
@@ -718,7 +851,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": 4900,
+    "day_ticket_jpy": 6300,
     "powder_pick": false,
     "official_url": "http://www.marunuma.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0025s.htm",
@@ -730,6 +863,13 @@
       "yokohama": 180,
       "saitama": 140,
       "chiba": 185
+    },
+    "live_camera_url": "https://www.youtube.com/live/NBf5LeevhYQ?si=xGYSyjVXtl44GDfF",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0025bt.htm",
+    "access": {
+      "car": "●関越自動車道 沼田IC→R120→日光方面へ（沼田インターから丸沼高原まで約50分）",
+      "train": "●上越新幹線 上毛高原駅下車→バス鎌田行70分→タクシー25分\n●JR上越線 沼田駅下車→バス鎌田行50分→タクシー25分",
+      "bus_contact": "関越交通株式会社　TEL 0278-23-1111"
     }
   },
   {
@@ -758,7 +898,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 7400,
     "powder_pick": false,
     "official_url": "http://hodaigi.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0771s.htm",
@@ -770,6 +910,13 @@
       "yokohama": 170,
       "saitama": 135,
       "chiba": 185
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0771bt.htm",
+    "access": {
+      "car": "関越自動車道水上ICから国道291号を奥利根方面へ車で17km",
+      "train": "JR上毛高原駅～道の駅水紀行館～水上駅～スキー場　無料シャトルバス運行（平日・土・日・祝日・年末年始予定）平日は完全ご予約制　※お車は水紀行館に無料でお停めいただけます",
+      "bus_contact": null
     }
   },
   {
@@ -798,7 +945,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 5500,
     "powder_pick": true,
     "official_url": "https://www.minakami-ski.jp/index.php",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0126s.htm",
@@ -810,6 +957,13 @@
       "yokohama": 180,
       "saitama": 145,
       "chiba": 195
+    },
+    "live_camera_url": "https://www.minakami-ski.jp/information/",
+    "bus_tour_url": null,
+    "access": {
+      "car": "●関越自動車道 水上IC→スキーリゾート 約30分 19km\n当施設は群馬県新潟県境の豪雪地帯です\nお車でお越しの場合、4WD+スタッドレスタイヤ、FFでしたら、スタッドレスタイヤ+チェーンの備えが必要です",
+      "train": "●上越新幹線 上毛高原駅下車→ タクシー50分\n有料シャトルバス有り（公式ホームページから事前予約制）\n●JR上越線 水上駅下車→35分",
+      "bus_contact": null
     }
   },
   {
@@ -838,7 +992,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 5900,
     "powder_pick": true,
     "official_url": "http://ognahotaka.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0774s.htm",
@@ -850,6 +1004,13 @@
       "yokohama": 165,
       "saitama": 130,
       "chiba": 180
+    },
+    "live_camera_url": "https://k-hotaka.jp/ogna/camera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0774bt.htm",
+    "access": {
+      "car": "関越自動車道沼田ICから国道120号を尾瀬方面へ車で28km",
+      "train": "JR上越線沼田駅（上野から特急で約2時間）下車。タクシーで60分。\nJR上越新幹線　上毛高原駅　下車。　タクシーで1時間20分",
+      "bus_contact": null
     }
   },
   {
@@ -878,7 +1039,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 7200,
     "powder_pick": false,
     "official_url": "http://www.oze-iwakura.co.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0059s.htm",
@@ -890,6 +1051,13 @@
       "yokohama": 175,
       "saitama": 135,
       "chiba": 180
+    },
+    "live_camera_url": "https://www.oze-iwakura.co.jp/ski/slopeguide/live/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0059bt.htm",
+    "access": {
+      "car": "●関越自動車道 沼田IC→R120→R401→スキー場 （沼田ICから32km約40分）",
+      "train": "●上越新幹線 高崎駅下車→シャトルバス 100分(要予約）",
+      "bus_contact": null
     }
   },
   {
@@ -918,7 +1086,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9500,
     "powder_pick": false,
     "official_url": "https://www.hakuba47.co.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0061s.htm",
@@ -930,6 +1098,13 @@
       "yokohama": 245,
       "saitama": 210,
       "chiba": 260
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0061bt.htm",
+    "access": {
+      "car": "●長野自動車道 安曇野IC→R148→スキー場\n●上信越自動車道 長野IC→R19→白馬・長野オリンピック道路→スキー場",
+      "train": "●JR大糸線 白馬駅下車→Hakuba47 無料シャトルバス タクシー 5～10分",
+      "bus_contact": null
     }
   },
   {
@@ -958,7 +1133,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 6500,
     "powder_pick": false,
     "official_url": "https://www.hgp.co.jp/cortina/ski/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0033s.htm",
@@ -970,6 +1145,13 @@
       "yokohama": 255,
       "saitama": 220,
       "chiba": 270
+    },
+    "live_camera_url": "https://www.hgp.co.jp/cortina/ski/livecamera/index.html",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0033bt.htm",
+    "access": {
+      "car": "●上信越自動車道 長野IC→オリンピック道路→R148→スキー場 90分\n●北陸自動車道 糸魚川IC→R148→スキー場 50分\n●長野自動車道 安曇野IC→R147・R148→スキー場 90分\n●上信越自動車道長野ICよりオリンピック街道→R148号経由90分",
+      "train": "●北陸新幹線　長野駅からは路線バスがご利用いただける予定です。\n詳しくは「アルピコ交通」HPをご確認ください。\nhttps://www.alpico.co.jp/traffic/express/nagano_hakuba/",
+      "bus_contact": null
     }
   },
   {
@@ -998,7 +1180,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9500,
     "powder_pick": false,
     "official_url": "https://www.hakubagoryu.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0041s.htm",
@@ -1010,6 +1192,13 @@
       "yokohama": 240,
       "saitama": 205,
       "chiba": 255
+    },
+    "live_camera_url": "https://www.hakubagoryu.jp/live-camera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0041bt.htm",
+    "access": {
+      "car": "●長野自動車道 安曇野IC→北アルプスパノラマロード又は、R147→R148→スキー場 60分 45km\n●上信越自動車道 長野IC→R19→県道 長野→白馬線（有料）→スキー場 50分 45km",
+      "train": "●JR大糸線 神城駅又は、飯森駅下車→無料シャトルバス5分又は、タクシー5分",
+      "bus_contact": null
     }
   },
   {
@@ -1038,7 +1227,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9800,
     "powder_pick": false,
     "official_url": "http://www.happo-one.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0142s.htm",
@@ -1050,6 +1239,13 @@
       "yokohama": 245,
       "saitama": 210,
       "chiba": 260
+    },
+    "live_camera_url": "https://www.happo-one.jp/gelande/livecamera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0142bt.htm",
+    "access": {
+      "car": "●長野自動車道 安曇野IC→北アルプスパノラマロード→R148→スキー場\n●上信越自動車道 長野IC→R19→オリンピック白馬ルート→スキー場\n●北陸自動車道 糸魚川IC→R148→スキー場",
+      "train": "●JR大糸線 白馬駅下車→バス八方尾根行10分 タクシー5分\n●長野新幹線 長野駅下車→長野・白馬特急バス1時間",
+      "bus_contact": null
     }
   },
   {
@@ -1078,7 +1274,7 @@
       "gondola": 1
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 7500,
     "powder_pick": false,
     "official_url": "https://iwatake-mountain-resort.com/winter",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0143s.htm",
@@ -1090,6 +1286,13 @@
       "yokohama": 245,
       "saitama": 210,
       "chiba": 260
+    },
+    "live_camera_url": "https://iwatake.panomax.com/?cu=ja-JP#",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0143bt.htm",
+    "access": {
+      "car": "●上信越自動車道 長野IC→R19→オリンピック白馬ルート→スキー場\n●長野自動車道 安曇野IC→北アルプスパノラマロード→R148→スキー場",
+      "train": "●JR大糸線 白馬駅下車→タクシー5分またはシャトルバス20分",
+      "bus_contact": null
     }
   },
   {
@@ -1118,7 +1321,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 6500,
     "powder_pick": false,
     "official_url": "https://www.hakunori.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0010s.htm",
@@ -1130,6 +1333,13 @@
       "yokohama": 250,
       "saitama": 220,
       "chiba": 265
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0010bt.htm",
+    "access": {
+      "car": "●長野自動車道 安曇野IC→R148→スキー場 70分\n●上信越自動車道 長野IC→R19→白馬長野オリンピック道路→スキー場 60分\n●北陸自動車道 糸魚川IC→R148→スキー場 60分",
+      "train": "●JR大糸線 南小谷駅下車→バス15分／タクシー15分",
+      "bus_contact": null
     }
   },
   {
@@ -1163,6 +1373,13 @@
       "yokohama": 240,
       "saitama": 205,
       "chiba": 255
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0326bt.htm",
+    "access": {
+      "car": "・長野自動車道 安曇野ICから約60分\n・上信越自動車道 長野ICから約60分\n・北陸自動車道経由 糸魚川ICから約70分",
+      "train": null,
+      "bus_contact": null
     }
   },
   {
@@ -1191,7 +1408,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 5500,
     "powder_pick": false,
     "official_url": "https://jiigatake.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0857s.htm",
@@ -1203,6 +1420,13 @@
       "yokohama": 240,
       "saitama": 205,
       "chiba": 255
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0857bt.htm",
+    "access": {
+      "car": "長野自動車道　安曇野ICから国道147号を大町方面へ車で34km",
+      "train": "JR大糸線　信濃大町駅より　タクシー15分",
+      "bus_contact": null
     }
   },
   {
@@ -1236,6 +1460,13 @@
       "yokohama": 250,
       "saitama": 215,
       "chiba": 265
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0196bt.htm",
+    "access": {
+      "car": "●長野自動車道 安曇野IC→R147→R148→スキー場 38km 70分",
+      "train": "●JR中央本線 松本駅乗換→JR大糸線 信濃大町駅下車→無料シャトルバス 45分",
+      "bus_contact": null
     }
   },
   {
@@ -1264,7 +1495,7 @@
       "gondola": 0
     },
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 9000,
     "powder_pick": false,
     "official_url": "http://www.madarao.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0202s.htm",
@@ -1276,6 +1507,13 @@
       "yokohama": 235,
       "saitama": 200,
       "chiba": 250
+    },
+    "live_camera_url": "http://www.madarao.jp/ski/live-camera",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0202bt.htm",
+    "access": {
+      "car": "●上信越自動車道 豊田飯山IC→11km（約20分）",
+      "train": "●北陸新幹線 飯山駅下車→バス（30分）→斑尾高原スキー場",
+      "bus_contact": "長電バス（株）　TEL 0269-62-4131"
     }
   },
   {
@@ -1304,7 +1542,7 @@
       "gondola": 2
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 7800,
     "powder_pick": false,
     "official_url": "http://www.nozawaski.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0028s.htm",
@@ -1316,6 +1554,13 @@
       "yokohama": 220,
       "saitama": 190,
       "chiba": 240
+    },
+    "live_camera_url": "https://www.youtube.com/live/y0x8DFRrt4I?si=jc__x3Vmf2fsyTr4",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0028bt.htm",
+    "access": {
+      "car": "●上信越自動車道 豊田飯山IC→R117→スキー場 20km\n●関越自動車道 塩沢石打IC→R353、R117→スキー場 50km",
+      "train": "●北陸新幹線飯山駅から野沢温泉直通バスに乗り換え→25分",
+      "bus_contact": null
     }
   },
   {
@@ -1344,7 +1589,7 @@
       "gondola": 0
     },
     "has_gondola": true,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 6200,
     "powder_pick": true,
     "official_url": "http://www.ryuoo.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0112s.htm",
@@ -1356,6 +1601,13 @@
       "yokohama": 235,
       "saitama": 200,
       "chiba": 250
+    },
+    "live_camera_url": "https://www.youtube.com/live/htnJ1BxeD0k?si=qFNcj0ugA-PVDy26",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0112bt.htm",
+    "access": {
+      "car": "上信越自動車道 信州中野ICより 約16キロ、約30分",
+      "train": "長野電鉄湯田中駅より無料シャトルバスあり\nJR飯山駅より有料シャトルバスあり※要予約",
+      "bus_contact": "長電バス　TEL 026-296-3208"
     }
   },
   {
@@ -1389,6 +1641,13 @@
       "yokohama": 210,
       "saitama": 175,
       "chiba": 225
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0280bt.htm",
+    "access": {
+      "car": "●上信越自動車道 信州中野IC→志賀高原スキー場案内表示通り 60分（32km）→スキー場",
+      "train": "●北陸新幹線 長野駅乗換→長野電鉄 湯田中駅下車→バス60分",
+      "bus_contact": "長野電鉄　湯田中営業所　TEL 0269-33-2563"
     }
   },
   {
@@ -1422,6 +1681,13 @@
       "yokohama": 250,
       "saitama": 215,
       "chiba": 265
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0144bt.htm",
+    "access": {
+      "car": "●長野自動車道 安曇野IC→北アルプスパノラマロード→R148→スキー場\n●上信越自動車道 長野IC→R19→県道31・33号（オリンピック道路）→スキー場",
+      "train": "●JR大糸線 白馬駅下車→バス栂池高原行23分 タクシー20分\n●長野新幹線 長野駅下車→長野・白馬特急バス1時間30分",
+      "bus_contact": "アルピコ交通　白馬営業所　TEL 0261-72-3155"
     }
   },
   {
@@ -1455,6 +1721,13 @@
       "yokohama": 205,
       "saitama": 175,
       "chiba": 220
+    },
+    "live_camera_url": null,
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0949bt.htm",
+    "access": {
+      "car": "小布施スマートインターチェンジから約40分、須坂長野東、信州中野インターチェンジから約50分",
+      "train": "JR長野駅より長野電鉄線で須坂駅下車、長電バスに乗り換えてゆうゆうランド経由山田温泉行き、山田温泉でシャトルバスに乗り換えヤマボクへ　約1時間",
+      "bus_contact": null
     }
   }
 ]

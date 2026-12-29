@@ -20,6 +20,32 @@ export interface Resort {
   official_url: string | null;
   surfsnow_url: string;
   drive_minutes: Record<string, number>;
+  /** Number of lifts by type. Types the resort does not have are 0 or missing. */
+  lifts?: Partial<Record<LiftType, number>>;
+  live_camera_url?: string | null;
+  /** Surf&Snow bus tour page, when the resort has one. */
+  bus_tour_url?: string | null;
+  access?: Access;
+}
+
+export type LiftType = "gondola" | "ropeway" | "quad" | "triple" | "double" | "single";
+
+/** Directions as free text from the resort's access page. */
+export interface Access {
+  car: string | null;
+  train: string | null;
+  bus_contact: string | null;
+}
+
+export interface RoadInfoLink {
+  name: string;
+  url: string;
+}
+
+/** Road condition sites: `default` applies everywhere, `prefectures` adds local ones. */
+export interface RoadInfo {
+  default: RoadInfoLink[];
+  prefectures: Record<string, RoadInfoLink[]>;
 }
 
 export interface Origin {

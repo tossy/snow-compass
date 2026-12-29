@@ -1,0 +1,33 @@
+# Snow Compass
+
+> Ranks Japanese ski resorts for a chosen day by fresh snow, snow depth, snow quality, wind,
+> weather and car travel time. Personal app; data is collected three times a day from
+> SURF&SNOW (snow reports) and Open-Meteo (forecast). All paths below are relative to this file.
+
+## Read the ranking (static JSON, no key)
+
+- [data/api/index.json](data/api/index.json): valid dates (today + 6 days, Japan time), origin ids, preset ids with weights, `report_date` of the snow reports
+- `data/api/ranking/{date}/{origin}/{preset}.json`: the ranking for one day. Example: `data/api/ranking/2026-12-30/setagaya/balanced.json`
+  - `resorts[]` is sorted: operating resorts by `score` (0-100) with `rank` 1.., then closed ones with `rank: null`
+  - `factors[]` explains the score: `points` out of `max` per factor, with a Japanese `detail`
+  - `fresh_snow_cm`: forecast snowfall of the day before plus the day; `snow_depth_cm`: latest reported depth
+  - `drive_minutes`: car time from the origin without traffic or snow; `null` means not reachable by car (Hokkaido)
+  - `forecast`: Open-Meteo values at the summit (`temp_*`, `gust_max_ms`) and base (`base_*`)
+  - `app_path`: query string that opens the app on this resort
+- [data/api/scoring.md](data/api/scoring.md): how the score is calculated
+
+`null` always means "not reported or not collected". `0` means zero was reported.
+
+## Resort facts and links
+
+- [data/master/resorts.json](data/master/resorts.json): per resort: coordinates, elevation, course count and level percentages, `lifts` by type, `day_ticket_jpy` (adult, reference price), `official_url`, `live_camera_url`, `bus_tour_url`, `access` (car / train / bus operator as Japanese text), `drive_minutes` by origin id
+- [data/master/road_info.json](data/master/road_info.json): road condition sites, `default` plus extra ones by prefecture
+- [data/latest.json](data/latest.json): last 7 days of snow reports and the forecast per resort
+- `data/history/{season}.json`: snow depth per resort and date for a season such as `2026-2027`
+
+## Link a person to the app
+
+`?date=YYYY-MM-DD&origin={origin}&preset={preset}&area={prefecture}&view=map|compare&resort={resort id}`
+All parameters are optional. `resort` opens that resort's card in the ranking.
+
+Check the resort's official site before travelling: reports can be a day old and lifts may stop for wind.

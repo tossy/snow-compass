@@ -3,8 +3,9 @@ import { ResortCard } from "./components/ResortCard";
 import { PRESETS, addDays, scoreResort } from "./domain/score";
 import type { ResortScore } from "./domain/score";
 import { daysBetween, seasonOf, todayInJapan } from "./domain/season";
-import type { History, Latest, Origin, Resort, ResortLive } from "./domain/types";
+import type { History, Latest, Origin, Resort, ResortLive, RoadInfo } from "./domain/types";
 import { CompareView } from "./views/CompareView";
+import { readParam, writeParams } from "./urlState";
 import { useStoredState } from "./useStoredState";
 
 const DAY_COUNT = 7;
@@ -30,6 +31,7 @@ interface Dataset {
   origins: Origin[];
   latest: Latest;
   history: History | null;
+  roadInfo: RoadInfo | null;
 }
 
 async function loadJson<T>(path: string): Promise<T> {
@@ -47,11 +49,18 @@ function dayLabel(isoDate: string, offset: number): { top: string; bottom: strin
 export function App() {
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [dayOffset, setDayOffset] = useState(0);
-  const [originId, setOriginId] = useStoredState("origin", "setagaya");
-  const [presetId, setPresetId] = useStoredState("preset", PRESETS[0].id);
-  const [area, setArea] = useStoredState("area", ALL_AREAS);
-  const [view, setView] = useStoredState("view", "ranking");
+  // A link can carry the whole selection: ?date=&origin=&preset=&area=&view=&resort=
+  // URL values win over the stored ones, and the URL follows every change.
+  const [dayOffset, setDayOffset] = useState(() => {
+    const offset = daysBetween(todayInJapan(), readParam("date") ?? "");
+    return offset >= 0 && offset < DAY_COUNT ? offset : 0;
+  });
+  const [storedOrigin, setOriginId] = useStoredState("origin", "setagaya", readParam("origin"));
+  const [storedPreset, setPresetId] = useStoredState("preset", PRESETS[0].id, readParam("preset"));
+  const [storedArea, setArea] = useStoredState("area", ALL_AREAS, readParam("area"));
+  // A link to one resort opens the ranking, where its card is.
+  const [view, setView] = useStoredState("view", "ranking", readParam("view") ?? (readParam("resort") ? "ranking" : null));
+  const [openResortId, setOpenResortId] = useState(() => readParam("resort") ?? "");
   const [compareIds, setCompareIds] = useStoredState("compare", "");
 
   useEffect(() => {
@@ -62,13 +71,23 @@ export function App() {
     ])
       .then(async ([resorts, origins, latest]) => {
         // History is optional: a new season has no file until the first collection.
-        const history = await loadJson<History>(`history/${seasonOf(latest.today)}.json`).catch(() => null);
-        setDataset({ resorts, origins, latest, history });
+        const [history, roadInfo] = await Promise.all([
+          loadJson<History>(`history/${seasonOf(latest.today)}.json`).catch(() => null),
+          loadJson<RoadInfo>("master/road_info.json").catch(() => null),
+        ]);
+        setDataset({ resorts, origins, latest, history, roadInfo });
       })
       .catch((cause: unknown) => setError(String(cause)));
   }, []);
 
-  const weights = (PRESETS.find((preset) => preset.id === presetId) ?? PRESETS[0]).weights;
+  // Unknown ids (an old link, a removed origin) fall back to the defaults.
+  const preset = PRESETS.find((item) => item.id === storedPreset) ?? PRESETS[0];
+  const presetId = preset.id;
+  const weights = preset.weights;
+  const originId =
+    !dataset || dataset.origins.some((origin) => origin.id === storedOrigin) ? storedOrigin : dataset.origins[0].id;
+  const area =
+    !dataset || dataset.resorts.some((resort) => resort.prefecture === storedArea) ? storedArea : ALL_AREAS;
   // The day buttons follow the calendar, not the data: a scheduled collection can run
   // hours late, and the forecast in the data still covers the coming days.
   const today = todayInJapan();
@@ -91,9 +110,29 @@ export function App() {
     [scored, area],
   );
 
+  useEffect(() => {
+    writeParams({
+      date: targetDate,
+      origin: originId,
+      preset: presetId,
+      area: area === ALL_AREAS ? "" : area,
+      view: view === "ranking" ? "" : view,
+      resort: openResortId,
+    });
+  }, [targetDate, originId, presetId, area, view, openResortId]);
+
   if (error) return <p className="message">データを読み込めませんでした: {error}</p>;
   if (!dataset) return <p className="message">読み込み中…</p>;
 
+  const cardProps = (entry: Entry) => ({
+    ...entry,
+    today,
+    targetDate,
+    depthHistory: dataset.history?.resorts[entry.resort.id],
+    roadInfo: dataset.roadInfo,
+    initiallyExpanded: entry.resort.id === openResortId,
+    onToggle: (expanded: boolean) => setOpenResortId(expanded ? entry.resort.id : ""),
+  });
   const areas = [...new Set(dataset.resorts.map((resort) => resort.prefecture))];
   const open = ranked.filter((entry) => entry.score.operating);
   const closed = ranked.filter((entry) => !entry.score.operating);
@@ -198,7 +237,7 @@ export function App() {
   <main>
           {open.length === 0 && <p className="message">営業中のゲレンデがありません。</p>}
           {open.map((entry, index) => (
-            <ResortCard key={entry.resort.id} rank={index + 1} today={today} targetDate={targetDate} depthHistory={dataset.history?.resorts[entry.resort.id]} {...entry} />
+            <ResortCard key={entry.resort.id} rank={index + 1} {...cardProps(entry)} />
           ))}
   
           {closed.length > 0 && (
@@ -206,7 +245,7 @@ export function App() {
               <h2 className="section-title">営業前・休止中（{closed.length}）</h2>
               <p className="section-note">今日の営業状況で分けています。予報はタップで見られます。</p>
               {closed.map((entry) => (
-                <ResortCard key={entry.resort.id} rank={null} today={today} targetDate={targetDate} depthHistory={dataset.history?.resorts[entry.resort.id]} {...entry} />
+                <ResortCard key={entry.resort.id} rank={null} {...cardProps(entry)} />
               ))}
             </>
           )}

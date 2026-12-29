@@ -1,0 +1,40 @@
+import type { LiftType, Resort, RoadInfo, RoadInfoLink } from "./types";
+
+const LIFT_LABELS: [LiftType, string][] = [
+  ["gondola", "ゴンドラ"],
+  ["ropeway", "ロープウェイ"],
+  ["quad", "クワッド"],
+  ["triple", "トリプル"],
+  ["double", "ペア"],
+  ["single", "シングル"],
+];
+
+/** "ゴンドラ1・クワッド2・ペア5（計8基）", or null when no lift count is known. */
+export function liftSummary(lifts: Resort["lifts"]): string | null {
+  const parts = LIFT_LABELS.filter(([type]) => (lifts?.[type] ?? 0) > 0).map(([type, label]) => `${label}${lifts![type]}`);
+  if (parts.length === 0) return null;
+  const total = LIFT_LABELS.reduce((sum, [type]) => sum + (lifts?.[type] ?? 0), 0);
+  return `${parts.join("・")}（計${total}基）`;
+}
+
+/** Courses per level, estimated from the course count and the level percentages. */
+export function courseCounts(resort: Resort): { beginner: number; intermediate: number; advanced: number } | null {
+  const { course_count: count, beginner_pct: b, intermediate_pct: i, advanced_pct: a } = resort;
+  if (count == null || b == null || i == null || a == null) return null;
+  const of = (pct: number) => Math.round((count * pct) / 100);
+  return { beginner: of(b), intermediate: of(i), advanced: of(a) };
+}
+
+export function routeUrl(resort: Resort): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${resort.lat},${resort.lon}`;
+}
+
+/** Google Maps search for places to stay around the resort. */
+export function lodgingUrl(resort: Resort): string {
+  return `https://www.google.com/maps/search/${encodeURIComponent("宿泊施設")}/@${resort.lat},${resort.lon},13z`;
+}
+
+export function roadInfoLinks(roadInfo: RoadInfo | null, prefecture: string): RoadInfoLink[] {
+  if (!roadInfo) return [];
+  return [...(roadInfo.prefectures[prefecture] ?? []), ...roadInfo.default];
+}

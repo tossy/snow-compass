@@ -67,3 +67,62 @@ def test_profile():
     assert (profile["beginner_pct"], profile["intermediate_pct"], profile["advanced_pct"]) == (37, 44, 19)
     assert profile["ungroomed_pct"] == 35
     assert profile["lifts"] == {"single": 0, "double": 9, "triple": 0, "quad": 4, "ropeway": 2, "gondola": 1}
+
+
+def test_day_ticket_is_the_adult_price_of_the_first_one_day_ticket():
+    assert surfsnow.parse_day_ticket(load("r0070gc2.htm")) == 8500
+
+
+def test_day_ticket_is_none_without_a_price_table():
+    assert surfsnow.parse_day_ticket("<table><tr><td>1日券</td><td>5,000円</td></tr></table>") is None
+
+
+def test_live_camera_url():
+    assert surfsnow.parse_live_camera(load("r0070lc.htm")) == "https://www.princehotels.co.jp/ski/kagura/livecamera/"
+    assert surfsnow.parse_live_camera("<p>no camera</p>") is None
+
+
+def test_access_reads_car_train_and_bus_operator():
+    access = surfsnow.parse_access(load("r0070m.htm"))
+    assert "湯沢IC" in access["car"]
+    assert "積雪情報" not in access["car"]
+    assert "越後湯沢駅下車→バス20分" in access["train"]
+    assert access["bus_contact"].startswith("南越後観光バス")
+
+
+def test_bus_tour_link_is_detected():
+    assert surfsnow.has_bus_tour(load("r0070m.htm"), "r0070")
+    assert not surfsnow.has_bus_tour(load("r0070gc2.htm"), "r0070")
+
+
+def price_table(name: str, adult: str) -> str:
+    return (
+        '<table class="LiftPrice"><tr><th></th><th>利用時間</th><th>大人</th></tr>'
+        f"<tr><td>{name}</td><td></td><td>{adult}</td></tr></table>"
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "adult", "expected"),
+    [
+        ("苗場エリア1日券", "¥9,800", 9800),
+        ("１日入場券＋", "5,800円", 5800),
+        ("1日券", "平日　¥5,800 土曜・特定日　¥6,800", 6800),
+        ("白馬八方尾根　リフト券", "初滑り券6,400円 1日券円9,800円 2日券円19,000円", 9800),
+        ("ナイター券", "4,900円", None),
+        ("1日券", "①9,400円 ②9,800円 ④7,000円", 9800),
+    ],
+)
+def test_day_ticket_price_formats(name, adult, expected):
+    assert surfsnow.parse_day_ticket(price_table(name, adult)) == expected
+
+
+def test_day_ticket_skips_early_season_price_when_a_regular_one_exists():
+    html = (
+        '<table class="LiftPrice"><tr><th></th><th>大人</th></tr>'
+        "<tr><td>初すべりリフト1日券</td><td>4,900円</td></tr>"
+        "<tr><td>リフト1日券</td><td>6,500円</td></tr></table>"
+    )
+    assert surfsnow.parse_day_ticket(html) == 6500
+    only_early = html.replace("<tr><td>リフト1日券</td><td>6,500円</td></tr>", "")
+    assert surfsnow.parse_day_ticket(only_early) == 4900

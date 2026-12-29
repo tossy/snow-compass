@@ -1,0 +1,10 @@
+{
+  "default": [
+    { "name": "JARTIC 道路交通情報", "url": "https://www.jartic.or.jp/" },
+    { "name": "ドラとら（NEXCO東日本）", "url": "https://www.drivetraffic.jp/" },
+    { "name": "国交省 道路情報提供システム", "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/" }
+  ],
+  "prefectures": {
+    "北海道": [{ "name": "北海道地区道路情報", "url": "https://info-road.hdb.hkd.mlit.go.jp/" }]
+  }
+}

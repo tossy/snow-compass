@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { courseCounts, liftSummary, lodgingUrl, roadInfoLinks, routeUrl } from "../domain/facilities";
 import { FACTOR_LABELS, formatMinutes, weatherIcon, weatherLabel } from "../domain/score";
 import type { ResortScore } from "../domain/score";
-import type { Resort, ResortLive } from "../domain/types";
+import type { Resort, ResortLive, RoadInfo } from "../domain/types";
 import { DepthChart } from "./DepthChart";
 
 interface Props {
@@ -13,6 +14,10 @@ interface Props {
   targetDate: string;
   /** ISO date -> depth in cm for the current season */
   depthHistory: Record<string, number> | undefined;
+  roadInfo: RoadInfo | null;
+  /** Open on first render and scroll into view: the card a shared link points at. */
+  initiallyExpanded: boolean;
+  onToggle: (expanded: boolean) => void;
 }
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
@@ -25,15 +30,30 @@ function shortDate(isoDate: string): string {
   return `${date.getUTCDate()}(${WEEKDAYS[date.getUTCDay()]})`;
 }
 
-export function ResortCard({ rank, resort, live, score, today, targetDate, depthHistory }: Props) {
-  const [expanded, setExpanded] = useState(false);
+export function ResortCard(props: Props) {
+  const { rank, resort, live, score, today, targetDate, depthHistory, roadInfo, initiallyExpanded, onToggle } = props;
+  const [expanded, setExpanded] = useState(initiallyExpanded);
+  const card = useRef<HTMLElement>(null);
   const { day } = score;
   const upcoming = live?.forecast?.filter((d) => d.date >= today) ?? [];
-  const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${resort.lat},${resort.lon}`;
+  const lifts = liftSummary(resort.lifts);
+  const courses = courseCounts(resort);
+  const access = resort.access;
+  const roadLinks = roadInfoLinks(roadInfo, resort.prefecture);
+
+  useEffect(() => {
+    if (initiallyExpanded) card.current?.scrollIntoView({ block: "start" });
+    // Only on first render: later toggles must not move the page.
+  }, []);
+
+  const toggle = () => {
+    setExpanded(!expanded);
+    onToggle(!expanded);
+  };
 
   return (
-    <article className={score.operating ? "card" : "card closed"}>
-      <button className="card-main" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+    <article ref={card} id={`resort-${resort.id}`} className={score.operating ? "card" : "card closed"}>
+      <button className="card-main" aria-expanded={expanded} onClick={toggle}>
         <div className="rank">{rank ?? "–"}</div>
         <div className="card-body">
           <div className="card-title">
@@ -195,10 +215,22 @@ export function ResortCard({ rank, resort, live, score, today, targetDate, depth
             <br />
             初級 {resort.beginner_pct ?? "–"}%・中級 {resort.intermediate_pct ?? "–"}%・上級 {resort.advanced_pct ?? "–"}
             % ／ 非圧雪 {resort.ungroomed_pct ?? "–"}%
+            {courses && (
+              <>
+                <br />
+                コース数の目安: 初級 {courses.beginner}・中級 {courses.intermediate}・上級 {courses.advanced}
+              </>
+            )}
+            {lifts && (
+              <>
+                <br />
+                リフト: {lifts}
+              </>
+            )}
             {resort.day_ticket_jpy && (
               <>
                 <br />
-                1日券 {resort.day_ticket_jpy.toLocaleString()}円（参考）
+                1日券 {resort.day_ticket_jpy.toLocaleString()}円（大人・参考）
               </>
             )}
           </p>
@@ -211,10 +243,42 @@ export function ResortCard({ rank, resort, live, score, today, targetDate, depth
             <a href={resort.surfsnow_url} target="_blank" rel="noreferrer">
               SURF&amp;SNOW
             </a>
-            <a href={mapUrl} target="_blank" rel="noreferrer">
+            {resort.live_camera_url && (
+              <a href={resort.live_camera_url} target="_blank" rel="noreferrer">
+                ライブカメラ
+              </a>
+            )}
+          </p>
+
+          <h4>アクセス・宿</h4>
+          {access?.car && <p className="access"><b>車</b> {access.car}</p>}
+          {access?.train && <p className="access"><b>電車・バス</b> {access.train}</p>}
+          {access?.bus_contact && <p className="access"><b>路線バス</b> {access.bus_contact}</p>}
+          <p className="links">
+            <a href={routeUrl(resort)} target="_blank" rel="noreferrer">
               ルート
             </a>
+            <a href={lodgingUrl(resort)} target="_blank" rel="noreferrer">
+              周辺の宿
+            </a>
+            {resort.bus_tour_url && (
+              <a href={resort.bus_tour_url} target="_blank" rel="noreferrer">
+                バスツアー
+              </a>
+            )}
           </p>
+          {roadLinks.length > 0 && (
+            <>
+              <h4>道路情報</h4>
+              <p className="links">
+                {roadLinks.map((link) => (
+                  <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
+                    {link.name}
+                  </a>
+                ))}
+              </p>
+            </>
+          )}
         </div>
       )}
     </article>

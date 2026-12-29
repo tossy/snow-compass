@@ -159,3 +159,77 @@ def parse_profile(html: str) -> dict:
         "ungroomed_pct": _percent(soup, "color06"),
         "lifts": lifts,
     }
+
+
+_PRICE = re.compile(r"¥\s*([\d,]{3,})|([\d,]{3,})\s*円")
+_INLINE_DAY_TICKET = re.compile(r"1日券\D{0,3}?([\d,]{3,})\s*円")
+# Early-season and other discounted tickets are skipped when a regular one is listed.
+_SPECIAL_TICKET = re.compile(r"初すべり|初滑り|春|割引|早割")
+# Full-width digits and signs only. NFKC would also turn "④7,000円" into "47,000円".
+_HALF_WIDTH = str.maketrans("０１２３４５６７８９，￥", "0123456789,¥")
+
+
+def _yen(text: str) -> int:
+    return int(text.replace(",", ""))
+
+
+def parse_day_ticket(html: str) -> int | None:
+    """Adult price in yen of the resort's own one-day ticket, from a price page (``gc2``).
+
+    The first row named "…1日…" wins; resorts list their own ticket before shared-area passes.
+    Early-season and discount rows are passed over when a regular row exists.
+    When the row has several prices (weekday / weekend / peak), the highest is returned.
+    Some resorts put every ticket in one cell ("1日券 9,800円 2日券 …"); that is the fallback.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    table = soup.select_one("table.LiftPrice")
+    if table is None:
+        return None
+    rows = [[c.get_text(" ", strip=True).translate(_HALF_WIDTH) for c in tr.find_all(["th", "td"])] for tr in table.find_all("tr")]
+    if not rows or "大人" not in rows[0]:
+        return None
+    adult = rows[0].index("大人")
+    body = [cells for cells in rows[1:] if len(cells) > adult]
+    day_rows = [cells for cells in body if "1日" in cells[0] and _PRICE.search(cells[adult])]
+    regular = [cells for cells in day_rows if not _SPECIAL_TICKET.search(cells[0])]
+    for cells in regular or day_rows:
+        return max(_yen(a or b) for a, b in _PRICE.findall(cells[adult]))
+    for cells in body:
+        match = _INLINE_DAY_TICKET.search(cells[adult])
+        if match:
+            return _yen(match.group(1))
+    return None
+
+
+def parse_live_camera(html: str) -> str | None:
+    """External live camera URL from a live camera page (``lc``)."""
+    link = BeautifulSoup(html, "html.parser").select_one(".livecamera-image a[href]")
+    href = link["href"].strip() if link else ""
+    return href if href.startswith("http") else None
+
+
+def _cell_text(cell) -> str | None:
+    for link in cell.find_all("a"):
+        link.decompose()
+    lines = [line.strip() for line in cell.get_text("\n").splitlines()]
+    return "\n".join(line for line in lines if line) or None
+
+
+def parse_access(html: str) -> dict:
+    """Car and train directions and the local bus operator from an access page (``m``)."""
+    soup = BeautifulSoup(html, "html.parser")
+    access: dict[str, str | None] = {"car": None, "train": None, "bus_contact": None}
+    for table_id, labels in (("access", {"車": "car", "電車": "train"}), ("accessInfo", {"バス": "bus_contact"})):
+        for tr in soup.select(f"table#{table_id} tr"):
+            cells = tr.find_all("td")
+            if len(cells) < 2:
+                continue
+            key = labels.get(cells[0].get_text(strip=True))
+            if key and access[key] is None:
+                access[key] = _cell_text(cells[1])
+    return access
+
+
+def has_bus_tour(html: str, surfsnow_id: str) -> bool:
+    """True when the page menu links to the resort's bus tour page (``bt``)."""
+    return f"{surfsnow_id}bt.htm" in html

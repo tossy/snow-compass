@@ -16,10 +16,12 @@ GitHub Actions (05:17 / 07:43 / 11:41 JST、実際は遅れることがある)
 | `collector/` | データ収集（Python, uv） |
 | `data/master/resorts.json` | ゲレンデのマスタ。手で編集する |
 | `data/master/origins.json` | 選べる出発地 |
+| `data/master/road_info.json` | 道路情報サイトへのリンク（全国共通 + 県別）。手で編集する |
 | `data/latest.json` | 直近7日の積雪と、過去2日+8日分の予報。毎回上書き |
 | `data/history/<season>.json` | シーズンごとの積雪履歴（ゲレンデ × 日付） |
 | `data/forecasts/<YYYY-MM>.jsonl` | その日に出た予報のスナップショット。1日1回・追記のみ。分析用で、サイトには載せない |
 | `web/` | 画面。スコア計算は `web/src/domain/score.ts` |
+| `web/public/llms.txt` | AI エージェント向けの案内（JSON の場所と読み方） |
 | `docs/scoring.md` | スコアの計算ロジックの説明 |
 | `.github/workflows/pages.yml` | 収集・ビルド・公開 |
 
@@ -53,7 +55,16 @@ cd collector
 uv run python -m snow_collector.add_resorts 長野県 r0041:hakuba-goryu:"Hakuba Goryu"
 ```
 
-`official_url` と `day_ticket_jpy` は `data/master/resorts.json` を手で編集する。
+`official_url` は `data/master/resorts.json` を手で編集する。
+
+1日券の価格・ライブカメラ・アクセス（車 / 電車 / 路線バス）・バスツアーのページは、Surf&Snow から埋められる。
+
+```sh
+uv run python -m snow_collector.enrich_master           # 空の項目だけ埋める（手で直した値は残る）
+uv run python -m snow_collector.enrich_master --force   # ページの値で上書きする（シーズン初めの価格更新）
+```
+
+1日券は大人の通常料金で、平日・休日・特定日で分かれるときはいちばん高い額。Surf&Snow に料金ページがないゲレンデは `null` のままなので手で入れる。
 
 出発地は `data/master/origins.json` に追加し、各ゲレンデの `drive_minutes` にその ID の値（分）を足す。
 
@@ -66,6 +77,29 @@ uv run python -m snow_collector.add_resorts 長野県 r0041:hakuba-goryu:"Hakuba
 | ランキング | 行く日のスコア順。カードを開くと内訳・予報・今シーズンの積雪グラフ |
 | 地図 | スコア・新雪・積雪を色で表示（Leaflet + OpenStreetMap） |
 | 比較 | 最大3か所を横に並べ、積雪の推移を重ねる |
+
+カードを開くと、リフトの本数、1日券、ライブカメラ、アクセス、周辺の宿（Google マップ検索）、道路情報へのリンクも出る。
+
+### リンクで状態を渡す
+
+`?date=2026-12-30&origin=setagaya&preset=powder&area=新潟県&view=map&resort=kagura-ski-resort`
+
+どれも省略できる。`resort` を付けるとそのゲレンデのカードが開く。画面を操作すると URL も追従する。
+
+### オフライン
+
+Service Worker（`vite-plugin-pwa`）が画面と最後に読んだデータを端末に残す。圏外でも前回のデータで開ける。データは通信できれば常に新しいものを取りにいく。
+
+## エージェント向けの JSON
+
+ビルド時に `web/scripts/build-api.mjs` が、画面と同じ `score.ts` でランキングを計算して書き出す（リポジトリにはコミットしない）。
+
+| パス（サイトのルートから） | 内容 |
+|------|------|
+| `llms.txt` | 入口。下のファイルの場所と項目の意味 |
+| `data/api/index.json` | 使える日付・出発地・プリセット |
+| `data/api/ranking/<日付>/<出発地>/<プリセット>.json` | その条件のランキング。スコアの内訳つき |
+| `data/api/scoring.md` | `docs/scoring.md` のコピー |
 
 ## データ量の見通し
 

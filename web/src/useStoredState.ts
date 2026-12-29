@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 
-/** useState that survives reloads. Falls back to `initial` when storage is unavailable. */
-export function useStoredState(key: string, initial: string): [string, (value: string) => void] {
+/**
+ * useState that survives reloads. `override` (a value from the URL) wins over the stored one.
+ * Falls back to `initial` when storage is unavailable.
+ */
+export function useStoredState(key: string, initial: string, override?: string | null): [string, (value: string) => void] {
   const [value, setValue] = useState(() => {
+    if (override) return override;
     try {
       return localStorage.getItem(key) ?? initial;
     } catch {

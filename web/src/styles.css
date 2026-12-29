@@ -151,6 +151,8 @@ body {
   border-radius: 12px;
   background: var(--surface);
   overflow: hidden;
+  /* A card opened from a link scrolls to the top; keep it clear of the sticky day bar. */
+  scroll-margin-top: 76px;
 }
 
 .card.closed {
@@ -331,8 +333,22 @@ body {
 
 .links {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   margin: 0;
+}
+
+.access {
+  margin: 0 0 6px;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.access b {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
 }
 
 a {
