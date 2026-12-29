@@ -14,9 +14,15 @@ export default defineConfig({
       manifest: false, // public/manifest.webmanifest is used as is
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-        globIgnores: ["data/**"],
+        // The 3D map library is over 1 MB and only some visits open a map: cache it on first use.
+        globIgnores: ["data/**", "assets/maplibre-gl-*", "assets/PisteMap-*"],
         navigateFallbackDenylist: [/\/data\//, /llms\.txt$/],
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/assets\/(maplibre-gl|PisteMap)-/.test(url.pathname),
+            handler: "CacheFirst",
+            options: { cacheName: "map-code", expiration: { maxEntries: 6 } },
+          },
           {
             // The JSON API under data/api is for agents; the app never reads it.
             urlPattern: ({ url }) => url.pathname.includes("/data/") && !url.pathname.includes("/data/api/"),

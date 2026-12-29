@@ -1,5 +1,5 @@
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { PisteData, Resort } from "../domain/types";
 
@@ -14,9 +14,7 @@ const DIFFICULTIES: { key: string; name: string; color: string; match: string[] 
   { key: "advanced", name: "上級", color: "#1d2730", match: ["advanced", "expert"] },
   { key: "freeride", name: "非圧雪・不明", color: "#b8860b", match: [] },
 ];
-const LIFT_COLOR = "#5b6670";
-/** Opacity factor for runs and lifts of neighbouring resorts. */
-const NEIGHBOUR_FADE = 0.35;
+const LIFT_COLOR = "#3f4a54";
 const LIFT_NAMES: Record<string, string> = {
   gondola: "ゴンドラ",
   cable_car: "ロープウェイ",
@@ -29,16 +27,77 @@ const LIFT_NAMES: Record<string, string> = {
   rope_tow: "ロープトウ",
   magic_carpet: "動く歩道",
 };
+/** Opacity factor for runs and lifts of neighbouring resorts. */
+const NEIGHBOUR_FADE = 0.35;
+/** Camera tilt of the 3D view, in degrees from straight down. */
+const PITCH_3D = 60;
+/** Heights are stretched a little so that the shape of the mountain reads at a glance. */
+const EXAGGERATION = 1.4;
+
+// Terrain: open elevation tiles, no key. Base map: OpenStreetMap raster tiles.
+const STYLE: maplibregl.StyleSpecification = {
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      tileSize: 256,
+      maxzoom: 17,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    },
+    // Two sources of the same tiles: MapLibre wants separate ones for terrain and hillshade.
+    terrain: { type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json" },
+    relief: { type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json" },
+  },
+  layers: [
+    { id: "osm", type: "raster", source: "osm" },
+    { id: "relief", type: "hillshade", source: "relief", paint: { "hillshade-exaggeration": 0.35 } },
+  ],
+};
 
 const colorOf = (difficulty: string | null | undefined) =>
   (DIFFICULTIES.find((level) => level.match.includes(difficulty ?? "")) ?? DIFFICULTIES[3]).color;
 
+/** Our files store [lat, lon]; GeoJSON wants [lon, lat]. */
+const lonLat = (line: [number, number][]) => line.map(([lat, lon]) => [lon, lat]);
+
+type Feature = GeoJSON.Feature<GeoJSON.LineString | GeoJSON.Polygon>;
+
+function toGeoJson(data: PisteData): GeoJSON.FeatureCollection {
+  const features: Feature[] = [];
+  for (const piste of data.pistes) {
+    const properties = { kind: piste.area ? "area" : "piste", label: piste.name ?? "", color: colorOf(piste.difficulty), fade: piste.own ? 1 : NEIGHBOUR_FADE };
+    features.push({
+      type: "Feature",
+      properties,
+      geometry: piste.area ? { type: "Polygon", coordinates: [lonLat(piste.line)] } : { type: "LineString", coordinates: lonLat(piste.line) },
+    });
+  }
+  for (const lift of data.lifts) {
+    const label = [lift.name, LIFT_NAMES[lift.type] ?? lift.type].filter(Boolean).join("・");
+    features.push({
+      type: "Feature",
+      properties: { kind: "lift", label, color: LIFT_COLOR, fade: lift.own ? 1 : NEIGHBOUR_FADE },
+      geometry: { type: "LineString", coordinates: lonLat(lift.line) },
+    });
+  }
+  return { type: "FeatureCollection", features };
+}
+
+/** Compass direction from one [lat, lon] point to another, in degrees. */
+function bearing(from: [number, number], to: [number, number]): number {
+  const dLon = (to[1] - from[1]) * Math.cos((from[0] * Math.PI) / 180);
+  return (Math.atan2(dLon, to[0] - from[0]) * 180) / Math.PI;
+}
+
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; data: PisteData };
 
-/** Runs and lifts around a resort on a map. Loaded only when the map is opened. */
+/** Runs and lifts around a resort on a 3D terrain map. Loaded only when the map is opened. */
 export default function PisteMap({ resort }: Props) {
   const container = useRef<HTMLDivElement | null>(null);
+  const map = useRef<maplibregl.Map | null>(null);
   const [state, setState] = useState<State>({ status: "loading" });
+  const [tilted, setTilted] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -56,47 +115,87 @@ export default function PisteMap({ resort }: Props) {
 
   useEffect(() => {
     if (state.status !== "ready" || !container.current) return;
-    const { pistes, lifts } = state.data;
-    const map = L.map(container.current, { scrollWheelZoom: false });
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 17,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+    const { data } = state;
+    const base: [number, number] = [resort.lat, resort.lon];
 
-    // The view frames this resort's own runs; the neighbours' are drawn faint around them.
-    const bounds = L.latLngBounds([[resort.lat, resort.lon]]);
-    // Wide slopes first, so that lines stay visible on top of them.
-    for (const piste of [...pistes].sort((a, b) => Number(b.area) - Number(a.area))) {
-      const color = colorOf(piste.difficulty);
-      const fade = piste.own ? 1 : NEIGHBOUR_FADE;
-      const layer = piste.area
-        ? L.polygon(piste.line, { color, weight: 1, opacity: fade, fillColor: color, fillOpacity: 0.25 * fade })
-        : L.polyline(piste.line, { color, weight: piste.own ? 3 : 2, opacity: 0.9 * fade });
-      if (piste.name) layer.bindPopup(piste.name);
-      layer.addTo(map);
-      if (piste.own) bounds.extend(layer.getBounds());
-    }
-    for (const lift of lifts) {
-      const layer = L.polyline(lift.line, { color: LIFT_COLOR, weight: 2, dashArray: "6 5", opacity: lift.own ? 1 : NEIGHBOUR_FADE });
-      layer.bindPopup([lift.name, LIFT_NAMES[lift.type] ?? lift.type].filter(Boolean).join("・"));
-      layer.addTo(map);
-      if (lift.own) bounds.extend(layer.getBounds());
-    }
-    L.circleMarker([resort.lat, resort.lon], { radius: 6, color: "#ffffff", weight: 2, fillColor: "#1479c9", fillOpacity: 1 })
-      .bindTooltip(resort.name_ja)
-      .addTo(map);
-    map.fitBounds(bounds, { padding: [16, 16], maxZoom: 15 });
+    // The view frames this resort's own runs and looks from the base up the mountain.
+    // Runs only: a long connecting gondola (Kagura to Naeba) would zoom the view far out.
+    const ownRuns = data.pistes.filter((piste) => piste.own);
+    const own = (ownRuns.length ? ownRuns : data.lifts.filter((lift) => lift.own)).flatMap((feature) => feature.line);
+    const bounds = new maplibregl.LngLatBounds([resort.lon, resort.lat], [resort.lon, resort.lat]);
+    for (const [lat, lon] of own) bounds.extend([lon, lat]);
+    const centre: [number, number] = own.length
+      ? [own.reduce((sum, p) => sum + p[0], 0) / own.length, own.reduce((sum, p) => sum + p[1], 0) / own.length]
+      : base;
+
+    const instance = new maplibregl.Map({
+      container: container.current,
+      style: STYLE,
+      bounds,
+      fitBoundsOptions: { padding: 24, maxZoom: 15, pitch: PITCH_3D, bearing: bearing(base, centre) },
+      maxPitch: 75,
+      cooperativeGestures: true, // one finger scrolls the page, two move the map
+      attributionControl: { compact: true }, // the tile sources bring their own credits
+    });
+    instance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
+    map.current = instance;
+
+    instance.on("load", () => {
+      instance.setTerrain({ source: "terrain", exaggeration: EXAGGERATION });
+      instance.addSource("pistes", { type: "geojson", data: toGeoJson(data) });
+      instance.addLayer({
+        id: "areas",
+        type: "fill",
+        source: "pistes",
+        filter: ["==", ["get", "kind"], "area"],
+        paint: { "fill-color": ["get", "color"], "fill-opacity": ["*", 0.25, ["get", "fade"]] },
+      });
+      instance.addLayer({
+        id: "runs",
+        type: "line",
+        source: "pistes",
+        filter: ["==", ["get", "kind"], "piste"],
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": ["get", "color"], "line-width": 3, "line-opacity": ["*", 0.95, ["get", "fade"]] },
+      });
+      instance.addLayer({
+        id: "lifts",
+        type: "line",
+        source: "pistes",
+        filter: ["==", ["get", "kind"], "lift"],
+        paint: { "line-color": ["get", "color"], "line-width": 2, "line-dasharray": [3, 2], "line-opacity": ["get", "fade"] },
+      });
+      for (const layer of ["areas", "runs", "lifts"]) {
+        instance.on("click", layer, (event) => {
+          const label = event.features?.[0]?.properties?.label;
+          if (label) new maplibregl.Popup({ closeButton: false }).setLngLat(event.lngLat).setText(label).addTo(instance);
+        });
+      }
+    });
+    new maplibregl.Marker({ color: "#1479c9", scale: 0.7 }).setLngLat([resort.lon, resort.lat]).addTo(instance);
+
     return () => {
-      map.remove();
+      instance.remove();
+      map.current = null;
     };
   }, [state, resort]);
+
+  const toggleTilt = () => {
+    map.current?.easeTo({ pitch: tilted ? 0 : PITCH_3D, duration: 600 });
+    setTilted(!tilted);
+  };
 
   if (state.status === "loading") return <p className="note">コース地図を読み込み中…</p>;
   if (state.status === "error") return <p className="note">コース地図を読み込めませんでした。</p>;
 
   return (
     <>
-      <div className="piste-map" ref={container} />
+      <div className="piste-map-frame">
+        <div className="piste-map" ref={container} />
+        <button className="tilt-toggle" onClick={toggleTilt} aria-pressed={tilted}>
+          {tilted ? "2D" : "3D"}
+        </button>
+      </div>
       <ul className="legend piste-legend">
         {DIFFICULTIES.map((level) => (
           <li key={level.key}>
@@ -113,7 +212,7 @@ export default function PisteMap({ resort }: Props) {
         {state.data.area_name
           ? "薄い線は隣のゲレンデ。"
           : `半径${state.data.radius_m / 1000}km 以内のコースとリフト。隣のゲレンデと区別できていません。`}
-        線をタップで名前。出典: OpenStreetMap
+        2本指で移動・回転・傾き。線をタップで名前。高さは{EXAGGERATION}倍に強調。出典: OpenStreetMap、Mapterhorn
       </p>
     </>
   );

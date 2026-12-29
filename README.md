@@ -107,6 +107,8 @@ uv run python -m snow_collector.build_pistes hakuba-47 kagura-ski-resort   # 一
 - 平年比は、気象モデルの降雪量どうしを比べた目安。モデルの値は豪雪地で実際より少なく出るので、量そのものは画面に出さない。
 - コース地図は半径5km 以内を取る。OpenStreetMap にスキー場の範囲（`landuse=winter_sports`）があれば、その中のコースを `own: true` にして、隣のゲレンデは薄く描く。
 - コースとリフトのデータは © OpenStreetMap contributors（ODbL）。
+- コース地図は MapLibre GL の 3D 表示。地形は Mapterhorn の標高タイル（鍵不要）、高さは1.4倍に強調。右上のボタンで 2D に切り替えられる。
+- 3D のライブラリは 1MB を超えるので、地図を開いたときだけ読み込む。オフライン用には、一度開いたあとで端末に残る。全体の「地図」タブは Leaflet のまま。
 
 ## エージェント向けの JSON
 

@@ -11,8 +11,11 @@ interface Props {
   hasPisteMap: boolean;
 }
 
-// Leaflet is large; load it only when a course map is opened.
-const PisteMap = lazy(() => import("./PisteMap"));
+// The 3D map library is large (over 1 MB); load it only when a course map is opened.
+// It is not kept for offline use until it has been opened once, so the import can fail.
+const PisteMap = lazy(() =>
+  import("./PisteMap").catch(() => ({ default: () => <p className="note">コース地図を読み込めませんでした（通信が必要です）。</p> })),
+);
 
 const LIFT_ICONS: Record<LiftType, IconName> = {
   gondola: "gondola",
