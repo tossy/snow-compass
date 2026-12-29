@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { courseCounts, liftSummary, lodgingUrl, roadInfoLinks, routeUrl } from "../domain/facilities";
 import { FACTOR_LABELS, formatMinutes, weatherIcon, weatherLabel } from "../domain/score";
 import type { ResortScore } from "../domain/score";
 import type { Resort, ResortLive, RoadInfo } from "../domain/types";
 import { DepthChart } from "./DepthChart";
+import { ResortFacts } from "./ResortFacts";
 
 interface Props {
   rank: number | null;
@@ -36,10 +36,6 @@ export function ResortCard(props: Props) {
   const card = useRef<HTMLElement>(null);
   const { day } = score;
   const upcoming = live?.forecast?.filter((d) => d.date >= today) ?? [];
-  const lifts = liftSummary(resort.lifts);
-  const courses = courseCounts(resort);
-  const access = resort.access;
-  const roadLinks = roadInfoLinks(roadInfo, resort.prefecture);
 
   useEffect(() => {
     if (initiallyExpanded) card.current?.scrollIntoView({ block: "start" });
@@ -207,78 +203,7 @@ export function ResortCard(props: Props) {
             </>
           )}
 
-          <h4>ゲレンデ情報</h4>
-          <p className="profile">
-            標高 {resort.base_m ?? "–"}〜{resort.peak_m ?? "–"}m ／ {resort.course_count ?? "–"}コース ／ 最長{" "}
-            {resort.longest_run_m ? `${(resort.longest_run_m / 1000).toFixed(1)}km` : "–"} ／ 最大{" "}
-            {resort.max_slope_deg ?? "–"}度
-            <br />
-            初級 {resort.beginner_pct ?? "–"}%・中級 {resort.intermediate_pct ?? "–"}%・上級 {resort.advanced_pct ?? "–"}
-            % ／ 非圧雪 {resort.ungroomed_pct ?? "–"}%
-            {courses && (
-              <>
-                <br />
-                コース数の目安: 初級 {courses.beginner}・中級 {courses.intermediate}・上級 {courses.advanced}
-              </>
-            )}
-            {lifts && (
-              <>
-                <br />
-                リフト: {lifts}
-              </>
-            )}
-            {resort.day_ticket_jpy && (
-              <>
-                <br />
-                1日券 {resort.day_ticket_jpy.toLocaleString()}円（大人・参考）
-              </>
-            )}
-          </p>
-          <p className="links">
-            {resort.official_url && (
-              <a href={resort.official_url} target="_blank" rel="noreferrer">
-                公式サイト
-              </a>
-            )}
-            <a href={resort.surfsnow_url} target="_blank" rel="noreferrer">
-              SURF&amp;SNOW
-            </a>
-            {resort.live_camera_url && (
-              <a href={resort.live_camera_url} target="_blank" rel="noreferrer">
-                ライブカメラ
-              </a>
-            )}
-          </p>
-
-          <h4>アクセス・宿</h4>
-          {access?.car && <p className="access"><b>車</b> {access.car}</p>}
-          {access?.train && <p className="access"><b>電車・バス</b> {access.train}</p>}
-          {access?.bus_contact && <p className="access"><b>路線バス</b> {access.bus_contact}</p>}
-          <p className="links">
-            <a href={routeUrl(resort)} target="_blank" rel="noreferrer">
-              ルート
-            </a>
-            <a href={lodgingUrl(resort)} target="_blank" rel="noreferrer">
-              周辺の宿
-            </a>
-            {resort.bus_tour_url && (
-              <a href={resort.bus_tour_url} target="_blank" rel="noreferrer">
-                バスツアー
-              </a>
-            )}
-          </p>
-          {roadLinks.length > 0 && (
-            <>
-              <h4>道路情報</h4>
-              <p className="links">
-                {roadLinks.map((link) => (
-                  <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
-                    {link.name}
-                  </a>
-                ))}
-              </p>
-            </>
-          )}
+          <ResortFacts resort={resort} roadInfo={roadInfo} />
         </div>
       )}
     </article>

@@ -9,12 +9,23 @@ const LIFT_LABELS: [LiftType, string][] = [
   ["single", "シングル"],
 ];
 
+export interface LiftCount {
+  type: LiftType;
+  label: string;
+  count: number;
+}
+
+/** The lift types the resort has, largest carriers first. Empty when no count is known. */
+export function liftList(lifts: Resort["lifts"]): LiftCount[] {
+  return LIFT_LABELS.map(([type, label]) => ({ type, label, count: lifts?.[type] ?? 0 })).filter((lift) => lift.count > 0);
+}
+
 /** "ゴンドラ1・クワッド2・ペア5（計8基）", or null when no lift count is known. */
 export function liftSummary(lifts: Resort["lifts"]): string | null {
-  const parts = LIFT_LABELS.filter(([type]) => (lifts?.[type] ?? 0) > 0).map(([type, label]) => `${label}${lifts![type]}`);
-  if (parts.length === 0) return null;
-  const total = LIFT_LABELS.reduce((sum, [type]) => sum + (lifts?.[type] ?? 0), 0);
-  return `${parts.join("・")}（計${total}基）`;
+  const list = liftList(lifts);
+  if (list.length === 0) return null;
+  const total = list.reduce((sum, lift) => sum + lift.count, 0);
+  return `${list.map((lift) => `${lift.label}${lift.count}`).join("・")}（計${total}基）`;
 }
 
 /** Courses per level, estimated from the course count and the level percentages. */

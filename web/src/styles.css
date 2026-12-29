@@ -10,6 +10,9 @@
   --accent-soft: #e2f0fb;
   --up: #1479c9;
   --down: #b4532a;
+  --level-beginner: #2f9e5e;
+  --level-intermediate: #d9483b;
+  --level-advanced: #1d2730;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +26,9 @@
     --accent-soft: #1b3348;
     --up: #6cbcf2;
     --down: #f0a27a;
+    --level-beginner: #4cc07e;
+    --level-intermediate: #f0695c;
+    --level-advanced: #cfd8de;
   }
 }
 
@@ -326,22 +332,166 @@ body {
   font-weight: 700;
 }
 
-.profile {
-  margin: 0 0 8px;
+.icon {
+  flex: none;
+  vertical-align: middle;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.stat .icon {
+  color: var(--accent);
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.stat dd small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.stat dd small.line {
+  display: block;
+}
+
+/* Course levels use the colours of Japanese piste maps: green, red, black. */
+.level-bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.level.beginner,
+.dot.beginner {
+  background: var(--level-beginner);
+}
+
+.level.intermediate,
+.dot.intermediate {
+  background: var(--level-intermediate);
+}
+
+.level.advanced,
+.dot.advanced {
+  background: var(--level-advanced);
+}
+
+.level-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
   font-size: 13px;
 }
 
-.links {
+.level-legend small {
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.lifts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: 6px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lifts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.lifts .icon {
+  color: var(--accent);
+}
+
+.lifts b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.link-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .access {
-  margin: 0 0 6px;
+  display: flex;
+  gap: 10px;
+  margin: 0 0 8px;
   font-size: 13px;
   white-space: pre-line;
+}
+
+.access-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .access b {
