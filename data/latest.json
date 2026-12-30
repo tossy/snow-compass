@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:21:54+09:00",
+  "generated_at": "2026-12-30T11:59:02+09:00",
   "today": "2026-12-30",
   "resorts": {
     "furano": {
@@ -4471,7 +4471,7 @@
           "date": "2026-12-30",
           "snow_depth_cm": 50,
           "snow_quality": "人工雪",
-          "status": "一部滑走可"
+          "status": "一部滑走不可"
         }
       ],
       "forecast": [
