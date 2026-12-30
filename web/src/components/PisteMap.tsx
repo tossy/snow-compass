@@ -192,6 +192,7 @@ export default function PisteMap({ resort }: Props) {
         },
       });
       // Names along the lines, as on a printed piste map. Labels that would collide are left out.
+      // In the tilted view the letters face the viewer instead of lying flat on the ground.
       const halo: maplibregl.SymbolLayerSpecification["paint"] = { "text-halo-color": "#ffffff", "text-halo-width": 1.6, "text-opacity": ["get", "fade"] };
       instance.addLayer({
         id: "run-names",
@@ -199,7 +200,7 @@ export default function PisteMap({ resort }: Props) {
         source: "pistes",
         minzoom: 11.5,
         filter: ["all", ["==", ["get", "kind"], "piste"], ["!=", ["get", "name"], ""]],
-        layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 12, "text-offset": [0, -0.9] },
+        layout: { "symbol-placement": "line", "text-pitch-alignment": "viewport", "symbol-spacing": 320, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 13, "text-offset": [0, -0.9] },
         paint: { "text-color": ["get", "color"], ...halo },
       });
       instance.addLayer({
@@ -217,7 +218,7 @@ export default function PisteMap({ resort }: Props) {
         source: "pistes",
         minzoom: 12.5,
         filter: ["all", ["==", ["get", "kind"], "lift"], ["!=", ["get", "name"], ""]],
-        layout: { "symbol-placement": "line", "symbol-spacing": 400, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 11, "text-offset": [0, 0.9] },
+        layout: { "symbol-placement": "line", "text-pitch-alignment": "viewport", "symbol-spacing": 400, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 12, "text-offset": [0, 0.9] },
         paint: { "text-color": LIFT_COLOR, ...halo },
       });
       for (const layer of ["areas", "runs", "lifts", "stations"]) {
