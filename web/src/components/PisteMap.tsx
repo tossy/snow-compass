@@ -38,6 +38,8 @@ const EXAGGERATION = 1.4;
 // Terrain: open elevation tiles, no key. Base map: OpenStreetMap raster tiles.
 const STYLE: maplibregl.StyleSpecification = {
   version: 8,
+  // Letters and digits of the labels. Kanji and kana are drawn with the device's own font.
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
   sources: {
     osm: {
       type: "raster",
@@ -62,12 +64,13 @@ const colorOf = (difficulty: string | null | undefined) =>
 /** Our files store [lat, lon]; GeoJSON wants [lon, lat]. */
 const lonLat = (line: [number, number][]) => line.map(([lat, lon]) => [lon, lat]);
 
-type Feature = GeoJSON.Feature<GeoJSON.LineString | GeoJSON.Polygon>;
+type Feature = GeoJSON.Feature<GeoJSON.LineString | GeoJSON.Polygon | GeoJSON.Point>;
+const LABEL_FONT = ["Noto Sans Regular"];
 
 function toGeoJson(data: PisteData): GeoJSON.FeatureCollection {
   const features: Feature[] = [];
   for (const piste of data.pistes) {
-    const properties = { kind: piste.area ? "area" : "piste", label: piste.name ?? "", color: colorOf(piste.difficulty), fade: piste.own ? 1 : NEIGHBOUR_FADE };
+    const properties = { kind: piste.area ? "area" : "piste", label: piste.name ?? "", name: piste.name ?? "", color: colorOf(piste.difficulty), fade: piste.own ? 1 : NEIGHBOUR_FADE };
     features.push({
       type: "Feature",
       properties,
@@ -78,9 +81,17 @@ function toGeoJson(data: PisteData): GeoJSON.FeatureCollection {
     const label = [lift.name, LIFT_NAMES[lift.type] ?? lift.type].filter(Boolean).join("・");
     features.push({
       type: "Feature",
-      properties: { kind: "lift", label, color: LIFT_COLOR, fade: lift.own ? 1 : NEIGHBOUR_FADE },
+      properties: { kind: "lift", label, name: lift.name ?? "", color: LIFT_COLOR, fade: lift.own ? 1 : NEIGHBOUR_FADE },
       geometry: { type: "LineString", coordinates: lonLat(lift.line) },
     });
+    // Both ends of a lift: where to get on and off.
+    for (const [lat, lon] of [lift.line[0], lift.line[lift.line.length - 1]]) {
+      features.push({
+        type: "Feature",
+        properties: { kind: "station", label, color: LIFT_COLOR, fade: lift.own ? 1 : NEIGHBOUR_FADE },
+        geometry: { type: "Point", coordinates: [lon, lat] },
+      });
+    }
   }
   return { type: "FeatureCollection", features };
 }
@@ -166,7 +177,50 @@ export default function PisteMap({ resort }: Props) {
         filter: ["==", ["get", "kind"], "lift"],
         paint: { "line-color": ["get", "color"], "line-width": 2, "line-dasharray": [3, 2], "line-opacity": ["get", "fade"] },
       });
-      for (const layer of ["areas", "runs", "lifts"]) {
+      instance.addLayer({
+        id: "stations",
+        type: "circle",
+        source: "pistes",
+        filter: ["==", ["get", "kind"], "station"],
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 16, 4.5],
+          "circle-color": "#ffffff",
+          "circle-stroke-color": ["get", "color"],
+          "circle-stroke-width": 1.5,
+          "circle-opacity": ["get", "fade"],
+          "circle-stroke-opacity": ["get", "fade"],
+        },
+      });
+      // Names along the lines, as on a printed piste map. Labels that would collide are left out.
+      const halo: maplibregl.SymbolLayerSpecification["paint"] = { "text-halo-color": "#ffffff", "text-halo-width": 1.6, "text-opacity": ["get", "fade"] };
+      instance.addLayer({
+        id: "run-names",
+        type: "symbol",
+        source: "pistes",
+        minzoom: 11.5,
+        filter: ["all", ["==", ["get", "kind"], "piste"], ["!=", ["get", "name"], ""]],
+        layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 12, "text-offset": [0, -0.9] },
+        paint: { "text-color": ["get", "color"], ...halo },
+      });
+      instance.addLayer({
+        id: "area-names",
+        type: "symbol",
+        source: "pistes",
+        minzoom: 11.5,
+        filter: ["all", ["==", ["get", "kind"], "area"], ["!=", ["get", "name"], ""]],
+        layout: { "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 12 },
+        paint: { "text-color": ["get", "color"], ...halo },
+      });
+      instance.addLayer({
+        id: "lift-names",
+        type: "symbol",
+        source: "pistes",
+        minzoom: 12.5,
+        filter: ["all", ["==", ["get", "kind"], "lift"], ["!=", ["get", "name"], ""]],
+        layout: { "symbol-placement": "line", "symbol-spacing": 400, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 11, "text-offset": [0, 0.9] },
+        paint: { "text-color": LIFT_COLOR, ...halo },
+      });
+      for (const layer of ["areas", "runs", "lifts", "stations"]) {
         instance.on("click", layer, (event) => {
           const label = event.features?.[0]?.properties?.label;
           if (label) new maplibregl.Popup({ closeButton: false }).setLngLat(event.lngLat).setText(label).addTo(instance);
@@ -206,14 +260,14 @@ export default function PisteMap({ resort }: Props) {
         ))}
         <li>
           <span className="swatch line dashed" style={{ color: LIFT_COLOR }} />
-          リフト
+          リフト（○は乗り場・降り場）
         </li>
       </ul>
       <p className="note">
         {state.data.area_name
           ? "薄い線は隣のゲレンデ。"
           : `半径${state.data.radius_m / 1000}km 以内のコースとリフト。隣のゲレンデと区別できていません。`}
-        2本指で移動・回転・傾き。線をタップで名前。高さは{EXAGGERATION}倍に強調。出典: OpenStreetMap、Mapterhorn
+        2本指で移動・回転・傾き。拡大するとコース名とリフト名。線をタップでも名前。高さは{EXAGGERATION}倍に強調。出典: OpenStreetMap、Mapterhorn
       </p>
     </>
   );
