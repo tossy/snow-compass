@@ -13,6 +13,7 @@
   - `fresh_snow_cm`: forecast snowfall of the day before plus the day; `snow_depth_cm`: latest reported depth
   - `drive_minutes`: car time from the origin without traffic or snow; `null` means not reachable by car (Hokkaido)
   - `forecast`: Open-Meteo values at three elevations: summit (`snowfall_cm`, `rain_mm`, `temp_*`, `gust_max_ms`), halfway up (`mid_*`) and base (`base_*`). Rain at the base with snow at the summit is common on warm days
+  - `snow_line`: where that day's precipitation turns from rain to snow: `{kind: "line", elevationM}` (snow above), `all-snow` (snow down to the base), `all-rain` (rain up to the summit), `dry` (under 1 mm), or null when unknown
   - `app_path`: query string that opens the app on this resort
 - [data/api/scoring.md](data/api/scoring.md): how the score is calculated
 

@@ -1114,6 +1114,18 @@ a {
   line-height: 1.1;
 }
 
+/* A day with rain somewhere on the mountain. */
+.forecast td.rain-line {
+  color: var(--down);
+  font-weight: 700;
+}
+
+.snow-line {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+
 /* The row label stays in view while the days scroll sideways. */
 .forecast th {
   position: sticky;

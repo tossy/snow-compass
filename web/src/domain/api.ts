@@ -1,4 +1,5 @@
 import { FACTOR_LABELS, PRESETS, addDays, scoreResort } from "./score";
+import { snowLine } from "./snowline";
 import type { Latest, Origin, Resort } from "./types";
 
 export const API_DAY_COUNT = 7;
@@ -48,6 +49,8 @@ export function buildRanking(resorts: Resort[], latest: Latest, date: string, or
       drive_minutes: score.driveMinutes,
       day_ticket_jpy: resort.day_ticket_jpy,
       forecast: score.day,
+      // Where rain turns to snow that day; null without a forecast at three elevations.
+      snow_line: score.day ? snowLine(resort, score.day) : null,
       factors: score.factors.map((factor) => ({
         key: factor.key,
         label: FACTOR_LABELS[factor.key],

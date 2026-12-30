@@ -1,4 +1,6 @@
 import { weatherIcon, weatherLabel } from "../domain/score";
+import { snowLine, snowLineText } from "../domain/snowline";
+import type { SnowLine } from "../domain/snowline";
 import type { ForecastDay, Resort } from "../domain/types";
 
 interface Props {
@@ -23,6 +25,14 @@ const RAIN_MM = 1;
 
 const rounded = (value: number | null | undefined) => (value == null ? "–" : Math.round(value));
 
+/** A snow line in the few characters a table cell has room for. */
+function lineCell(line: SnowLine | null): { text: string; className?: string } {
+  if (!line || line.kind === "dry") return { text: "–" };
+  if (line.kind === "all-snow") return { text: "全山" };
+  if (line.kind === "all-rain") return { text: "なし", className: "rain-line" };
+  return { text: `${line.elevationM}m`, className: "rain-line" };
+}
+
 function shortDate(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00Z`);
   return `${date.getUTCDate()}(${WEEKDAYS[date.getUTCDay()]})`;
@@ -43,9 +53,17 @@ export function ForecastTable({ resort, days, targetDate }: Props) {
     </th>
   );
 
+  const targetDay = days.find((d) => d.date === targetDate);
+  const targetLine = targetDay ? snowLineText(snowLine(resort, targetDay)) : null;
+
   return (
     <>
       <h4>標高別の予報</h4>
+      {targetDay && targetLine && (
+        <p className="snow-line">
+          {shortDate(targetDay.date)}の雨雪の境: <strong>{targetLine}</strong>
+        </p>
+      )}
       <div className="table-scroll">
         <table className="forecast">
           <tbody>
@@ -85,6 +103,18 @@ export function ForecastTable({ resort, days, targetDate }: Props) {
               </tr>
             ))}
 
+            <tr>
+              <th>雪の下限</th>
+              {days.map((d) => {
+                const cell = lineCell(snowLine(resort, d));
+                return (
+                  <td key={d.date} className={cell.className}>
+                    {cell.text}
+                  </td>
+                );
+              })}
+            </tr>
+
             <tr className="group">
               <th colSpan={days.length + 1}>気温 ℃（最高/最低）</th>
             </tr>
@@ -113,6 +143,7 @@ export function ForecastTable({ resort, days, targetDate }: Props) {
           </tbody>
         </table>
       </div>
+      <p className="note">雪の下限: 降るものの半分が雪になる標高の目安。全山 = ふもとまで雪、なし = 山頂まで雨、– = ほぼ降らない。</p>
     </>
   );
 }
