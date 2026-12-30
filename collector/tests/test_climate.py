@@ -50,7 +50,7 @@ def test_overpass_ways_become_pistes_and_lifts():
     pistes, lifts, area_name = to_features(elements)
     line = [[36.12346, 138.1], [36.2, 138.2]]
     assert pistes == [{"name": "A", "difficulty": "easy", "area": False, "line": line, "own": True}]
-    assert lifts == [{"name": None, "type": "gondola", "line": line, "own": True}]
+    assert lifts == [{"name": None, "type": "gondola", "seats": None, "line": line, "own": True}]
     assert area_name is None
 
 

@@ -135,7 +135,9 @@ def to_features(
                 }
             )
         elif tags.get("aerialway") and tags["aerialway"] not in NOT_A_LIFT:
-            lifts.append({"name": name, "type": tags["aerialway"], "line": line})
+            occupancy = tags.get("aerialway:occupancy", "")
+            # ``seats``: people per chair or cabin, when OpenStreetMap has it.
+            lifts.append({"name": name, "type": tags["aerialway"], "seats": int(occupancy) if occupancy.isdigit() else None, "line": line})
 
     areas = [o for o in outlines if any(part in (o["name"] or "") for part in area_name_parts or [])]
     if not areas and resort_point:

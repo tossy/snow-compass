@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ResortCard } from "./components/ResortCard";
 import { PRESETS, addDays, scoreResort } from "./domain/score";
 import type { ResortScore } from "./domain/score";
@@ -139,6 +139,16 @@ export function App() {
     });
   }, [targetDate, originId, presetId, area, view, openResortId]);
 
+  // Picking another day inside a card reorders the list. Keep that card where it was on
+  // the screen, so the page does not jump under the finger.
+  const anchor = useRef<{ id: string; top: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!anchor.current) return;
+    const top = document.getElementById(anchor.current.id)?.getBoundingClientRect().top;
+    if (top !== undefined) window.scrollBy({ top: top - anchor.current.top, behavior: "instant" });
+    anchor.current = null;
+  }, [dayOffset]);
+
   if (error) return <p className="message">データを読み込めませんでした: {error}</p>;
   if (!dataset) return <p className="message">読み込み中…</p>;
 
@@ -158,7 +168,12 @@ export function App() {
         const score = scoreResort(entry.resort, entry.live, date, reportDate, originId, weights);
         return { date, total: score.total, snowfallCm: score.day?.snowfall_cm ?? null, weatherCode: score.day?.weather_code ?? null };
       }),
-    onPickDate: (date: string) => setDayOffset(daysBetween(today, date)),
+    onPickDate: (date: string) => {
+      const id = `resort-${entry.resort.id}`;
+      const top = document.getElementById(id)?.getBoundingClientRect().top;
+      anchor.current = top === undefined ? null : { id, top };
+      setDayOffset(daysBetween(today, date));
+    },
     initiallyExpanded: entry.resort.id === openResortId,
     onToggle: (expanded: boolean) => setOpenResortId(expanded ? entry.resort.id : ""),
   });

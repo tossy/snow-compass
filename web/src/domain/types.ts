@@ -119,6 +119,8 @@ export interface LiftLine {
   type: string;
   own: boolean;
   line: [number, number][];
+  /** People per chair or cabin, when OpenStreetMap has it. */
+  seats?: number | null;
 }
 
 /** Runs and lifts around one resort, from OpenStreetMap. */

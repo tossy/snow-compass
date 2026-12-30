@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { PisteData, Resort } from "../domain/types";
 import { useStoredState } from "../useStoredState";
+import { ALL_CARRIERS, carrierOf, drawCarrier, iconName } from "./liftIcons";
 
 interface Props {
   resort: Resort;
@@ -116,6 +117,17 @@ function toGeoJson(data: PisteData): GeoJSON.FeatureCollection {
       properties: { kind: "lift", label, name: lift.name ?? "", color: LIFT_COLOR, fade: lift.own ? 1 : NEIGHBOUR_FADE },
       geometry: { type: "LineString", coordinates: lonLat(lift.line) },
     });
+    // A sign at the middle of the line: what rides on this lift.
+    const carrier = carrierOf(lift);
+    if (carrier && lift.line.length > 1) {
+      const [a, b] = [lift.line[Math.floor((lift.line.length - 1) / 2)], lift.line[Math.ceil((lift.line.length - 1) / 2)]];
+      const [lat, lon] = a === b ? a : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      features.push({
+        type: "Feature",
+        properties: { kind: "carrier", label, icon: iconName(carrier), fade: lift.own ? 1 : NEIGHBOUR_FADE },
+        geometry: { type: "Point", coordinates: [lon, lat] },
+      });
+    }
     // Both ends of a lift: where to get on and off.
     for (const [lat, lon] of [lift.line[0], lift.line[lift.line.length - 1]]) {
       features.push({
@@ -295,7 +307,17 @@ export default function PisteMap({ resort }: Props) {
         layout: { "symbol-placement": "line", "text-pitch-alignment": "viewport", "symbol-spacing": 400, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 12, "text-offset": [0, 0.9] },
         paint: { "text-color": LIFT_COLOR, ...halo },
       });
-      for (const layer of ["areas", "runs", "flats", "lifts", "stations"]) {
+      for (const carrier of ALL_CARRIERS) instance.addImage(iconName(carrier), drawCarrier(carrier, LIFT_COLOR), { pixelRatio: 2 });
+      instance.addLayer({
+        id: "carriers",
+        type: "symbol",
+        source: "pistes",
+        minzoom: 11.5,
+        filter: ["==", ["get", "kind"], "carrier"],
+        layout: { "icon-image": ["get", "icon"], "icon-allow-overlap": true, "icon-size": ["interpolate", ["linear"], ["zoom"], 11.5, 0.7, 14, 1] },
+        paint: { "icon-opacity": ["get", "fade"] },
+      });
+      for (const layer of ["areas", "runs", "flats", "lifts", "stations", "carriers"]) {
         instance.on("click", layer, (event) => {
           const label = event.features?.[0]?.properties?.label;
           if (label) new maplibregl.Popup({ closeButton: false }).setLngLat(event.lngLat).setText(label).addTo(instance);
@@ -350,7 +372,7 @@ export default function PisteMap({ resort }: Props) {
         </li>
         <li>
           <span className="swatch line dashed" style={{ color: LIFT_COLOR }} />
-          リフト（○は乗り場・降り場）
+          リフト（○は乗り場・降り場、札は搬器と人数）
         </li>
       </ul>
       <p className="note">
