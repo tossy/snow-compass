@@ -58,6 +58,7 @@ const PATHS = {
   ),
   snow: <path d="M12 3v18M4.2 7.500l15.6 9m0-9-15.6 9M9.5 4.5 12 7l2.5-2.500m-5 15L12 17l2.5 2.5" />,
   warning: <path d="M12 4 21.5 20h-19ZM12 10v4.500M12 17.200h.01" />,
+  up: <path d="m6 15 6-6 6 6" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;

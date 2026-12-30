@@ -3,6 +3,7 @@ import { FACTOR_LABELS, formatMinutes, weatherIcon } from "../domain/score";
 import type { ResortScore } from "../domain/score";
 import type { Resort, ResortLive, RoadInfo } from "../domain/types";
 import { DayScores } from "./DayScores";
+import { Icon } from "./Icon";
 import type { DayScore } from "./DayScores";
 import { DepthChart } from "./DepthChart";
 import { ForecastTable } from "./ForecastTable";
@@ -56,6 +57,14 @@ export function ResortCard(props: Props) {
   const toggle = () => {
     setExpanded(!expanded);
     onToggle(!expanded);
+  };
+
+  // Closing from the bottom of a long card: the card shrinks to its header, which may then
+  // be above the screen. Bring it back into view.
+  const closeFromBottom = () => {
+    setExpanded(false);
+    onToggle(false);
+    requestAnimationFrame(() => card.current?.scrollIntoView({ block: "nearest" }));
   };
 
   return (
@@ -163,6 +172,11 @@ export function ResortCard(props: Props) {
           )}
 
           <ResortFacts resort={resort} roadInfo={roadInfo} hasPisteMap={hasPisteMap} />
+
+          <button className="card-close" onClick={closeFromBottom}>
+            <Icon name="up" />
+            {resort.name_ja}を閉じる
+          </button>
         </div>
       )}
     </article>
