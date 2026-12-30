@@ -21,7 +21,9 @@ const VIEWS = [
 ] as const;
 
 // The map library is large; load it only when the map is opened.
-const MapView = lazy(() => import("./views/MapView"));
+const MapView = lazy(() =>
+  import("./views/MapView").catch(() => ({ default: () => <p className="message">地図を読み込めませんでした（通信が必要です）。</p> })),
+);
 
 export interface Entry {
   resort: Resort;

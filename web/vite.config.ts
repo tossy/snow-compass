@@ -15,11 +15,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
         // The 3D map library is over 1 MB and only some visits open a map: cache it on first use.
-        globIgnores: ["data/**", "assets/maplibre-gl-*", "assets/PisteMap-*"],
+        globIgnores: ["data/**", "assets/maplibre-gl-*", "assets/PisteMap-*", "assets/MapView-*"],
         navigateFallbackDenylist: [/\/data\//, /llms\.txt$/],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => /\/assets\/(maplibre-gl|PisteMap)-/.test(url.pathname),
+            urlPattern: ({ url }) => /\/assets\/(maplibre-gl|PisteMap|MapView)-/.test(url.pathname),
             handler: "CacheFirst",
             options: { cacheName: "map-code", expiration: { maxEntries: 6 } },
           },

@@ -39,6 +39,45 @@
     }
   },
   {
+    "id": "hakodate-nanae",
+    "surfsnow_id": "r0120",
+    "name_ja": "函館七飯スノーパーク",
+    "name_en": "Hakodate Nanae Snow Park",
+    "prefecture": "北海道",
+    "lat": 41.98643,
+    "lon": 140.74845,
+    "peak_m": 943,
+    "base_m": 198,
+    "course_count": 8,
+    "max_slope_deg": null,
+    "longest_run_m": null,
+    "beginner_pct": 50,
+    "intermediate_pct": 30,
+    "advanced_pct": 20,
+    "ungroomed_pct": null,
+    "lifts": {
+      "single": 0,
+      "double": 1,
+      "triple": 0,
+      "quad": 1,
+      "ropeway": 0,
+      "gondola": 1
+    },
+    "has_gondola": true,
+    "day_ticket_jpy": 5800,
+    "powder_pick": false,
+    "official_url": "https://hakodate-nanae.jp/",
+    "surfsnow_url": "https://surfsnow.jp/guide/htm/r0120s.htm",
+    "drive_minutes": {},
+    "live_camera_url": null,
+    "bus_tour_url": null,
+    "access": {
+      "car": "●函館空港→R6 42km\n駐車料金は毎日無料！2000台駐車可能です！",
+      "train": "北海道新幹線で新函館北斗駅へ。新函館北斗駅からは電車と無料シャトルバスでアクセス可能です。",
+      "bus_contact": null
+    }
+  },
+  {
     "id": "niseko-grand-hirafu",
     "surfsnow_id": "r0148",
     "name_ja": "ニセコ東急 グラン・ヒラフ",
@@ -312,6 +351,100 @@
     "access": {
       "car": null,
       "train": null,
+      "bus_contact": null
+    }
+  },
+  {
+    "id": "appi-kogen",
+    "surfsnow_id": "r0226",
+    "name_ja": "安比高原スキー場",
+    "name_en": "Appi Kogen",
+    "prefecture": "岩手県",
+    "lat": 40.00211,
+    "lon": 140.96918,
+    "peak_m": 1328,
+    "base_m": 620,
+    "course_count": 21,
+    "max_slope_deg": 34,
+    "longest_run_m": 5500,
+    "beginner_pct": 30,
+    "intermediate_pct": 40,
+    "advanced_pct": 30,
+    "ungroomed_pct": 40,
+    "lifts": {
+      "single": 0,
+      "double": 4,
+      "triple": 0,
+      "quad": 3,
+      "ropeway": 0,
+      "gondola": 1
+    },
+    "has_gondola": true,
+    "day_ticket_jpy": 9500,
+    "powder_pick": false,
+    "official_url": "https://www.appi.co.jp/",
+    "surfsnow_url": "https://surfsnow.jp/guide/htm/r0226s.htm",
+    "drive_minutes": {
+      "setagaya": 425,
+      "shinjuku": 420,
+      "nerima": 415,
+      "hachioji": 435,
+      "yokohama": 450,
+      "saitama": 395,
+      "chiba": 440
+    },
+    "live_camera_url": "https://www.appi.co.jp/live-camera/",
+    "bus_tour_url": "https://surfsnow.jp/guide/htm/r0226bt.htm",
+    "access": {
+      "car": "東北自動車道「松尾八幡平I..C」「安代I.C」より国道282号線を安比高原方面へ約15分～20分",
+      "train": "東北新幹線(東京～盛岡最速2時間11分）\n盛岡～安比高原(花輪線　約60分）\n安比高原駅より車で約5分(冬季定期バスまたはホテル送迎車）",
+      "bus_contact": null
+    }
+  },
+  {
+    "id": "geto-kogen",
+    "surfsnow_id": "r0270",
+    "name_ja": "夏油高原スキー場",
+    "name_en": "Geto Kogen",
+    "prefecture": "岩手県",
+    "lat": 39.23764,
+    "lon": 140.90564,
+    "peak_m": 1070,
+    "base_m": 640,
+    "course_count": 24,
+    "max_slope_deg": 36,
+    "longest_run_m": 2980,
+    "beginner_pct": 30,
+    "intermediate_pct": 35,
+    "advanced_pct": 35,
+    "ungroomed_pct": 25,
+    "lifts": {
+      "single": 0,
+      "double": 2,
+      "triple": 0,
+      "quad": 1,
+      "ropeway": 0,
+      "gondola": 2
+    },
+    "has_gondola": true,
+    "day_ticket_jpy": 6900,
+    "powder_pick": true,
+    "official_url": "https://www.getokogen.com/",
+    "surfsnow_url": "https://surfsnow.jp/guide/htm/r0270s.htm",
+    "drive_minutes": {
+      "setagaya": 380,
+      "shinjuku": 370,
+      "nerima": 370,
+      "hachioji": 390,
+      "yokohama": 405,
+      "saitama": 350,
+      "chiba": 395
+    },
+    "live_camera_url": "https://www.getokogen.com/winter/livecam.php?cam=2",
+    "bus_tour_url": null,
+    "access": {
+      "car": "●東北自動車道 北上金ヶ崎IC→県道→スキー場 30分 25km\n●秋田自動車道 北上西IC→スキー場 20分 15km",
+      "train": "●東北新幹線 北上駅下車 夏油高原行無料シャトルバス 50分",
       "bus_contact": null
     }
   },
@@ -1727,6 +1860,48 @@
     "access": {
       "car": "小布施スマートインターチェンジから約40分、須坂長野東、信州中野インターチェンジから約50分",
       "train": "JR長野駅より長野電鉄線で須坂駅下車、長電バスに乗り換えてゆうゆうランド経由山田温泉行き、山田温泉でシャトルバスに乗り換えヤマボクへ　約1時間",
+      "bus_contact": null
+    }
+  },
+  {
+    "id": "hakkoda",
+    "surfsnow_id": "r0694",
+    "name_ja": "八甲田ロープウェー（八甲田スキー場）",
+    "name_en": "Hakkoda Ropeway",
+    "prefecture": "青森県",
+    "lat": 40.67904,
+    "lon": 140.83474,
+    "peak_m": 1324,
+    "base_m": 660,
+    "course_count": 5,
+    "max_slope_deg": null,
+    "longest_run_m": null,
+    "beginner_pct": 20,
+    "intermediate_pct": 60,
+    "advanced_pct": 20,
+    "ungroomed_pct": 70,
+    "lifts": {
+      "ropeway": 1
+    },
+    "has_gondola": true,
+    "day_ticket_jpy": null,
+    "powder_pick": true,
+    "official_url": "https://www.hakkoda-ropeway.jp/",
+    "surfsnow_url": "https://surfsnow.jp/guide/htm/r0694s.htm",
+    "drive_minutes": {
+      "setagaya": 510,
+      "shinjuku": 505,
+      "nerima": 500,
+      "hachioji": 520,
+      "yokohama": 535,
+      "saitama": 485,
+      "chiba": 525
+    },
+    "live_camera_url": null,
+    "bus_tour_url": null,
+    "access": {
+      "car": "東北自動車道黒石ICから約35分",
+      "train": "新青森駅からJRバスで約60分",
       "bus_contact": null
     }
   }

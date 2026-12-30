@@ -78,7 +78,7 @@ uv run python -m snow_collector.enrich_master --force   # ページの値で上�
 |------|------|
 | ランキング | 行く日のスコア順。カードを開くと内訳・日別スコア・予報・降雪の平年比・今シーズンの積雪グラフ・コース地図 |
 | 降雪 | この先7日間の降雪予報の多い順。日ごとの棒と合計、平年比 |
-| 地図 | スコア・新雪・積雪を色で表示（Leaflet + OpenStreetMap） |
+| 地図 | スコア・新雪・積雪を色で表示（MapLibre GL + OpenStreetMap） |
 | 比較 | 最大3か所を横に並べ、積雪の推移を重ねる |
 
 カードを開くと、リフトの本数、1日券、ライブカメラ、アクセス、周辺の宿（Google マップ検索）、道路情報へのリンクも出る。
@@ -100,6 +100,7 @@ Service Worker（`vite-plugin-pwa`）が画面と最後に読んだデータを�
 ```sh
 cd collector
 uv run python -m snow_collector.build_normals   # 年1回、シーズンが終わったあと（Open-Meteo の過去データ、約1分）
+uv run python -m snow_collector.build_normals appi-kogen   # ゲレンデを足したとき: 指定した分だけ計算し、ほかは残す
 uv run python -m snow_collector.build_pistes    # ゲレンデを足したとき（Overpass API、約5分）
 uv run python -m snow_collector.build_pistes hakuba-47 kagura-ski-resort   # 一部だけ
 ```
@@ -108,7 +109,7 @@ uv run python -m snow_collector.build_pistes hakuba-47 kagura-ski-resort   # 一
 - コース地図は半径5km 以内を取る。OpenStreetMap にスキー場の範囲（`landuse=winter_sports`）があれば、その中のコースを `own: true` にして、隣のゲレンデは薄く描く。
 - コースとリフトのデータは © OpenStreetMap contributors（ODbL）。
 - コース地図は MapLibre GL の 3D 表示。地形は Mapterhorn の標高タイル（鍵不要）、高さは1.4倍に強調。右上のボタンで 2D に切り替えられる。
-- 3D のライブラリは 1MB を超えるので、地図を開いたときだけ読み込む。オフライン用には、一度開いたあとで端末に残る。全体の「地図」タブは Leaflet のまま。
+- 3D のライブラリは 1MB を超えるので、地図を開いたときだけ読み込む。オフライン用には、一度開いたあとで端末に残る。全体の「地図」タブも同じライブラリを使う（平面、地形なし）。
 
 ## エージェント向けの JSON
 

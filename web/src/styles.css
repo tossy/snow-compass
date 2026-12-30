@@ -767,13 +767,21 @@ a {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  /* Keep Leaflet's panes below the sticky day selector. */
+  /* Keep the map's layers below the sticky day selector. */
   isolation: isolate;
 }
 
-.leaflet-container {
+.maplibregl-map {
   font: inherit;
   font-size: 12px;
+}
+
+.maplibregl-popup-content {
+  color: #14222e;
+}
+
+.map-tip {
+  pointer-events: none;
 }
 
 /* Small print under a block of the card. */
@@ -1050,7 +1058,7 @@ a {
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
-  /* Keep Leaflet's panes below the sticky day selector. */
+  /* Keep the map's layers below the sticky day selector. */
   isolation: isolate;
 }
 

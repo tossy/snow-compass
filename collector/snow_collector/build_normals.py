@@ -3,7 +3,11 @@
 Reads the last ten finished seasons at each resort's peak from the Open-Meteo archive.
 Run once a year, after a season ends. The site compares this season's snowfall with it.
 
-Usage: uv run python -m snow_collector.build_normals
+Usage:
+  uv run python -m snow_collector.build_normals             # every resort
+  uv run python -m snow_collector.build_normals appi-kogen  # only these; the others keep their curve
+
+A resort whose request fails keeps the curve it already has.
 """
 
 from __future__ import annotations
@@ -27,13 +31,17 @@ def finished_season_starts(today: date) -> list[date]:
     return [date(year, climate.SEASON_START_MONTH, 1) for year in range(last_start_year - SEASON_COUNT + 1, last_start_year + 1)]
 
 
-def main() -> int:
+def main(only: list[str]) -> int:
     now = datetime.now(JST)
-    resorts = read_json(DATA_DIR / "master" / "resorts.json", [])
+    path = DATA_DIR / "climate" / "normals.json"
+    master = read_json(DATA_DIR / "master" / "resorts.json", [])
+    resorts = [r for r in master if not only or r["id"] in only]
     starts = finished_season_starts(now.date())
     first, last = starts[0], date(starts[-1].year + 1, 5, 31)
 
-    normals: dict[str, list[float]] = {}
+    # Start from the stored curves: a failed or skipped resort keeps its old one.
+    known = {r["id"] for r in master}
+    normals: dict[str, list[float]] = {k: v for k, v in read_json(path, {}).get("resorts", {}).items() if k in known}
     for i in range(0, len(resorts), POINTS_PER_REQUEST):
         if i:
             time.sleep(REQUEST_INTERVAL_SECONDS)
@@ -50,19 +58,19 @@ def main() -> int:
                 print(f"{resort['id']}: season total {curve[-1]:.0f}cm")
 
     write_json(
-        DATA_DIR / "climate" / "normals.json",
+        path,
         {
             "generated_at": now.isoformat(timespec="seconds"),
             "source": "Open-Meteo archive, daily snowfall at the peak elevation (model data, not measured)",
             "seasons": [f"{start.year}-{start.year + 1}" for start in starts],
             "season_start": "11-01",
-            "resorts": normals,
+            "resorts": {r["id"]: normals[r["id"]] for r in master if r["id"] in normals},
         },
         compact=True,
     )
-    print(f"normals: {len(normals)}/{len(resorts)}")
-    return 0 if len(normals) == len(resorts) else 1
+    print(f"normals: {len(normals)}/{len(master)}")
+    return 0 if len(normals) == len(master) else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

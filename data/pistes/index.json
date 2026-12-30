@@ -1,4 +1,9 @@
 {
+  "appi-kogen": {
+    "pistes": 55,
+    "lifts": 8,
+    "nearby_pistes": 0
+  },
   "furano": {
     "pistes": 65,
     "lifts": 10,
@@ -12,6 +17,21 @@
   "gassan": {
     "pistes": 0,
     "lifts": 1,
+    "nearby_pistes": 0
+  },
+  "geto-kogen": {
+    "pistes": 15,
+    "lifts": 5,
+    "nearby_pistes": 0
+  },
+  "hakkoda": {
+    "pistes": 5,
+    "lifts": 2,
+    "nearby_pistes": 2
+  },
+  "hakodate-nanae": {
+    "pistes": 13,
+    "lifts": 3,
     "nearby_pistes": 0
   },
   "hakuba-47": {
