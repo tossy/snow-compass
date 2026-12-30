@@ -1,8 +1,10 @@
 import type * as GeoJSON from "geojson";
 import maplibregl from "maplibre-gl";
+import mlcontour from "maplibre-contour";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { PisteData, Resort } from "../domain/types";
+import { useStoredState } from "../useStoredState";
 
 interface Props {
   resort: Resort;
@@ -35,7 +37,30 @@ const PITCH_3D = 60;
 /** Heights are stretched a little so that the shape of the mountain reads at a glance. */
 const EXAGGERATION = 1.4;
 
-// Terrain: open elevation tiles, no key. Base map: OpenStreetMap raster tiles.
+// Elevation tiles, no key. One download serves the terrain, the shading and the contour
+// lines; the contour lines are computed on the device, in a worker.
+const DEM_MAX_ZOOM = 13;
+const dem = new mlcontour.DemSource({
+  url: "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",
+  encoding: "terrarium",
+  maxzoom: DEM_MAX_ZOOM,
+  worker: true,
+});
+dem.setupMaplibre(maplibregl);
+const DEM_SOURCE: maplibregl.RasterDEMSourceSpecification = {
+  type: "raster-dem",
+  tiles: [dem.sharedDemProtocolUrl],
+  encoding: "terrarium",
+  tileSize: 512,
+  maxzoom: DEM_MAX_ZOOM,
+  attribution: '<a href="https://mapterhorn.com/attribution">&copy; Mapterhorn</a>',
+};
+/** Height between contour lines in metres, per zoom: [thin lines, thick lines with a number]. */
+const CONTOUR_STEPS = { 10: [200, 1000], 11: [100, 500], 12: [50, 250], 14: [20, 100], 15: [10, 50] };
+const CONTOUR_COLOR = "#7a5c3a";
+const CONTOUR_LAYERS = ["contour-lines", "contour-labels"];
+
+// Base map: OpenStreetMap raster tiles.
 const STYLE: maplibregl.StyleSpecification = {
   version: 8,
   // Letters and digits of the labels. Kanji and kana are drawn with the device's own font.
@@ -49,8 +74,13 @@ const STYLE: maplibregl.StyleSpecification = {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     },
     // Two sources of the same tiles: MapLibre wants separate ones for terrain and hillshade.
-    terrain: { type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json" },
-    relief: { type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json" },
+    terrain: DEM_SOURCE,
+    relief: DEM_SOURCE,
+    contours: {
+      type: "vector",
+      tiles: [dem.contourProtocolUrl({ thresholds: CONTOUR_STEPS, contourLayer: "contours", elevationKey: "ele", levelKey: "level" })],
+      maxzoom: 15,
+    },
   },
   layers: [
     { id: "osm", type: "raster", source: "osm" },
@@ -66,6 +96,8 @@ const lonLat = (line: [number, number][]) => line.map(([lat, lon]) => [lon, lat]
 
 type Feature = GeoJSON.Feature<GeoJSON.LineString | GeoJSON.Polygon | GeoJSON.Point>;
 const LABEL_FONT = ["Noto Sans Regular"];
+/** Slope below which the collector marks a stretch of a run as gentle. */
+const FLAT_DEG = 5;
 
 function toGeoJson(data: PisteData): GeoJSON.FeatureCollection {
   const features: Feature[] = [];
@@ -93,6 +125,10 @@ function toGeoJson(data: PisteData): GeoJSON.FeatureCollection {
       });
     }
   }
+  // Gentle stretches of the resort's own runs: a board loses speed there.
+  for (const line of data.flats ?? []) {
+    features.push({ type: "Feature", properties: { kind: "flat", label: `緩斜面（${FLAT_DEG}度未満）` }, geometry: { type: "LineString", coordinates: lonLat(line) } });
+  }
   return { type: "FeatureCollection", features };
 }
 
@@ -110,6 +146,10 @@ export default function PisteMap({ resort }: Props) {
   const map = useRef<maplibregl.Map | null>(null);
   const [state, setState] = useState<State>({ status: "loading" });
   const [tilted, setTilted] = useState(true);
+  const [contourChoice, setContourChoice] = useStoredState("contours", "on");
+  const contours = contourChoice === "on";
+  const contoursNow = useRef(contours);
+  contoursNow.current = contours;
 
   useEffect(() => {
     let cancelled = false;
@@ -154,6 +194,33 @@ export default function PisteMap({ resort }: Props) {
 
     instance.on("load", () => {
       instance.setTerrain({ source: "terrain", exaggeration: EXAGGERATION });
+      const visibility = contoursNow.current ? "visible" : "none";
+      instance.addLayer({
+        id: "contour-lines",
+        type: "line",
+        source: "contours",
+        "source-layer": "contours",
+        layout: { visibility },
+        paint: { "line-color": CONTOUR_COLOR, "line-opacity": 0.55, "line-width": ["match", ["get", "level"], 1, 1.1, 0.5] },
+      });
+      instance.addLayer({
+        id: "contour-labels",
+        type: "symbol",
+        source: "contours",
+        "source-layer": "contours",
+        filter: [">", ["get", "level"], 0],
+        layout: {
+          visibility,
+          "symbol-placement": "line",
+          "symbol-spacing": 200,
+          "text-pitch-alignment": "viewport",
+          "text-field": ["concat", ["to-string", ["get", "ele"]], "m"],
+          "text-font": LABEL_FONT,
+          "text-size": 11,
+          "text-padding": 1,
+        },
+        paint: { "text-color": CONTOUR_COLOR, "text-halo-color": "#ffffff", "text-halo-width": 1.2 },
+      });
       instance.addSource("pistes", { type: "geojson", data: toGeoJson(data) });
       instance.addLayer({
         id: "areas",
@@ -169,6 +236,13 @@ export default function PisteMap({ resort }: Props) {
         filter: ["==", ["get", "kind"], "piste"],
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": ["get", "color"], "line-width": 3, "line-opacity": ["*", 0.95, ["get", "fade"]] },
+      });
+      instance.addLayer({
+        id: "flats",
+        type: "line",
+        source: "pistes",
+        filter: ["==", ["get", "kind"], "flat"],
+        paint: { "line-color": "#ffffff", "line-width": 2, "line-dasharray": [1.5, 1.5] },
       });
       instance.addLayer({
         id: "lifts",
@@ -221,7 +295,7 @@ export default function PisteMap({ resort }: Props) {
         layout: { "symbol-placement": "line", "text-pitch-alignment": "viewport", "symbol-spacing": 400, "text-field": ["get", "name"], "text-font": LABEL_FONT, "text-size": 12, "text-offset": [0, 0.9] },
         paint: { "text-color": LIFT_COLOR, ...halo },
       });
-      for (const layer of ["areas", "runs", "lifts", "stations"]) {
+      for (const layer of ["areas", "runs", "flats", "lifts", "stations"]) {
         instance.on("click", layer, (event) => {
           const label = event.features?.[0]?.properties?.label;
           if (label) new maplibregl.Popup({ closeButton: false }).setLngLat(event.lngLat).setText(label).addTo(instance);
@@ -235,6 +309,14 @@ export default function PisteMap({ resort }: Props) {
       map.current = null;
     };
   }, [state, resort]);
+
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance?.isStyleLoaded()) return;
+    for (const layer of CONTOUR_LAYERS) {
+      if (instance.getLayer(layer)) instance.setLayoutProperty(layer, "visibility", contours ? "visible" : "none");
+    }
+  }, [contours]);
 
   const toggleTilt = () => {
     map.current?.easeTo({ pitch: tilted ? 0 : PITCH_3D, duration: 600 });
@@ -251,6 +333,9 @@ export default function PisteMap({ resort }: Props) {
         <button className="tilt-toggle" onClick={toggleTilt} aria-pressed={tilted}>
           {tilted ? "2D" : "3D"}
         </button>
+        <button className="tilt-toggle contour-toggle" onClick={() => setContourChoice(contours ? "off" : "on")} aria-pressed={contours}>
+          等高線
+        </button>
       </div>
       <ul className="legend piste-legend">
         {DIFFICULTIES.map((level) => (
@@ -260,6 +345,10 @@ export default function PisteMap({ resort }: Props) {
           </li>
         ))}
         <li>
+          <span className="swatch line flat" />
+          緩斜面（{FLAT_DEG}度未満）
+        </li>
+        <li>
           <span className="swatch line dashed" style={{ color: LIFT_COLOR }} />
           リフト（○は乗り場・降り場）
         </li>
@@ -268,7 +357,7 @@ export default function PisteMap({ resort }: Props) {
         {state.data.area_name
           ? "薄い線は隣のゲレンデ。"
           : `半径${state.data.radius_m / 1000}km 以内のコースとリフト。隣のゲレンデと区別できていません。`}
-        2本指で移動・回転・傾き。拡大するとコース名とリフト名。線をタップでも名前。高さは{EXAGGERATION}倍に強調。出典: OpenStreetMap、Mapterhorn
+        2本指で移動・回転・傾き。拡大するとコース名とリフト名。線をタップでも名前。白い点線の区間は緩く、スノーボードは止まりやすい。高さは{EXAGGERATION}倍に強調。出典: OpenStreetMap、Mapterhorn
       </p>
     </>
   );

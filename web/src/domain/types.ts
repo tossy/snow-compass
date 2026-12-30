@@ -129,6 +129,8 @@ export interface PisteData {
   area_name: string | null;
   pistes: PisteLine[];
   lifts: LiftLine[];
+  /** Gentle stretches of the resort's own runs, as lines of [lat, lon] pairs. */
+  flats?: [number, number][][];
 }
 
 /** Resort id -> how many of its own runs and lifts, and neighbours' runs, the piste file has. */

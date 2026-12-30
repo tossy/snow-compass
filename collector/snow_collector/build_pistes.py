@@ -20,6 +20,7 @@ from datetime import datetime
 
 import requests
 
+from snow_collector import build_flats
 from snow_collector.build_dataset import DATA_DIR, JST, read_json, write_json
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
@@ -177,6 +178,7 @@ def main(only: list[str]) -> int:
     index_path = DATA_DIR / "pistes" / "index.json"
     index = read_json(index_path, {})
     session = requests.Session()
+    terrain = build_flats.Terrain(session)
     failed = 0
     for resort in resorts:
         if only and resort["id"] not in only:
@@ -195,6 +197,12 @@ def main(only: list[str]) -> int:
             print(f"  error: {resort['id']}: {exc}")
             time.sleep(REQUEST_INTERVAL_SECONDS)
             continue
+        try:
+            flats = build_flats.add_flats(pistes, terrain.elevation_at)
+        except Exception as exc:  # noqa: BLE001 - the map works without the gentle sections
+            print(f"  no gentle sections: {resort['id']}: {exc}")
+            flats = []
+        terrain.tiles.clear()
         write_json(
             DATA_DIR / "pistes" / f"{resort['id']}.json",
             {
@@ -206,6 +214,8 @@ def main(only: list[str]) -> int:
                 "area_name": area_name,
                 "pistes": pistes,
                 "lifts": lifts,
+                # Stretches of own runs with a slope below ``build_flats.FLAT_DEG`` degrees.
+                "flats": flats,
             },
             compact=True,
         )

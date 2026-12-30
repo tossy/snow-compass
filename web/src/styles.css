@@ -1072,6 +1072,22 @@ a {
   vertical-align: middle;
 }
 
+.contour-toggle {
+  top: 48px;
+  font-size: 12px;
+}
+
+.contour-toggle[aria-pressed="false"] {
+  color: #7d8a94;
+  font-weight: 400;
+}
+
+/* A run with white dashes: a gentle stretch. */
+.swatch.flat {
+  background: repeating-linear-gradient(90deg, #2f9e5e 0 4px, #ffffff 4px 8px);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 15%);
+}
+
 .swatch.dashed {
   height: 0;
   border-top: 2px dashed currentColor;

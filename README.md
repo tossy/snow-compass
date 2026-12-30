@@ -103,12 +103,15 @@ uv run python -m snow_collector.build_normals   # 年1回、シーズンが終�
 uv run python -m snow_collector.build_normals appi-kogen   # ゲレンデを足したとき: 指定した分だけ計算し、ほかは残す
 uv run python -m snow_collector.build_pistes    # ゲレンデを足したとき（Overpass API、約5分）
 uv run python -m snow_collector.build_pistes hakuba-47 kagura-ski-resort   # 一部だけ
+uv run python -m snow_collector.build_flats     # 緩斜面の区間だけ作り直す（OpenStreetMap には問い合わせない、約2分）
 ```
 
 - 平年比は、気象モデルの降雪量どうしを比べた目安。モデルの値は豪雪地で実際より少なく出るので、量そのものは画面に出さない。
 - コース地図は半径5km 以内を取る。OpenStreetMap にスキー場の範囲（`landuse=winter_sports`）があれば、その中のコースを `own: true` にして、隣のゲレンデは薄く描く。
 - コースとリフトのデータは © OpenStreetMap contributors（ODbL）。
 - コース地図は MapLibre GL の 3D 表示。地形は Mapterhorn の標高タイル（鍵不要）、高さは1.4倍に強調。右上のボタンで 2D に切り替えられる。
+- 緩斜面: 自分のコースのうち、斜度 5度未満が 100m 以上続く区間。標高タイル（Mapterhorn）から計算し、`data/pistes/<id>.json` の `flats` に入れる。地図では白い点線。スノーボードが止まりやすい場所の目安で、雪質や圧雪の状態は含まない。
+- 等高線: 3D 用と同じ標高タイルから端末で計算する（`maplibre-contour`）。地図の「等高線」ボタンで消せる。選択は端末に残る。
 - 3D のライブラリは 1MB を超えるので、地図を開いたときだけ読み込む。オフライン用には、一度開いたあとで端末に残る。全体の「地図」タブも同じライブラリを使う（平面、地形なし）。
 
 ## エージェント向けの JSON
