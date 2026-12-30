@@ -90,6 +90,14 @@ export function App() {
       .catch((cause: unknown) => setError(String(cause)));
   }, []);
 
+  // A link to one resort must show it: drop an area filter (stored on this device, or in
+  // the link itself) that would hide the resort. Once, when the data arrives.
+  useEffect(() => {
+    const linked = dataset?.resorts.find((resort) => resort.id === readParam("resort"));
+    if (linked && storedArea !== ALL_AREAS && linked.prefecture !== storedArea) setArea(ALL_AREAS);
+    // Depends on the data only: later changes of the area are the user's.
+  }, [dataset]);
+
   // Unknown ids (an old link, a removed origin) fall back to the defaults.
   const preset = PRESETS.find((item) => item.id === storedPreset) ?? PRESETS[0];
   const presetId = preset.id;
