@@ -134,6 +134,21 @@
     "lifts": 4,
     "nearby_pistes": 29
   },
+  "miyagi-zao-eboshi": {
+    "pistes": 24,
+    "lifts": 9,
+    "nearby_pistes": 13
+  },
+  "miyagi-zao-shichikashuku": {
+    "pistes": 10,
+    "lifts": 4,
+    "nearby_pistes": 0
+  },
+  "miyagi-zao-shiroishi": {
+    "pistes": 13,
+    "lifts": 4,
+    "nearby_pistes": 0
+  },
   "myoko-suginohara": {
     "pistes": 19,
     "lifts": 5,
@@ -164,6 +179,11 @@
     "lifts": 6,
     "nearby_pistes": 22
   },
+  "onikobe": {
+    "pistes": 8,
+    "lifts": 6,
+    "nearby_pistes": 2
+  },
   "oze-iwakura": {
     "pistes": 17,
     "lifts": 12,
@@ -193,6 +213,16 @@
     "pistes": 104,
     "lifts": 25,
     "nearby_pistes": 66
+  },
+  "st-mary": {
+    "pistes": 7,
+    "lifts": 5,
+    "nearby_pistes": 0
+  },
+  "sumikawa": {
+    "pistes": 13,
+    "lifts": 3,
+    "nearby_pistes": 24
   },
   "tengendai-kogen": {
     "pistes": 9,
