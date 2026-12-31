@@ -215,7 +215,7 @@
     "has_gondola": true,
     "day_ticket_jpy": 6200,
     "powder_pick": false,
-    "official_url": null,
+    "official_url": "https://eboshi.co.jp/winter/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0024s.htm",
     "drive_minutes": {
       "setagaya": 260,
@@ -253,9 +253,9 @@
     "ungroomed_pct": 15,
     "lifts": {},
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 4000,
     "powder_pick": false,
-    "official_url": null,
+    "official_url": "https://zao-7kashuku.jp/ski/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0235s.htm",
     "drive_minutes": {
       "setagaya": 255,
@@ -293,9 +293,9 @@
     "ungroomed_pct": 30,
     "lifts": {},
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 4200,
     "powder_pick": false,
-    "official_url": null,
+    "official_url": "https://www.nposki.com/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0713s.htm",
     "drive_minutes": {
       "setagaya": 260,
@@ -333,9 +333,9 @@
     "ungroomed_pct": 15,
     "lifts": {},
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 5000,
     "powder_pick": false,
-    "official_url": null,
+    "official_url": "https://www.onikoube.com/snow/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0186s.htm",
     "drive_minutes": {
       "setagaya": 330,
@@ -352,46 +352,6 @@
       "car": "●東北自動車道 古川IC→R47（鳴子温泉）・R108（花渕山バイパス）→スキー場60分 40km",
       "train": "●東北新幹線 古川駅下車乗換 市営バス40分\n●JR陸羽東線 鳴子温泉駅下車 市営バス40分",
       "bus_contact": "大崎市営バス　TEL 0229-82-2191"
-    }
-  },
-  {
-    "id": "st-mary",
-    "surfsnow_id": "r0236",
-    "name_ja": "みやぎ蔵王セントメリースキー場",
-    "name_en": "Miyagi Zao St. Mary",
-    "prefecture": "宮城県",
-    "lat": 38.21873,
-    "lon": 140.52123,
-    "peak_m": 950,
-    "base_m": 450,
-    "course_count": 4,
-    "max_slope_deg": null,
-    "longest_run_m": null,
-    "beginner_pct": 50,
-    "intermediate_pct": 30,
-    "advanced_pct": 20,
-    "ungroomed_pct": 10,
-    "lifts": {},
-    "has_gondola": false,
-    "day_ticket_jpy": null,
-    "powder_pick": false,
-    "official_url": null,
-    "surfsnow_url": "https://surfsnow.jp/guide/htm/r0236s.htm",
-    "drive_minutes": {
-      "setagaya": 265,
-      "shinjuku": 260,
-      "nerima": 260,
-      "hachioji": 275,
-      "yokohama": 290,
-      "saitama": 240,
-      "chiba": 280
-    },
-    "live_camera_url": null,
-    "bus_tour_url": null,
-    "access": {
-      "car": "東北自動車道 菅生JCT→山形自動車道 笹谷IC→R286→スキー場1.5Km",
-      "train": null,
-      "bus_contact": null
     }
   },
   {
@@ -413,9 +373,9 @@
     "ungroomed_pct": 20,
     "lifts": {},
     "has_gondola": false,
-    "day_ticket_jpy": null,
+    "day_ticket_jpy": 4500,
     "powder_pick": false,
-    "official_url": null,
+    "official_url": "https://www.zao-sumikawa.jp/",
     "surfsnow_url": "https://surfsnow.jp/guide/htm/r0217s.htm",
     "drive_minutes": {
       "setagaya": 265,
