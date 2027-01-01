@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:54:23+09:00",
+  "generated_at": "2027-01-01T12:12:32+09:00",
   "today": "2027-01-01",
   "resorts": {
     "furano": {
@@ -3770,7 +3770,7 @@
         },
         {
           "date": "2027-01-01",
-          "snow_depth_cm": 150,
+          "snow_depth_cm": 140,
           "snow_quality": null,
           "status": "一部滑走可"
         }
