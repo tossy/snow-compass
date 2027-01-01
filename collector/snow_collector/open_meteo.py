@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import time
+
 import requests
 
 API_URL = "https://api.open-meteo.com/v1/forecast"
-TIMEOUT_SECONDS = 30
+TIMEOUT_SECONDS = 60
+# The free API sometimes stalls for a minute; one timeout would cost the whole forecast.
+ATTEMPTS = 3
+RETRY_WAIT_SECONDS = 20
 PAST_DAYS = 2
 FORECAST_DAYS = 8
 
@@ -39,13 +44,27 @@ def fetch_daily(points: list[tuple[float, float, int | None]]) -> list[list[dict
     if all(p[2] is not None for p in points):
         params["elevation"] = ",".join(str(p[2]) for p in points)
 
-    response = requests.get(API_URL, params=params, timeout=TIMEOUT_SECONDS)
-    response.raise_for_status()
-    payload = response.json()
+    payload = _get_json(params)
     locations = payload if isinstance(payload, list) else [payload]
     if len(locations) != len(points):
         raise ValueError(f"expected {len(points)} locations, got {len(locations)}")
     return [_to_days(location["daily"]) for location in locations]
+
+
+def _get_json(params: dict):
+    """GET with retries on a timeout, a dropped connection or a 429/5xx answer."""
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            response = requests.get(API_URL, params=params, timeout=TIMEOUT_SECONDS)
+            if response.status_code != 429 and response.status_code < 500:
+                response.raise_for_status()
+                return response.json()
+            error: Exception = requests.HTTPError(f"{response.status_code} from Open-Meteo", response=response)
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            error = exc
+        if attempt == ATTEMPTS:
+            raise error
+        time.sleep(RETRY_WAIT_SECONDS)
 
 
 def _to_days(daily: dict) -> list[dict]:
