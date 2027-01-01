@@ -79,6 +79,11 @@
     "lifts": 7,
     "nearby_pistes": 115
   },
+  "izumigatake": {
+    "pistes": 7,
+    "lifts": 2,
+    "nearby_pistes": 13
+  },
   "jiigatake": {
     "pistes": 13,
     "lifts": 5,
@@ -213,6 +218,11 @@
     "pistes": 104,
     "lifts": 25,
     "nearby_pistes": 66
+  },
+  "spring-valley-sendai-izumi": {
+    "pistes": 11,
+    "lifts": 4,
+    "nearby_pistes": 9
   },
   "sumikawa": {
     "pistes": 13,
